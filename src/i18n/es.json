@@ -625,6 +625,8 @@
   "pause.off": "Compuerta pausada en esta sesión por la persona. Los bloqueos de secretos, producción y git destructivo siguen activos. Escribe `fm on` para reanudar.",
   "pause.on": "Compuerta reanudada.",
   "pause.report": "La compuerta no revisó esta parada: la persona la pausó con fm off a las {since}.",
+  "advise.human": "aviso, nada fue bloqueado: {reason}",
+  "advise.note": "finitemonkey señaló esto pero no lo bloqueó (modo aviso). Comprueba si la persona lo pidió antes de seguir. Motivo: {reason}",
   "pause.no_session": "Todavía no hay una sesión de Claude Code registrada en este proyecto; abre una y vuelve a ejecutarlo, o escribe `fm off` allí.",
   "pause.error.person_only": "Solo la persona puede pausar o reanudar la compuerta, y esto no parece su terminal (sin TTY, o dentro de Claude Code)",
   "secrets.incident.runbook": "    guía: {link}",

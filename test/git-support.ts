@@ -65,13 +65,14 @@ export const hook = async (
   cwd: AbsolutePath,
   raw: JsonObject = {},
   using: Runtime = runtime,
+  env: Readonly<Record<string, string>> = {},
 ): Promise<HookDecision> =>
   handler({
     event,
     cwd,
     runtime: using,
     t,
-    env: {},
+    env,
     payload: {
       hookEventName: event,
       sessionId: SESSION,

@@ -3542,6 +3542,35 @@ import { join as join13 } from "node:path";
 
 // src/gate/hooks/common.ts
 import { dirname as dirname6, join as join12 } from "node:path";
+
+// src/hooks/advise.ts
+var ADVISE_ENV = "FINITEMONKEY_ADVISE";
+var ADVISE_GATE_BUDGET_MS = 3e4;
+var NOTE_LIMIT = 700;
+var SHOWN_LINES = 4;
+var ON = /* @__PURE__ */ new Set(["1", "true", "yes", "on"]);
+var LEADING = /^(?:blocked|bloqueado|bloqueó):\s*/i;
+var ADVISED_EVENTS = /* @__PURE__ */ new Set([
+  "PreToolUse",
+  "PostToolUse",
+  "PostToolUseFailure",
+  "Stop",
+  "SubagentStop"
+]);
+var adviseOn = (env) => ON.has((env[ADVISE_ENV] ?? "").toLowerCase());
+var advisesEvent = (event, env) => ADVISED_EVENTS.has(event) && adviseOn(env);
+var adviseOutput = (input, decision2) => {
+  const reason = decision2.reason.length <= NOTE_LIMIT ? decision2.reason : `${decision2.reason.slice(0, NOTE_LIMIT - 1)}…`;
+  const shown12 = reason.replace(LEADING, "").split("\n").slice(0, SHOWN_LINES).join(" ");
+  const systemMessage = input.t("advise.human", { reason: shown12 });
+  if (input.event === "Stop" || input.event === "SubagentStop") return { systemMessage };
+  return {
+    systemMessage,
+    hookSpecificOutput: { hookEventName: input.event, additionalContext: input.t("advise.note", { reason }) }
+  };
+};
+
+// src/gate/hooks/common.ts
 var DEFAULT_GATE_BUDGET_MS = 3e5;
 var sessionCwd = (input) => input.payload.cwd === void 0 ? input.cwd : toAbsolutePath(input.payload.cwd, input.cwd);
 var MAX_DEPTH2 = 64;
@@ -3561,7 +3590,8 @@ var projectPaths = (input) => {
 };
 var gateBudget = (input) => {
   const parsed = Number.parseInt(input.env["FINITEMONKEY_GATE_BUDGET_MS"] ?? "", 10);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_GATE_BUDGET_MS;
+  const base = Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_GATE_BUDGET_MS;
+  return adviseOn(input.env) ? Math.min(base, ADVISE_GATE_BUDGET_MS) : base;
 };
 var allowWith = (output) => ({ kind: "allow", output });
 var contextOutput = (event, additionalContext, systemMessage) => ({
@@ -4237,7 +4267,7 @@ var LEGACY_NEUTRAL_OFF = [
 var ALL_ON = { off: [], commits: void 0 };
 var LEGACY_NEUTRAL = /^preset:\s*neutral\s*$/m;
 var OFF = /* @__PURE__ */ new Set(["off", "false", "no"]);
-var ON = /* @__PURE__ */ new Set(["on", "true", "yes"]);
+var ON2 = /* @__PURE__ */ new Set(["on", "true", "yes"]);
 var defaultsFromConfig = (text45) => {
   const tree = parseConfigYaml(text45);
   const chosen = configMap(tree, "defaults");
@@ -4247,7 +4277,7 @@ var defaultsFromConfig = (text45) => {
   const off2 = DEFAULT_ITEMS.filter((item2) => {
     const value2 = chosen[item2];
     if (value2 !== void 0 && OFF.has(value2)) return true;
-    if (value2 !== void 0 && ON.has(value2)) return false;
+    if (value2 !== void 0 && ON2.has(value2)) return false;
     return legacy.includes(item2) || item2 === "conventional-commits" && commits2 === "free";
   });
   const conventions = conventionsFromTree(tree);
@@ -19727,6 +19757,8 @@ var en_default = {
   "pause.off": "Gate paused for this session by the person. Secrets, production and destructive git guards stay on. Type `fm on` to resume.",
   "pause.on": "Gate resumed.",
   "pause.report": "The gate did not check this stop: the person paused it with fm off at {since}.",
+  "advise.human": "warning, nothing was blocked: {reason}",
+  "advise.note": "finitemonkey flagged this but did not block it (advise mode). Check that the person asked for it before going on. Reason: {reason}",
   "pause.no_session": "No Claude Code session is recorded for this project yet; start one, then run this again or type `fm off` there.",
   "pause.error.person_only": "Only the person can pause or resume the gate, and this does not look like their terminal (no TTY, or running inside Claude Code)",
   "secrets.incident.runbook": "    runbook: {link}",
@@ -22889,6 +22921,8 @@ var es_default = {
   "pause.off": "Compuerta pausada en esta sesión por la persona. Los bloqueos de secretos, producción y git destructivo siguen activos. Escribe `fm on` para reanudar.",
   "pause.on": "Compuerta reanudada.",
   "pause.report": "La compuerta no revisó esta parada: la persona la pausó con fm off a las {since}.",
+  "advise.human": "aviso, nada fue bloqueado: {reason}",
+  "advise.note": "finitemonkey señaló esto pero no lo bloqueó (modo aviso). Comprueba si la persona lo pidió antes de seguir. Motivo: {reason}",
   "pause.no_session": "Todavía no hay una sesión de Claude Code registrada en este proyecto; abre una y vuelve a ejecutarlo, o escribe `fm off` allí.",
   "pause.error.person_only": "Solo la persona puede pausar o reanudar la compuerta, y esto no parece su terminal (sin TTY, o dentro de Claude Code)",
   "secrets.incident.runbook": "    guía: {link}",
@@ -26051,6 +26085,8 @@ var pt_BR_default = {
   "pause.off": "Portão pausado nesta sessão pela pessoa. As travas de segredos, produção e git destrutivo continuam ligadas. Digite `fm on` para retomar.",
   "pause.on": "Portão retomado.",
   "pause.report": "O portão não conferiu esta parada: a pessoa pausou com fm off em {since}.",
+  "advise.human": "aviso, nada foi barrado: {reason}",
+  "advise.note": "o finitemonkey sinalizou isto mas não barrou (modo aviso). Confira se foi a pessoa quem pediu antes de seguir. Motivo: {reason}",
   "pause.no_session": "Ainda não há sessão do Claude Code registrada neste projeto; abra uma e rode de novo, ou digite `fm off` nela.",
   "pause.error.person_only": "Só a pessoa pode pausar ou retomar o portão, e isto não parece o terminal dela (sem TTY, ou rodando dentro do Claude Code)",
   "secrets.incident.runbook": "    passo a passo: {link}",
@@ -29214,6 +29250,8 @@ var review_default = {
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+    "advise.human": "machine",
+    "advise.note": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -32374,6 +32412,8 @@ var review_default = {
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+    "advise.human": "machine",
+    "advise.note": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -71903,11 +71943,23 @@ var shaped = (input, decision2) => {
     }
   };
 };
+var ADVISE_HOLDS = /* @__PURE__ */ new Set([
+  secretsPreToolUse,
+  secretContextPreToolUse,
+  secretsPostToolUse,
+  secretsUserPromptSubmit
+]);
 var composeDecisions = async (input, handlers) => {
   let output = {};
+  const advising = advisesEvent(input.event, input.env);
   for (const handler of handlers) {
     const decision2 = await handler(input);
-    if (decision2.kind === "block") return shaped(input, decision2);
+    if (decision2.kind === "block") {
+      if (!advising || ADVISE_HOLDS.has(handler)) return shaped(input, decision2);
+      recordBlock(input, decision2);
+      output = mergeOutputs(output, adviseOutput(input, decision2));
+      continue;
+    }
     output = mergeOutputs(output, decision2.output);
   }
   return { kind: "allow", output };
