@@ -28,6 +28,7 @@ export interface GateContext {
   readonly base: string;
   readonly changes: readonly Change[];
   readonly deadline: number;
+  readonly fast?: boolean;
   readonly sessionId: string | undefined;
   readonly env: Env;
   readonly trust: GateTrust;

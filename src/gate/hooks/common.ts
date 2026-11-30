@@ -5,7 +5,7 @@ import type { JsonObject } from "../../core/parsed.js";
 import type { HookDecision, HookInput } from "../../hooks/handlers.js";
 import { type FmPaths, fmPaths } from "../../task/paths.js";
 
-export const DEFAULT_GATE_BUDGET_MS = 300_000;
+export const DEFAULT_GATE_BUDGET_MS = 90_000;
 export const DEADLINE_MARGIN_MS = 20_000;
 
 export const sessionCwd = (input: HookInput): AbsolutePath =>

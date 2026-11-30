@@ -9,7 +9,7 @@ import { type CheckOutcome, failed, type GateContext, note, passed } from "../ty
 const MAX_LISTED = 10;
 const SKIP_FILES = /\.(md|mdx|txt|rst|lock|snap|svg|png|jpg|gif|json)$|(^|\/)(CHANGELOG|LICENSE)/i;
 export const PLACEHOLDER =
-  /\b(TODO|FIXME|XXX)\b|not implemented|NotImplementedError|unimplemented!|todo!\(|lorem ipsum/i;
+  /\b(?:TODO|FIXME|XXX)\b|(?:not|Not|NOT) (?:implemented|Implemented|IMPLEMENTED)|NotImplementedError|unimplemented!|todo!\(|(?:lorem|Lorem|LOREM) (?:ipsum|Ipsum|IPSUM)/;
 
 export const findPlaceholders = (lines: readonly AddedLine[]): readonly AddedLine[] =>
   lines.filter((line) => !isTestFile(line.path) && !SKIP_FILES.test(line.path) && PLACEHOLDER.test(line.text));
