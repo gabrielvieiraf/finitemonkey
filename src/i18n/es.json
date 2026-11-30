@@ -628,6 +628,8 @@
   "pause.on": "Compuerta reanudada.",
   "pause.report": "La compuerta no revisó esta parada: la persona la pausó con fm off a las {since}.",
   "status.quick": "desde tu último pedido, hace {mins} min: {runs} comandos, {edits} ediciones, {errors} errores. Última actividad hace {idle} s. Esta respuesta no usó el modelo.",
+  "advise.human": "aviso, nada fue bloqueado: {reason}",
+  "advise.note": "finitemonkey señaló esto pero no lo bloqueó (modo aviso). Comprueba si la persona lo pidió antes de seguir. Motivo: {reason}",
   "pause.no_session": "Todavía no hay una sesión de Claude Code registrada en este proyecto; abre una y vuelve a ejecutarlo, o escribe `fm off` allí.",
   "pause.error.person_only": "Solo la persona puede pausar o reanudar la compuerta, y esto no parece su terminal (sin TTY, o dentro de Claude Code)",
   "secrets.incident.runbook": "    guía: {link}",

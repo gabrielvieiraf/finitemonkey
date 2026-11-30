@@ -628,6 +628,8 @@
   "pause.on": "Portão retomado.",
   "pause.report": "O portão não conferiu esta parada: a pessoa pausou com fm off em {since}.",
   "status.quick": "desde o seu último pedido, há {mins} min: {runs} comandos, {edits} edições, {errors} erros. Última atividade há {idle} s. Esta resposta não usou o modelo.",
+  "advise.human": "aviso, nada foi barrado: {reason}",
+  "advise.note": "o finitemonkey sinalizou isto mas não barrou (modo aviso). Confira se foi a pessoa quem pediu antes de seguir. Motivo: {reason}",
   "pause.no_session": "Ainda não há sessão do Claude Code registrada neste projeto; abra uma e rode de novo, ou digite `fm off` nela.",
   "pause.error.person_only": "Só a pessoa pode pausar ou retomar o portão, e isto não parece o terminal dela (sem TTY, ou rodando dentro do Claude Code)",
   "secrets.incident.runbook": "    passo a passo: {link}",
