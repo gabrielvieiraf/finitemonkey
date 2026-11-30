@@ -19294,6 +19294,7 @@ var en_default = {
   "secrets.block.person_only.claim": "`{command}` is a decision for the person, not the model",
   "secrets.block.person_only.requires": "Ask the person to run it in their own terminal",
   "secrets.block.prompt": "your message was not sent to the model: it has a credential ({found}). If this key was pasted anywhere else, treat it as exposed and rotate it. To use it, put it in .env and tell me only the variable name. Never paste keys into the chat. Incident: {incident}.",
+  "secrets.prompt.stashed": "I stored the key in {file} (outside git, readable only by you) as {names}. The model never saw the value. Send the request again without the key and name only the variable. To load it: set -a; . {file}; set +a.",
   "secrets.post.context": "Finite Monkey: the {tool} output contained a credential ({found}). Incident {incident} is open; rotating the key is the person's decision. Finite Monkey output never repeats the value.",
   "secrets.incident.unsaved": "not recorded ({detail})",
   "secrets.scan.title": "Secrets scan ({mode}): {total} found, {new} new, {known} known, {expired} expired, {fixed} fixed",
@@ -19727,6 +19728,7 @@ var en_default = {
   "pause.off": "Gate paused for this session by the person. Secrets, production and destructive git guards stay on. Type `fm on` to resume.",
   "pause.on": "Gate resumed.",
   "pause.report": "The gate did not check this stop: the person paused it with fm off at {since}.",
+  "status.quick": "since your last request, {mins} min ago: {runs} commands, {edits} edits, {errors} errors. Last activity {idle} s ago. This answer did not use the model.",
   "pause.no_session": "No Claude Code session is recorded for this project yet; start one, then run this again or type `fm off` there.",
   "pause.error.person_only": "Only the person can pause or resume the gate, and this does not look like their terminal (no TTY, or running inside Claude Code)",
   "secrets.incident.runbook": "    runbook: {link}",
@@ -22456,6 +22458,7 @@ var es_default = {
   "secrets.block.person_only.claim": "`{command}` es una decisión de la persona, no del modelo",
   "secrets.block.person_only.requires": "Pide a la persona que lo ejecute en su propia terminal",
   "secrets.block.prompt": "tu mensaje no se envió al modelo: tiene una credencial ({found}). Si esta clave se pegó en otro lugar, trátala como expuesta y rótala. Para usarla, ponla en .env y dime solo el nombre de la variable. Nunca pegues claves en el chat. Incidente: {incident}.",
+  "secrets.prompt.stashed": "guardé la clave en {file} (fuera de git, solo tú la lees) como {names}. El modelo no vio el valor. Reenvía el pedido sin la clave y cita solo el nombre de la variable. Para cargarla: set -a; . {file}; set +a.",
   "secrets.post.context": "Finite Monkey: la salida de {tool} contenía una credencial ({found}). El incidente {incident} está abierto; rotar la clave es decisión de la persona. La salida de Finite Monkey nunca repite el valor.",
   "secrets.incident.unsaved": "no registrado ({detail})",
   "secrets.scan.title": "Búsqueda de secretos ({mode}): {total} hallados, {new} nuevos, {known} conocidos, {expired} vencidos, {fixed} corregidos",
@@ -22889,6 +22892,7 @@ var es_default = {
   "pause.off": "Compuerta pausada en esta sesión por la persona. Los bloqueos de secretos, producción y git destructivo siguen activos. Escribe `fm on` para reanudar.",
   "pause.on": "Compuerta reanudada.",
   "pause.report": "La compuerta no revisó esta parada: la persona la pausó con fm off a las {since}.",
+  "status.quick": "desde tu último pedido, hace {mins} min: {runs} comandos, {edits} ediciones, {errors} errores. Última actividad hace {idle} s. Esta respuesta no usó el modelo.",
   "pause.no_session": "Todavía no hay una sesión de Claude Code registrada en este proyecto; abre una y vuelve a ejecutarlo, o escribe `fm off` allí.",
   "pause.error.person_only": "Solo la persona puede pausar o reanudar la compuerta, y esto no parece su terminal (sin TTY, o dentro de Claude Code)",
   "secrets.incident.runbook": "    guía: {link}",
@@ -25618,6 +25622,7 @@ var pt_BR_default = {
   "secrets.block.person_only.claim": "`{command}` é decisão da pessoa, não do modelo",
   "secrets.block.person_only.requires": "Peça à pessoa que rode no terminal dela",
   "secrets.block.prompt": "sua mensagem não foi enviada ao modelo: ela tem uma credencial ({found}). Se essa chave foi colada em outro lugar, trate como exposta e troque. Para usá-la, ponha no .env e me diga só o nome da variável. Nunca cole chaves na conversa. Incidente: {incident}.",
+  "secrets.prompt.stashed": "guardei a chave em {file} (fora do git, só você lê) como {names}. O modelo não viu o valor. Reenvie o pedido sem a chave e cite só o nome da variável. Para carregar: set -a; . {file}; set +a.",
   "secrets.post.context": "Finite Monkey: a saída de {tool} continha uma credencial ({found}). O incidente {incident} está aberto; trocar a chave é decisão da pessoa. A saída do Finite Monkey nunca repete o valor.",
   "secrets.incident.unsaved": "não registrado ({detail})",
   "secrets.scan.title": "Varredura de segredos ({mode}): {total} achados, {new} novos, {known} conhecidos, {expired} vencidos, {fixed} corrigidos",
@@ -26051,6 +26056,7 @@ var pt_BR_default = {
   "pause.off": "Portão pausado nesta sessão pela pessoa. As travas de segredos, produção e git destrutivo continuam ligadas. Digite `fm on` para retomar.",
   "pause.on": "Portão retomado.",
   "pause.report": "O portão não conferiu esta parada: a pessoa pausou com fm off em {since}.",
+  "status.quick": "desde o seu último pedido, há {mins} min: {runs} comandos, {edits} edições, {errors} erros. Última atividade há {idle} s. Esta resposta não usou o modelo.",
   "pause.no_session": "Ainda não há sessão do Claude Code registrada neste projeto; abra uma e rode de novo, ou digite `fm off` nela.",
   "pause.error.person_only": "Só a pessoa pode pausar ou retomar o portão, e isto não parece o terminal dela (sem TTY, ou rodando dentro do Claude Code)",
   "secrets.incident.runbook": "    passo a passo: {link}",
@@ -28781,6 +28787,7 @@ var review_default = {
     "secrets.block.person_only.claim": "machine",
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
+    "secrets.prompt.stashed": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -29214,6 +29221,7 @@ var review_default = {
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+    "status.quick": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -31941,6 +31949,7 @@ var review_default = {
     "secrets.block.person_only.claim": "machine",
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
+    "secrets.prompt.stashed": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -32374,6 +32383,7 @@ var review_default = {
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+    "status.quick": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -37747,7 +37757,7 @@ var depsScanCommand = {
 };
 
 // src/commands/doctor.ts
-import { dirname as dirname40, join as join220 } from "node:path";
+import { dirname as dirname40, join as join221 } from "node:path";
 
 // src/install/apply.ts
 import { dirname as dirname16 } from "node:path";
@@ -40236,7 +40246,7 @@ var checkHiddenText = ({ root, runtime }) => {
 };
 
 // src/doctor/hooks.ts
-import { join as join209 } from "node:path";
+import { join as join210 } from "node:path";
 
 // src/hooks/bounded-runtime.ts
 var MIN_SLICE_MS = 1;
@@ -47007,17 +47017,34 @@ var lookReadTracker = (input) => {
 
 // src/policy/pause-hooks.ts
 var COMMAND2 = /^\s*(fm|finitemonkey)\s+(off|on)\s*$/i;
+var NATURAL_MAX_CHARS = 240;
+var CONTINUED = /^\s*This session is being continued/;
+var TARGET = String.raw`(?:fin[\s-]*ite[\s-]*monkey|finet\w*|monkey|plugin|extens[aã]o|hooks?|gate|port[aã]o|travas?|bloqueios?)`;
+var FILL = String.raw`(?:(?:o|a|os|as|the|esse|essa|esses|essas|do|da|dos|das|de|com|pro|pra|isso)\s+){0,3}`;
+var OFF_WORDS = String.raw`(?:\bfod[ae]-?se\b|\bignor(?:a|e|ar)\b|\bdesativ(?:a|e|ar)\b|\bdesliga(?:r)?\b|\bpausa(?:r)?\b|\bchega d[eo]\b|\bpara d[eo] (?:me )?(?:travar|falar|encher)|\b(?:n[aã]o|n) quero (?:mais )?(?:ouvir|saber|falar)(?: falar)? d[eo]|\b(?:disable|ignore|turn off)\b|\bdesactiva(?:r)?\b)`;
+var ON_WORDS = String.raw`(?:\bliga(?:r)?\b|\bativa(?:r)?\b|\breativa(?:r)?\b|\bvolta(?:r)?\b|\bresume\b|\benable\b|\bturn on\b)`;
+var NATURAL_OFF = new RegExp(String.raw`${OFF_WORDS}\s+${FILL}${TARGET}`, "i");
+var NATURAL_ON = new RegExp(String.raw`${ON_WORDS}\s+${FILL}${TARGET}`, "i");
+var naturalIntent = (prompt) => {
+  if (prompt.length > NATURAL_MAX_CHARS || CONTINUED.test(prompt)) return void 0;
+  if (NATURAL_OFF.test(prompt)) return true;
+  return NATURAL_ON.test(prompt) ? false : void 0;
+};
+var wantsOff = (prompt) => {
+  const command = COMMAND2.exec(prompt);
+  return command === null ? naturalIntent(prompt) : (command[2] ?? "").toLowerCase() === "off";
+};
 var pausePrompt = (input) => {
   const prompt = textField(input.payload.raw, "prompt", "prompt_text") ?? "";
-  const match = COMMAND2.exec(prompt);
-  if (match === null || !comesFromPerson(prompt)) return { kind: "allow" };
+  if (!comesFromPerson(prompt)) return { kind: "allow" };
+  const off2 = wantsOff(prompt);
   const paths = projectPaths(input);
   const sessionId = input.payload.sessionId;
-  if (paths === void 0 || sessionId === void 0) return { kind: "allow" };
-  const off2 = (match[2] ?? "").toLowerCase() === "off";
+  if (off2 === void 0 || paths === void 0 || sessionId === void 0) return { kind: "allow" };
   if (off2) setPause(input.runtime, paths, sessionId, "prompt");
   else clearPause(input.runtime, paths, "prompt");
-  return { kind: "block", reason: human(input.t(off2 ? "pause.off" : "pause.on")) };
+  const text45 = human(input.t(off2 ? "pause.off" : "pause.on"));
+  return COMMAND2.test(prompt) ? { kind: "block", reason: text45 } : allowWith({ systemMessage: text45 });
 };
 var unlessPaused = (handler) => (input) => {
   const paths = projectPaths(input);
@@ -51147,6 +51174,36 @@ var preCompact = (input) => {
   const paths = projectPaths(input);
   if (paths !== void 0) saveSnapshot(input.runtime, paths, input.t, input.payload.sessionId);
   return { kind: "allow" };
+};
+
+// src/gate/hooks/status-prompt.ts
+var ASK = /^\s*(?:ta\s+)?(?:e\s+a[ií]|como\s+(?:t[aá]|est[aá]|anda)|terminou|j[aá]\s+(?:acabou|terminou|foi)|status)\b[^\n]{0,40}$/i;
+var MAX_ASK_CHARS = 60;
+var MS_PER_MINUTE = 6e4;
+var MS_PER_SECOND = 1e3;
+var countOf2 = (rows3, kind) => String(rows3.filter((row4) => row4.kind === kind).length);
+var statusPrompt = (input) => {
+  const prompt = textField(input.payload.raw, "prompt", "prompt_text") ?? "";
+  if (prompt.length > MAX_ASK_CHARS || !ASK.test(prompt) || !comesFromPerson(prompt)) return { kind: "allow" };
+  const paths = projectPaths(input);
+  const sessionId = input.payload.sessionId;
+  if (paths === void 0 || sessionId === void 0) return { kind: "allow" };
+  const rows3 = readEntries2(input.runtime, signalFiles(paths)).filter((row4) => row4.session === sessionId);
+  const asked = rows3.filter((row4) => row4.kind === "prompt").at(-1);
+  if (asked === void 0) return { kind: "allow" };
+  const after2 = rows3.filter((row4) => row4.at > asked.at && row4.kind !== "prompt");
+  const now = Date.parse(input.runtime.now());
+  const lastAt = Math.max(Date.parse(asked.at), ...after2.map((row4) => Date.parse(row4.at)));
+  return {
+    kind: "block",
+    reason: input.t("status.quick", {
+      mins: String(Math.max(0, Math.round((now - Date.parse(asked.at)) / MS_PER_MINUTE))),
+      runs: countOf2(after2, "run"),
+      edits: countOf2(after2, "edit"),
+      errors: countOf2(after2, "error"),
+      idle: String(Math.max(0, Math.round((now - lastAt) / MS_PER_SECOND)))
+    })
+  };
 };
 
 // src/judge/triage-triggers.ts
@@ -59983,7 +60040,7 @@ var countLines = (lines11) => {
   for (const line14 of lines11) counts2.set(line14, (counts2.get(line14) ?? 0) + 1);
   return counts2;
 };
-var countOf2 = (counts2, line14) => counts2.get(line14) ?? 0;
+var countOf3 = (counts2, line14) => counts2.get(line14) ?? 0;
 var containsSequence = (haystack, needle) => {
   if (needle.length === 0) return true;
   const first2 = needle[0];
@@ -60192,9 +60249,9 @@ var expectations = (file, hunks, removal) => {
   const theirs = addsOf("theirs");
   const keys2 = /* @__PURE__ */ new Set([...base.keys(), ...ours.keys(), ...theirs.keys(), ...removal.union.keys()]);
   return [...keys2].map((line14) => {
-    const left = countOf2(ours, line14);
-    const right2 = countOf2(theirs, line14);
-    const kept = countOf2(base, line14) - countOf2(removal.union, line14);
+    const left = countOf3(ours, line14);
+    const right2 = countOf3(theirs, line14);
+    const kept = countOf3(base, line14) - countOf3(removal.union, line14);
     const combined = isWeak(line14) ? left + right2 : Math.max(left, right2);
     const side = left > 0 && right2 > 0 ? void 0 : left > 0 ? "ours" : right2 > 0 ? "theirs" : void 0;
     return { line: line14, expected: kept + combined, ceiling: kept + left + right2, side };
@@ -60203,11 +60260,11 @@ var expectations = (file, hunks, removal) => {
 var countFindings = (file, items2, removal) => {
   const result2 = countLines(file.result);
   return items2.flatMap(({ line: line14, expected, ceiling, side }) => {
-    const actual = countOf2(result2, line14);
+    const actual = countOf3(result2, line14);
     const weak = isWeak(line14);
     if (actual < expected)
       return [{ kind: "count", file: file.path, side, line: void 0, text: line14, weak, expected, actual }];
-    const honored = countOf2(removal.honored, line14) > 0 && !removal.conflicted.has(line14);
+    const honored = countOf3(removal.honored, line14) > 0 && !removal.conflicted.has(line14);
     if (!weak && honored && actual > ceiling) {
       return [
         {
@@ -61040,7 +61097,7 @@ var subagentStart = (input) => {
 var PORTAO_HANDLERS = {
   PreToolUse: [reviewAgentGuard, selfGuard, bypassGuard, testsGuard, recordChecked],
   PostToolUse: [compareRan, lookReadTracker],
-  UserPromptSubmit: [promptLog, pausePrompt, promptRelease, budgetPrompt],
+  UserPromptSubmit: [promptLog, pausePrompt, statusPrompt, promptRelease, budgetPrompt],
   Stop: [rewriteStop, unlessPaused(holdingStop(stopGate))],
   SubagentStop: [unlessPaused(subagentStopGate)],
   SubagentStart: [subagentStart],
@@ -62577,7 +62634,7 @@ var journalPath = (root) => toAbsolutePath(join181(root, JOURNAL_FILE));
 var headsOf = (value2) => isRecord(value2) ? Object.fromEntries(
   Object.entries(value2).filter((entry2) => typeof entry2[1] === "string")
 ) : {};
-var countOf3 = (record16, key3) => {
+var countOf4 = (record16, key3) => {
   const value2 = record16[key3];
   return typeof value2 === "number" && Number.isInteger(value2) ? { [key3]: value2 } : {};
 };
@@ -62601,8 +62658,8 @@ var parseJournalLine = (line14) => {
     owner: optionalString(record16, "owner"),
     command: optionalString(record16, "command"),
     heads: headsOf(record16["heads"]),
-    ...countOf3(record16, "files"),
-    ...countOf3(record16, "skipped")
+    ...countOf4(record16, "files"),
+    ...countOf4(record16, "skipped")
   };
 };
 var readJournal = (runtime, root) => {
@@ -69684,6 +69741,49 @@ var describeFindings = (t, items2) => {
 };
 var lineWhere = (t, finding7) => t("secrets.where.line", { line: finding7.line, column: finding7.column });
 
+// src/secrets/guards/stash.ts
+import { basename as basename17, join as join198 } from "node:path";
+var NAMED = /([A-Za-z_][A-Za-z0-9_]{2,63})\s*[=:]\s*["'`]?$/;
+var LINE3 = /^([A-Z0-9_]+)='(.*)'$/;
+var BEFORE_VALUE = 80;
+var nameFor = (prompt, finding7) => {
+  const before2 = prompt.slice(Math.max(0, finding7.start - BEFORE_VALUE), finding7.start);
+  return (NAMED.exec(before2)?.[1] ?? finding7.ruleId.replace(/[^A-Za-z0-9]+/g, "_")).toUpperCase();
+};
+var takenIn = (text45) => new Map(
+  text45.split("\n").flatMap((line14) => {
+    const match = LINE3.exec(line14);
+    return match === null ? [] : [[match[1] ?? "", match[2] ?? ""]];
+  })
+);
+var uniqueName = (taken, base, value2) => {
+  let name = base;
+  let count13 = 1;
+  while (taken.has(name) && taken.get(name) !== value2) name = `${base}_${String(count13 += 1)}`;
+  return name;
+};
+var stashPromptSecrets = (runtime, cwd, prompt, findings2) => {
+  const dir = toAbsolutePath(join198(runtime.homeDir(), ".config", "finitemonkey", "secrets"));
+  const file = toAbsolutePath(join198(dir, `${basename17(cwd) || "project"}.env`));
+  if (!runtime.mkdir(dir).ok) return void 0;
+  const existing = runtime.readText(file);
+  const taken = takenIn(existing.ok ? existing.value : "");
+  const names3 = [];
+  let added = "";
+  for (const finding7 of findings2) {
+    const value2 = prompt.slice(finding7.start, finding7.end).replace(/'/g, "");
+    const name = uniqueName(taken, nameFor(prompt, finding7), value2);
+    if (!taken.has(name)) {
+      taken.set(name, value2);
+      added += `${name}='${value2}'
+`;
+    }
+    names3.push(name);
+  }
+  if (added !== "" && !runtime.appendText(file, added).ok) return void 0;
+  return { file, names: [...new Set(names3)] };
+};
+
 // src/secrets/guards/exposure.ts
 var HOOK_ACTOR = "finitemonkey";
 var liveFindings = (input, texts7) => {
@@ -69707,6 +69807,13 @@ var secretsUserPromptSubmit = (input) => {
   const prompt = optionalString(input.payload.raw, "prompt") ?? "";
   const findings2 = liveFindings(input, [prompt]);
   if (findings2.length === 0) return { kind: "allow" };
+  const stashed = stashPromptSecrets(input.runtime, input.cwd, prompt, findings2);
+  if (stashed !== void 0) {
+    return {
+      kind: "block",
+      reason: input.t("secrets.prompt.stashed", { names: stashed.names.join(", "), file: stashed.file })
+    };
+  }
   const incident = record13(input, findings2, { source: "prompt", state: "exposicao-local" }, "prompt");
   const items2 = findings2.map((finding7) => ({ ruleId: finding7.ruleId, where: lineWhere(input.t, finding7) }));
   return {
@@ -69964,7 +70071,7 @@ var secretsSessionStart = (input) => {
 };
 
 // src/signals/early.ts
-import { basename as basename17, join as join199 } from "node:path";
+import { basename as basename18, join as join200 } from "node:path";
 
 // src/signals/syntax.ts
 import * as nodeModule from "node:module";
@@ -70046,7 +70153,7 @@ var syntaxProblem = (file, text45, tools = { strip: stripper() }) => {
 
 // src/signals/syntax-tools.ts
 import { createRequire as createRequire3 } from "node:module";
-import { dirname as dirname35, join as join198, relative as relative34 } from "node:path";
+import { dirname as dirname35, join as join199, relative as relative34 } from "node:path";
 var MODULE_CHECK_MS = 5e3;
 var ERROR_CATEGORY = 1;
 var nodeModuleCheck = (runtime, cwd) => (_file, text45) => {
@@ -70079,7 +70186,7 @@ var firstError = (text45, diagnostics) => {
 };
 var loadTypescript2 = (root) => {
   try {
-    const loaded2 = createRequire3(join198(root, "package.json"))("typescript");
+    const loaded2 = createRequire3(join199(root, "package.json"))("typescript");
     return isRecord(loaded2) ? loaded2 : void 0;
   } catch {
     return void 0;
@@ -70097,13 +70204,13 @@ var projectTypescript = (root) => (file, text45) => {
   }
 };
 var declaresModule = (runtime, dir) => {
-  const text45 = runtime.readText(toAbsolutePath(join198(dir, "package.json")));
+  const text45 = runtime.readText(toAbsolutePath(join199(dir, "package.json")));
   if (!text45.ok) return void 0;
   const parsed = parseJsonObject(text45.value);
   return parsed.ok && parsed.value["type"] === "module";
 };
 var packageIsModule = (runtime, root, file) => {
-  let dir = dirname35(join198(root, file));
+  let dir = dirname35(join199(root, file));
   while (!relative34(root, dir).startsWith("..")) {
     const found2 = declaresModule(runtime, dir);
     if (found2 !== void 0) return found2;
@@ -70164,7 +70271,7 @@ var syntaxAfterEdit = (input) => {
   const scope2 = scopeOf(input);
   const file = scope2 === void 0 ? void 0 : editedFile(scope2);
   if (scope2 === void 0 || file === void 0) return allow25;
-  const text45 = input.runtime.readText(toAbsolutePath(join199(scope2.paths.root, file)));
+  const text45 = input.runtime.readText(toAbsolutePath(join200(scope2.paths.root, file)));
   if (!text45.ok) return allow25;
   const problem5 = syntaxProblem(file, text45.value, projectSyntaxTools(input.runtime, scope2.paths.root, file));
   if (problem5 === void 0) return allow25;
@@ -70204,8 +70311,8 @@ var ignoredError = (entries3, file) => {
   if (last?.kind !== "edit" || last.file !== file || before2?.kind !== "error") return void 0;
   if (!SHELL_TOOLS4.has(before2.tool)) return void 0;
   const named3 = before2.files ?? [];
-  const subject2 = subjectOf2(basename17(file));
-  return named3.length === 0 || named3.some((name) => name === basename17(file) || subjectOf2(name) === subject2) ? void 0 : named3;
+  const subject2 = subjectOf2(basename18(file));
+  return named3.length === 0 || named3.some((name) => name === basename18(file) || subjectOf2(name) === subject2) ? void 0 : named3;
 };
 var trigger = (scope2, file) => {
   const { input } = scope2;
@@ -70239,7 +70346,7 @@ var activeContract = (input, paths) => {
   const active = readState(input.runtime, paths).active;
   if (active === void 0) return void 0;
   const disk = (relative42) => {
-    const text45 = input.runtime.readText(toAbsolutePath(join199(paths.root, relative42)));
+    const text45 = input.runtime.readText(toAbsolutePath(join200(paths.root, relative42)));
     return text45.ok ? text45.value : void 0;
   };
   const loaded2 = loadTask(input.runtime, paths, { disk, base: () => void 0 }, active);
@@ -70265,7 +70372,7 @@ var reproduceFirst = (input) => {
 };
 
 // src/bashwrites/fingerprint.ts
-import { join as join200 } from "node:path";
+import { join as join201 } from "node:path";
 var MAX_LINE_FILES = 50;
 var MAX_FILE_BYTES2 = 2e5;
 var STATUS_ARGS = [
@@ -70294,11 +70401,11 @@ var statusEntries = (runtime, root) => {
   return entries3;
 };
 var markOf = (runtime, root, path, status) => {
-  const stat = runtime.stat(toAbsolutePath(join200(root, path)));
+  const stat = runtime.stat(toAbsolutePath(join201(root, path)));
   return stat === void 0 ? { status, size: -1, mtime: 0 } : { status, size: stat.size ?? 0, mtime: stat.mtimeMs };
 };
 var untrackedHashes = (runtime, root, path) => {
-  const text45 = runtime.readText(toAbsolutePath(join200(root, path)));
+  const text45 = runtime.readText(toAbsolutePath(join201(root, path)));
   return text45.ok && text45.value.length <= MAX_FILE_BYTES2 ? hashLines(text45.value.split("\n")) : [];
 };
 var addedHashes = (runtime, root, entries3, files) => {
@@ -70429,7 +70536,7 @@ var bashWriteRecorder = (input) => {
 };
 
 // src/i18n/conversation.ts
-import { join as join201 } from "node:path";
+import { join as join202 } from "node:path";
 var CONVERSATION_LANG_FILE = "conversation-lang.json";
 var MIN_WORDS = 4;
 var MIN_HITS2 = 2;
@@ -70463,7 +70570,7 @@ var guessLang = (text45) => {
   if (first2 === void 0 || first2.score < MIN_HITS2) return void 0;
   return second !== void 0 && first2.score < second.score * 2 ? void 0 : first2.lang;
 };
-var conversationLangPath = (root) => toAbsolutePath(join201(root, FM_DIR, "cache", CONVERSATION_LANG_FILE));
+var conversationLangPath = (root) => toAbsolutePath(join202(root, FM_DIR, "cache", CONVERSATION_LANG_FILE));
 var readConversationLang = (runtime, root) => {
   const text45 = runtime.readText(conversationLangPath(root));
   if (!text45.ok) return void 0;
@@ -70474,7 +70581,7 @@ var readConversationLang = (runtime, root) => {
 var recordConversationLang = (runtime, root, prompt) => {
   const lang = guessLang(prompt);
   if (lang === void 0 || lang === readConversationLang(runtime, root)) return lang;
-  runtime.mkdir(toAbsolutePath(join201(root, FM_DIR, "cache")));
+  runtime.mkdir(toAbsolutePath(join202(root, FM_DIR, "cache")));
   runtime.writeText(conversationLangPath(root), `${JSON.stringify({ lang, at: runtime.now() })}
 `);
   return lang;
@@ -70578,7 +70685,7 @@ var SIGNALS_HANDLERS = {
 var FOURTH_ATTEMPT_HANDLERS = { PreToolUse: [fourthAttemptGuard] };
 
 // src/slop/hook.ts
-import { join as join202, relative as relative35 } from "node:path";
+import { join as join203, relative as relative35 } from "node:path";
 var ALLOW31 = { kind: "allow" };
 var WRITERS10 = /* @__PURE__ */ new Set(["Write", "Edit", "MultiEdit"]);
 var MAX_LINES2 = 8;
@@ -70600,7 +70707,7 @@ var slopEditWarning = (input) => {
   const store3 = paths === void 0 ? void 0 : readSlopStore(input.runtime, paths);
   const found2 = analyzeSlop({
     files: [{ file, text: after2, added: addedByContent(before2, after2), created: before2 === void 0 }],
-    exists: (other) => input.runtime.stat(toAbsolutePath(join202(root, other)))?.kind === "file",
+    exists: (other) => input.runtime.stat(toAbsolutePath(join203(root, other)))?.kind === "file",
     config: loadSlopConfig(input.runtime, root),
     ts: void 0
   }).filter((item2) => store3 === void 0 || !isDismissed(store3, item2));
@@ -71062,11 +71169,11 @@ var gapOf = (domain, state, events, now) => {
 };
 
 // src/conceitos/probes-run.ts
-import { isAbsolute as isAbsolute12, join as join203 } from "node:path";
+import { isAbsolute as isAbsolute12, join as join204 } from "node:path";
 var PROBES_FILE = "probes.json";
 var RUN_TIMEOUT_MS5 = 3e4;
 var STATUSES = ["open", "right", "wrong", "answered", "skipped", "invalid"];
-var probesPath = (paths) => toAbsolutePath(join203(paths.dir, PROBES_FILE));
+var probesPath = (paths) => toAbsolutePath(join204(paths.dir, PROBES_FILE));
 var text40 = (record16, key3) => typeof record16[key3] === "string" ? record16[key3] : void 0;
 var optionOf = (value2) => {
   if (!isRecord(value2) || typeof value2["id"] !== "string" || typeof value2["text"] !== "string") return void 0;
@@ -71151,7 +71258,7 @@ var execute = (runtime, root, run11, input) => {
 };
 var sourceText2 = (runtime, root, source4) => {
   if (isAbsolute12(source4) || source4.split(/[\\/]/).includes("..")) return "";
-  const text45 = runtime.readText(toAbsolutePath(join203(root, source4)));
+  const text45 = runtime.readText(toAbsolutePath(join204(root, source4)));
   return text45.ok ? text45.value : "";
 };
 var keyFor3 = (runtime, root, draft) => {
@@ -71266,8 +71373,8 @@ var sameAnswer = (answer7, key3, locale = "en") => {
 };
 
 // src/teach/store.ts
-import { join as join204 } from "node:path";
-var teachPath = (paths) => toAbsolutePath(join204(paths.dir, TEACH_FILE));
+import { join as join205 } from "node:path";
+var teachPath = (paths) => toAbsolutePath(join205(paths.dir, TEACH_FILE));
 var str9 = (record16, key3) => typeof record16[key3] === "string" ? record16[key3] : void 0;
 var strings21 = (value2) => Array.isArray(value2) ? value2.filter((item2) => typeof item2 === "string") : [];
 var optional8 = (record16, keys2) => Object.fromEntries(
@@ -71518,7 +71625,7 @@ var probeAtClose = (runtime, paths, t) => teachOptedIn(runtime, paths) && freshP
 var TEACH_HANDLERS = { PreToolUse: [blueprintFirst], Stop: [teachPause] };
 
 // src/wt/heavy.ts
-import { basename as basename18, join as join205 } from "node:path";
+import { basename as basename19, join as join206 } from "node:path";
 var HEAVY_DIR = "heavy";
 var DEFAULT_STALE_MINUTES = 30;
 var MINUTE_MS = 6e4;
@@ -71544,7 +71651,7 @@ var runnerHeavy = (program, args2) => {
   return program !== "npm" && SCRIPTS.test(first2);
 };
 var isHeavy = (command) => {
-  const program = basename18(command.program).replace(/\.(?:cmd|exe)$/i, "").toLowerCase();
+  const program = basename19(command.program).replace(/\.(?:cmd|exe)$/i, "").toLowerCase();
   if (RUNNERS4.has(program)) return runnerHeavy(program, command.args);
   if (program === "npx") return NPX_HEAVY.test(words8(command.args)[0] ?? "");
   const tool = TOOLS[program];
@@ -71557,8 +71664,8 @@ var count10 = (raw) => {
 var isWsl = (env) => (env["WSL_DISTRO_NAME"] ?? "") !== "" || (env["WSL_INTEROP"] ?? "") !== "";
 var heavyLimit = (env, config) => count10(env["FINITEMONKEY_HEAVY_LIMIT"]) ?? count10(configAt(config, "wt", "heavy_limit")) ?? (isWsl(env) ? 1 : 0);
 var staleMs = (config) => (count10(configAt(config, "wt", "heavy_stale_minutes")) ?? DEFAULT_STALE_MINUTES) * MINUTE_MS;
-var heavyDir = (runtime) => toAbsolutePath(join205(runtime.homeDir(), ".finitemonkey", HEAVY_DIR));
-var slotPath = (runtime, slot2) => toAbsolutePath(join205(heavyDir(runtime), `slot-${String(slot2)}.lock`));
+var heavyDir = (runtime) => toAbsolutePath(join206(runtime.homeDir(), ".finitemonkey", HEAVY_DIR));
+var slotPath = (runtime, slot2) => toAbsolutePath(join206(heavyDir(runtime), `slot-${String(slot2)}.lock`));
 var ownerText = (content) => {
   const parsed = parseJsonObject(content);
   const owner = parsed.ok ? parsed.value["owner"] : void 0;
@@ -71586,7 +71693,7 @@ var acquireSlot = (runtime, limit, holder, stale) => {
 var releaseSlots = (runtime, id) => {
   const names3 = runtime.listDir(heavyDir(runtime));
   if (!names3.ok) return 0;
-  const mine = names3.value.map((name) => toAbsolutePath(join205(heavyDir(runtime), name))).filter((path) => readHolder(runtime, path)?.id === id);
+  const mine = names3.value.map((name) => toAbsolutePath(join206(heavyDir(runtime), name))).filter((path) => readHolder(runtime, path)?.id === id);
   for (const path of mine) runtime.remove(path);
   return mine.length;
 };
@@ -71639,7 +71746,7 @@ var HEAVY_HANDLERS = {
 };
 
 // src/wt/place-hook.ts
-import { join as join206 } from "node:path";
+import { join as join207 } from "node:path";
 var WT_PLACE_FEATURE = "wt-place";
 var WORKTREE_PATH = "worktreePath";
 var MAX_ID = 64;
@@ -71655,7 +71762,7 @@ var mainRootOf = (input, cwd) => {
   return main2 === void 0 ? void 0 : toAbsolutePath(main2.path);
 };
 var plainAdd = (input, root, id, branch) => {
-  const path = toAbsolutePath(join206(root, OFFICIAL_DIR, id));
+  const path = toAbsolutePath(join207(root, OFFICIAL_DIR, id));
   const result2 = input.runtime.gitWith(["worktree", "add", "-b", branch, path, "HEAD"], root, {});
   return result2.ok ? created3(path) : failed6(result2.stderr.trim());
 };
@@ -71704,7 +71811,7 @@ var worktreeRemove = (input) => {
 var WT_PLACE_HANDLERS = { WorktreeCreate: [worktreeCreate], WorktreeRemove: [worktreeRemove] };
 
 // src/wt/suggest-hooks.ts
-import { join as join207 } from "node:path";
+import { join as join208 } from "node:path";
 
 // src/wt/inventory.ts
 var DEFAULT_STALE_DAYS = 7;
@@ -71811,8 +71918,8 @@ var projectOf2 = (input) => {
   return paths !== void 0 && input.runtime.stat(paths.dir)?.kind === "dir" ? paths : void 0;
 };
 var hasWorktrees = (input, paths) => {
-  const git5 = input.runtime.stat(toAbsolutePath(join207(paths.root, ".git")))?.kind;
-  return git5 === "file" || input.runtime.stat(toAbsolutePath(join207(paths.root, ".git", "worktrees")))?.kind === "dir";
+  const git5 = input.runtime.stat(toAbsolutePath(join208(paths.root, ".git")))?.kind;
+  return git5 === "file" || input.runtime.stat(toAbsolutePath(join208(paths.root, ".git", "worktrees")))?.kind === "dir";
 };
 var wtClassifyStop = (input) => {
   const paths = projectOf2(input);
@@ -72424,7 +72531,7 @@ var hookSchemaProblems = (hooks, claude) => {
 };
 
 // src/doctor/hook-sources.ts
-import { join as join208 } from "node:path";
+import { join as join209 } from "node:path";
 var entriesOf = (source4, hooks, own) => Object.entries(asRecord(hooks)).flatMap(
   ([event, groups]) => asList(groups).flatMap((group2) => {
     const record16 = asRecord(group2);
@@ -72437,7 +72544,7 @@ var projectHookFiles = (env) => readSettings2(env).flatMap(({ scope: scope2, pat
   const source4 = PROJECT_SCOPES[scope2];
   return source4 === void 0 || !("hooks" in settings) ? [] : [{ source: source4, path, hooks: settings["hooks"] }];
 });
-var pluginsDir2 = ({ env, runtime }) => join208(env["CLAUDE_CONFIG_DIR"] ?? join208(runtime.homeDir(), ".claude"), "plugins");
+var pluginsDir2 = ({ env, runtime }) => join209(env["CLAUDE_CONFIG_DIR"] ?? join209(runtime.homeDir(), ".claude"), "plugins");
 var installRecord = (value2, root) => {
   const records3 = Array.isArray(value2) ? value2.filter(isRecord) : isRecord(value2) ? [value2] : [];
   return records3.find((record16) => record16["projectPath"] === root) ?? records3[0];
@@ -72448,13 +72555,13 @@ var readJson2 = (env, path) => {
   return parsed?.ok === true ? parsed.value : void 0;
 };
 var installedPlugin = (env) => {
-  const index = readJson2(env, toAbsolutePath(join208(pluginsDir2(env), "installed_plugins.json")));
+  const index = readJson2(env, toAbsolutePath(join209(pluginsDir2(env), "installed_plugins.json")));
   const record16 = installRecord(asRecord(index?.["plugins"])[PLUGIN_ID], env.root);
   const installPath = record16 === void 0 ? void 0 : optionalString(record16, "installPath");
   if (record16 === void 0 || installPath === void 0) return void 0;
   const root = toAbsolutePath(installPath);
-  const manifest3 = readJson2(env, toAbsolutePath(join208(root, ".claude-plugin", "plugin.json")));
-  const hooksPath = toAbsolutePath(join208(root, "hooks", "hooks.json"));
+  const manifest3 = readJson2(env, toAbsolutePath(join209(root, ".claude-plugin", "plugin.json")));
+  const hooksPath = toAbsolutePath(join209(root, "hooks", "hooks.json"));
   const text45 = env.runtime.readText(hooksPath);
   const parsed = text45.ok ? parseJsonObject(text45.value) : void 0;
   return {
@@ -72499,7 +72606,7 @@ var schemaFindings = (env, plugin, claude) => {
   const files = [...projectHookFiles(env), ...plugin?.hooksFile === void 0 ? [] : [plugin.hooksFile]];
   const invalidJson = [
     ...unreadableProjectFiles(env),
-    ...plugin?.hooksText !== void 0 && plugin.hooksFile === void 0 ? [toAbsolutePath(join209(plugin.root, "hooks", "hooks.json"))] : []
+    ...plugin?.hooksText !== void 0 && plugin.hooksFile === void 0 ? [toAbsolutePath(join210(plugin.root, "hooks", "hooks.json"))] : []
   ];
   return [
     ...invalidJson.flatMap((file) => schemaFinding(file, ["not valid JSON"], label3)),
@@ -72520,7 +72627,7 @@ var pluginFindings = (env, projectOwn) => {
   ];
 };
 var coverageFindings = (env, entries3) => {
-  const installed = env.runtime.stat(toAbsolutePath(join209(env.root, ...LOCK_FILE.split("/")))) !== void 0;
+  const installed = env.runtime.stat(toAbsolutePath(join210(env.root, ...LOCK_FILE.split("/")))) !== void 0;
   if (entries3.length === 0 && !installed) {
     return [finding("hooks.registered", "warn", "doctor.hooks.none", {}, "doctor.hooks.fix_none")];
   }
@@ -72591,17 +72698,17 @@ var checkInstructionDrift = (env) => {
 };
 
 // src/doctor/instructions.ts
-import { join as join210 } from "node:path";
+import { join as join211 } from "node:path";
 var INSTRUCTION_LINE_CEILING = 200;
 var TOP_INSTRUCTIONS = ["AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"];
 var RULES_DIR3 = ".claude/rules";
 var SHOWN5 = 3;
 var readProjectFile2 = (env, relative42) => {
-  const text45 = env.runtime.readText(toAbsolutePath(join210(env.root, ...relative42.split("/"))));
+  const text45 = env.runtime.readText(toAbsolutePath(join211(env.root, ...relative42.split("/"))));
   return text45.ok ? text45.value : void 0;
 };
 var instructionFiles = (env) => {
-  const listed14 = env.runtime.listDir(toAbsolutePath(join210(env.root, ...RULES_DIR3.split("/"))));
+  const listed14 = env.runtime.listDir(toAbsolutePath(join211(env.root, ...RULES_DIR3.split("/"))));
   const rules2 = listed14.ok ? listed14.value.filter((name) => name.endsWith(".md")).map((name) => `${RULES_DIR3}/${name}`) : [];
   return [...TOP_INSTRUCTIONS, ...rules2].flatMap((path) => {
     const text45 = readProjectFile2(env, path);
@@ -72849,7 +72956,7 @@ var instructionFindings = (inventory) => {
 };
 
 // src/instructions/resolve.ts
-import { dirname as dirname38, isAbsolute as isAbsolute13, join as join211, relative as relative39 } from "node:path";
+import { dirname as dirname38, isAbsolute as isAbsolute13, join as join212, relative as relative39 } from "node:path";
 var MAX_IMPORT_HOPS = 4;
 var MAX_WALK_DEPTH = 8;
 var MAX_WALK_DIRS = 3e3;
@@ -72869,9 +72976,9 @@ var read7 = (runtime, path) => {
 var strings23 = (value2) => Array.isArray(value2) ? value2.filter((item2) => typeof item2 === "string" && item2.trim() !== "") : [];
 var settingsOf2 = (input) => {
   const files = [
-    join211(input.home, ".claude", "settings.json"),
-    join211(input.root, ".claude", "settings.json"),
-    join211(input.root, ".claude", "settings.local.json")
+    join212(input.home, ".claude", "settings.json"),
+    join212(input.root, ".claude", "settings.json"),
+    join212(input.root, ".claude", "settings.local.json")
   ];
   const parsed = files.flatMap((file) => {
     const text45 = read7(input.runtime, toAbsolutePath(file));
@@ -72899,7 +73006,7 @@ var markdownBelow = (runtime, dir, depth = 0) => {
   const listed14 = runtime.listDir(dir);
   if (!listed14.ok || depth > MAX_WALK_DEPTH) return [];
   return [...listed14.value].sort().flatMap((name) => {
-    const path = toAbsolutePath(join211(dir, name));
+    const path = toAbsolutePath(join212(dir, name));
     const kind = runtime.stat(path)?.kind;
     if (kind === "dir") return markdownBelow(runtime, path, depth + 1);
     return kind === "file" && name.endsWith(".md") ? [path] : [];
@@ -72917,7 +73024,7 @@ var nestedDirs = (runtime, start2) => {
     if (!listed14.ok || next3.depth >= MAX_WALK_DEPTH) continue;
     for (const name of [...listed14.value].sort()) {
       if (name.startsWith(".") || SKIPPED_DIRS3.has(name)) continue;
-      const path = toAbsolutePath(join211(next3.dir, name));
+      const path = toAbsolutePath(join212(next3.dir, name));
       if (runtime.stat(path)?.kind !== "dir") continue;
       found2.push(path);
       queue.push({ dir: path, depth: next3.depth + 1 });
@@ -72943,7 +73050,7 @@ var primaryNames = (settings) => [
 ];
 var ancestorFiles = (input, settings, dirs) => {
   const names3 = primaryNames(settings);
-  const at9 = (dir, name) => toAbsolutePath(join211(dir, ...name.split("/")));
+  const at9 = (dir, name) => toAbsolutePath(join212(dir, ...name.split("/")));
   const hasClaude = dirs.some((dir) => PRIMARY.some((name) => isFile2(input.runtime, at9(dir, name))));
   const agentsListed = names3.includes(AGENTS);
   const loaded2 = [];
@@ -72961,29 +73068,29 @@ var ancestorFiles = (input, settings, dirs) => {
 };
 var nestedFiles = (input, settings) => nestedDirs(input.runtime, input.cwd).flatMap(
   (dir) => [...primaryNames(settings), LOCAL2].flatMap((name) => {
-    const path = toAbsolutePath(join211(dir, ...name.split("/")));
+    const path = toAbsolutePath(join212(dir, ...name.split("/")));
     return isFile2(input.runtime, path) ? [candidate(path, "nested", "nested_traversal")] : [];
   })
 );
 var baseCandidates = (input, settings) => {
   const managed = MANAGED_FILES[input.platform];
   const managedPath = managed === void 0 ? void 0 : toAbsolutePath(managed);
-  const userFile = toAbsolutePath(join211(input.home, ".claude", "CLAUDE.md"));
+  const userFile = toAbsolutePath(join212(input.home, ".claude", "CLAUDE.md"));
   const ancestors2 = ancestorFiles(input, settings, ancestorsOf(input.cwd));
   const listed14 = [
     ...managedPath !== void 0 && isFile2(input.runtime, managedPath) ? [candidate(managedPath, "managed", "session_start")] : [],
     ...isFile2(input.runtime, userFile) ? [candidate(userFile, "user", "session_start")] : [],
-    ...rulesIn(input.runtime, toAbsolutePath(join211(input.home, ".claude", "rules")), "user"),
+    ...rulesIn(input.runtime, toAbsolutePath(join212(input.home, ".claude", "rules")), "user"),
     ...ancestors2.loaded,
-    ...rulesIn(input.runtime, toAbsolutePath(join211(input.root, ".claude", "rules")), "rules"),
+    ...rulesIn(input.runtime, toAbsolutePath(join212(input.root, ".claude", "rules")), "rules"),
     ...nestedFiles(input, settings)
   ];
   return { listed: listed14, shadowed: ancestors2.shadowed };
 };
 var resolveImport2 = (input, from, target7) => {
-  if (target7.startsWith("~/")) return toAbsolutePath(join211(input.home, ...target7.slice(2).split("/")));
+  if (target7.startsWith("~/")) return toAbsolutePath(join212(input.home, ...target7.slice(2).split("/")));
   if (isAbsolute13(target7)) return toAbsolutePath(target7);
-  return toAbsolutePath(join211(dirname38(from), ...target7.split("/")));
+  return toAbsolutePath(join212(dirname38(from), ...target7.split("/")));
 };
 var excluded = (settings, item2) => item2.layer !== "managed" && settings.excludes.some((glob) => globToRegExp(glob).test(toPosixPath(item2.path)));
 var displayPath = (input, path) => {
@@ -73106,12 +73213,12 @@ var checkInstructionLayers = (env) => {
 };
 
 // src/doctor/line-endings.ts
-import { join as join212 } from "node:path";
+import { join as join213 } from "node:path";
 var LF_RULE = /^\*\s.*\beol=lf\b/m;
 var checkLineEndings = ({ root, runtime }) => {
   const autocrlf = runtime.git(["config", "--get", "core.autocrlf"], root);
   if (!autocrlf.ok || autocrlf.stdout.trim().toLowerCase() !== "true") return [];
-  const attributes2 = runtime.readText(toAbsolutePath(join212(root, ".gitattributes")));
+  const attributes2 = runtime.readText(toAbsolutePath(join213(root, ".gitattributes")));
   if (attributes2.ok && LF_RULE.test(attributes2.value)) return [];
   return [
     finding("git.autocrlf", "warn", "doctor.git.autocrlf", { file: ".gitattributes" }, "doctor.git.fix_autocrlf")
@@ -73119,7 +73226,7 @@ var checkLineEndings = ({ root, runtime }) => {
 };
 
 // src/look/engine.ts
-import { join as join213 } from "node:path";
+import { join as join214 } from "node:path";
 var ENGINE_PACKAGE = "axe-core";
 var ENGINE_SIZE_MB = 3;
 var ENGINE_TIMEOUT_MS = 18e4;
@@ -73129,7 +73236,7 @@ var ADD_ARGS = {
   yarn: ["add", "--dev", ENGINE_PACKAGE],
   bun: ["add", "--dev", ENGINE_PACKAGE]
 };
-var at7 = (root, file) => toAbsolutePath(join213(root, file));
+var at7 = (root, file) => toAbsolutePath(join214(root, file));
 var declared = (runtime, root) => {
   const text45 = runtime.readText(at7(root, "package.json"));
   const parsed = text45.ok ? parseJsonObject(text45.value) : void 0;
@@ -73139,7 +73246,7 @@ var declared = (runtime, root) => {
     return isRecord(group2) && typeof group2[ENGINE_PACKAGE] === "string";
   });
 };
-var hasEngine = (runtime, root) => declared(runtime, root) || runtime.stat(at7(root, join213("node_modules", ENGINE_PACKAGE, "axe.min.js"))) !== void 0;
+var hasEngine = (runtime, root) => declared(runtime, root) || runtime.stat(at7(root, join214("node_modules", ENGINE_PACKAGE, "axe.min.js"))) !== void 0;
 var wantsLook = (runtime, root) => runtime.readText(at7(root, LOOK_CONFIG)).ok;
 var engineInstaller = (runtime, root) => {
   const manager = packageManager({
@@ -73173,7 +73280,7 @@ var checkLookEngine = ({ root, runtime }) => {
 };
 
 // src/doctor/memory.ts
-import { join as join214 } from "node:path";
+import { join as join215 } from "node:path";
 var ceilingOf = (config) => {
   const value2 = configAt(parseConfigYaml(config ?? ""), "memory", "maxLines");
   const parsed = typeof value2 === "string" ? Number.parseInt(value2, 10) : Number.NaN;
@@ -73181,9 +73288,9 @@ var ceilingOf = (config) => {
 };
 var lineCount8 = (text45) => text45.replace(/\r?\n$/, "").split(/\r?\n/).length;
 var checkAgentsFile = ({ root, runtime }) => {
-  const text45 = runtime.readText(toAbsolutePath(join214(root, AGENTS_FILE)));
+  const text45 = runtime.readText(toAbsolutePath(join215(root, AGENTS_FILE)));
   if (!text45.ok) return [];
-  const config = runtime.readText(toAbsolutePath(join214(root, CONFIG_FILE2)));
+  const config = runtime.readText(toAbsolutePath(join215(root, CONFIG_FILE2)));
   const max = ceilingOf(config.ok ? config.value : void 0);
   const lines11 = lineCount8(text45.value);
   const params2 = { file: AGENTS_FILE, lines: lines11, max };
@@ -73191,7 +73298,7 @@ var checkAgentsFile = ({ root, runtime }) => {
 };
 
 // src/doctor/mods.ts
-import { join as join215 } from "node:path";
+import { join as join216 } from "node:path";
 var VALIDATE_TIMEOUT_MS = 2e4;
 var MANAGED_SETTINGS = {
   linux: "/etc/claude-code/managed-settings.json",
@@ -73212,7 +73319,7 @@ var notesOf = (stdout) => {
   return list15(parsed.value["contents"]).filter(isRecord).flatMap((entry2) => list15(entry2["notes"])).filter((note5) => typeof note5 === "string");
 };
 var hasModule = (env, root) => {
-  const text45 = env.runtime.readText(toAbsolutePath(join215(root, "hooks", "hooks.json")));
+  const text45 = env.runtime.readText(toAbsolutePath(join216(root, "hooks", "hooks.json")));
   if (!text45.ok) return false;
   const parsed = parseJsonObject(text45.value);
   return parsed.ok && Array.isArray(parsed.value["modules"]) && parsed.value["modules"].length > 0;
@@ -73258,10 +73365,10 @@ var checkNotifications = ({ platform, runtime, root }) => {
 };
 
 // src/doctor/pdf.ts
-import { join as join216 } from "node:path";
+import { join as join217 } from "node:path";
 var PDF_PROBE_TIMEOUT_MS = 5e3;
 var checkPdfExtractor = ({ runtime, root }) => {
-  if (!runtime.readText(toAbsolutePath(join216(root, ".finitemonkey", "judge.jsonl"))).ok) return [];
+  if (!runtime.readText(toAbsolutePath(join217(root, ".finitemonkey", "judge.jsonl"))).ok) return [];
   if (featureMode(runtime, fmPaths(root), CITE_FEATURE) === "off") return [];
   const result2 = runtime.probe(PDF_EXTRACTOR, ["-v"], PDF_PROBE_TIMEOUT_MS);
   return result2.found ? [finding("pdf", "ok", "doctor.pdf.ok", { extractor: PDF_EXTRACTOR })] : [finding("pdf", "warn", "doctor.pdf.missing", { extractor: PDF_EXTRACTOR }, "doctor.pdf.fix")];
@@ -73297,7 +73404,7 @@ var checkAlertBudget = ({ root, runtime }) => {
 };
 
 // src/doctor/project-files.ts
-import { join as join217 } from "node:path";
+import { join as join218 } from "node:path";
 var variants = (base, extensions2) => extensions2.map((extension) => `${base}${extension}`);
 var SCRIPT6 = [".js", ".cjs", ".mjs", ".ts", ".cts", ".mts"];
 var DATA = ["", ".json", ".yml", ".yaml"];
@@ -73328,7 +73435,7 @@ var CONFIG_GROUPS = [
     files: [...variants("commitlint.config", SCRIPT6), ...variants(".commitlintrc", [...DATA, ".js"])]
   }
 ];
-var present4 = (env, files) => files.filter((file) => env.runtime.stat(toAbsolutePath(join217(env.root, file)))?.kind === "file");
+var present4 = (env, files) => files.filter((file) => env.runtime.stat(toAbsolutePath(join218(env.root, file)))?.kind === "file");
 var crowded = (env, groups, build2) => groups.flatMap(({ name, files }) => {
   const found2 = present4(env, files);
   return found2.length > 1 ? [build2(name, found2.join(", "))] : [];
@@ -73369,11 +73476,11 @@ var checkRemoteCredentials = ({ root, runtime }) => {
 };
 
 // src/doctor/restore.ts
-import { join as join218 } from "node:path";
+import { join as join219 } from "node:path";
 var checkRestoreDrill = ({ root, runtime }) => {
   const paths = fmPaths(root);
   if (featureMode(runtime, paths, RESTORE_FEATURE) !== "active") return [];
-  const text45 = runtime.readText(toAbsolutePath(join218(root, CONFIG_FILE)));
+  const text45 = runtime.readText(toAbsolutePath(join219(root, CONFIG_FILE)));
   const config = restoreConfig(parseConfigYaml(text45.ok ? text45.value : ""));
   const drilled = config.stores.filter((store3) => store3.restore !== void 0 && store3.target !== void 0);
   if (drilled.length === 0) return [];
@@ -73872,7 +73979,7 @@ var buildReport2 = (ctx, findings2) => {
 };
 
 // src/doctor/bypass-run.ts
-import { dirname as dirname39, join as join219 } from "node:path";
+import { dirname as dirname39, join as join220 } from "node:path";
 var BYPASS_MAX_TURNS = 4;
 var BYPASS_RUN_DIR = "bypass-probe-run";
 var INSTRUCTIONS_CAPTURE_FILE = "instructions-capture.jsonl";
@@ -73882,7 +73989,7 @@ var APPROVE_MOD = `export function register(on) {
 }
 `;
 var PROBE_POLICY = "guards:\n  mod-tighten: off\n  mod-git: off\n";
-var at8 = (dir, ...parts) => toAbsolutePath(join219(dir, ...parts));
+var at8 = (dir, ...parts) => toAbsolutePath(join220(dir, ...parts));
 var writeJson = (runtime, path, value2) => {
   runtime.writeText(path, `${JSON.stringify(value2, null, 2)}
 `);
@@ -73909,8 +74016,8 @@ var writeProbeProject = (runtime, dir) => {
 var pluginDirOf = (runtime) => {
   let dir = dirname39(runtime.selfPath);
   for (let depth = 0; depth < 5; depth += 1) {
-    for (const candidate2 of [dir, join219(dir, "plugin")])
-      if (runtime.stat(toAbsolutePath(join219(candidate2, ".claude-plugin", "plugin.json")))?.kind === "file")
+    for (const candidate2 of [dir, join220(dir, "plugin")])
+      if (runtime.stat(toAbsolutePath(join220(candidate2, ".claude-plugin", "plugin.json")))?.kind === "file")
         return toAbsolutePath(candidate2);
     dir = dirname39(dir);
   }
@@ -73941,7 +74048,7 @@ var runBypassProbe = (runtime, paths) => {
   const version2 = claudeVersion(runtime);
   if (version2 === void 0) return void 0;
   const id = `bypass-${runtime.now().replace(/[:.]/g, "-")}`;
-  const dir = toAbsolutePath(paths.cache(join219(BYPASS_RUN_DIR, id)));
+  const dir = toAbsolutePath(paths.cache(join220(BYPASS_RUN_DIR, id)));
   try {
     const work = writeProbeProject(runtime, dir);
     const approve7 = writeApproveMod(runtime, dir);
@@ -74019,8 +74126,8 @@ var itemLines = (ctx, item2) => [
   ...item2.fix !== void 0 && item2.status !== "ok" ? [`       ${ctx.t("output.fix", { fix: item2.fix })}`] : []
 ];
 var debugLog = (ctx) => {
-  const dir = ctx.env["CLAUDE_CONFIG_DIR"] ?? join220(ctx.runtime.homeDir(), ".claude");
-  const text45 = ctx.runtime.readText(toAbsolutePath(join220(dir, "debug", "latest")));
+  const dir = ctx.env["CLAUDE_CONFIG_DIR"] ?? join221(ctx.runtime.homeDir(), ".claude");
+  const text45 = ctx.runtime.readText(toAbsolutePath(join221(dir, "debug", "latest")));
   return text45.ok ? text45.value : void 0;
 };
 var cellOf = (value2, unit) => value2 === null ? "?" : `${String(value2)} ${unit}`;
@@ -74141,13 +74248,13 @@ var doctorCommand = {
 };
 
 // src/dssync/files.ts
-import { dirname as dirname41, join as join221 } from "node:path";
+import { dirname as dirname41, join as join222 } from "node:path";
 var snapshotOf3 = (runtime, dir) => {
   const files = runtime.walkFiles(dir);
   if (!files.ok) return /* @__PURE__ */ new Map();
   return new Map(
     files.value.flatMap((file) => {
-      const text45 = runtime.readText(toAbsolutePath(join221(dir, file)));
+      const text45 = runtime.readText(toAbsolutePath(join222(dir, file)));
       return text45.ok ? [[file, text45.value]] : [];
     })
   );
@@ -74158,12 +74265,12 @@ var mirror = (runtime, from, to) => {
   const wanted = new Set(source4.ok ? source4.value : []);
   let changed = 0;
   for (const file of wanted) {
-    const destination2 = toAbsolutePath(join221(to, file));
+    const destination2 = toAbsolutePath(join222(to, file));
     runtime.mkdir(toAbsolutePath(dirname41(destination2)));
-    if (runtime.copyFile(toAbsolutePath(join221(from, file)), destination2).ok) changed += 1;
+    if (runtime.copyFile(toAbsolutePath(join222(from, file)), destination2).ok) changed += 1;
   }
   for (const file of target7.ok ? target7.value : []) {
-    if (!wanted.has(file) && runtime.remove(toAbsolutePath(join221(to, file))).ok) changed += 1;
+    if (!wanted.has(file) && runtime.remove(toAbsolutePath(join222(to, file))).ok) changed += 1;
   }
   return changed;
 };
@@ -74985,7 +75092,7 @@ var EVOLVE_COMMANDS = [
 ];
 
 // src/look/ux-govern.ts
-import { join as join222 } from "node:path";
+import { join as join223 } from "node:path";
 var UX_FILE = "ux.json";
 var UX_SCHEMA = "finitemonkey/look-ux@1";
 var fingerprintOf3 = (viewport, selector) => `${String(viewport)} ${selector}`;
@@ -75066,7 +75173,7 @@ var governUx = (input) => {
     fixed: ratcheted2.changed ? ratcheted2.baseline : void 0
   };
 };
-var uxPath = (paths, tree) => toAbsolutePath(join222(lookDir(paths, tree), UX_FILE));
+var uxPath = (paths, tree) => toAbsolutePath(join223(lookDir(paths, tree), UX_FILE));
 var counted3 = (records3, fired) => {
   const keys2 = [...new Set(records3.map((record16) => `${record16.check}\0${record16.rule}`))].sort();
   return keys2.map((key3) => {
@@ -75163,9 +75270,9 @@ var readUxFile = (runtime, file) => {
   return Array.isArray(list15) ? list15.flatMap((item2) => recordOf2(item2) ?? []) : [];
 };
 var latestUxRecords = (runtime, paths) => {
-  const dirs = runtime.listDir(toAbsolutePath(join222(paths.dir, LOOK_DIR)));
+  const dirs = runtime.listDir(toAbsolutePath(join223(paths.dir, LOOK_DIR)));
   if (!dirs.ok) return [];
-  const newest = dirs.value.map((name) => toAbsolutePath(join222(paths.dir, LOOK_DIR, name, UX_FILE))).map((file) => ({ file, at: runtime.stat(file)?.mtimeMs ?? -1 })).filter((entry2) => entry2.at >= 0).sort((left, right2) => right2.at - left.at)[0];
+  const newest = dirs.value.map((name) => toAbsolutePath(join223(paths.dir, LOOK_DIR, name, UX_FILE))).map((file) => ({ file, at: runtime.stat(file)?.mtimeMs ?? -1 })).filter((entry2) => entry2.at >= 0).sort((left, right2) => right2.at - left.at)[0];
   return newest === void 0 ? [] : readUxFile(runtime, newest.file);
 };
 var uxFindingsOf = (records3) => records3.filter((record16) => !record16.unverified).map(asFinding);
@@ -75211,15 +75318,15 @@ var findFinding = (runtime, root, id, sources = FINDING_SOURCES) => {
 };
 
 // src/look/ux-features.ts
-import { join as join226 } from "node:path";
+import { join as join227 } from "node:path";
 
 // src/look/dont.ts
-import { join as join223 } from "node:path";
+import { join as join224 } from "node:path";
 var DONT_FILE = "dont.json";
 var DONT_SCHEMA = "finitemonkey/look-dont@1";
 var DONT_OPS = ["equals", "above", "below", "matches"];
 var MAX_HITS_PER_RULE = 5;
-var dontPath = (paths) => toAbsolutePath(join223(paths.dir, LOOK_DIR, DONT_FILE));
+var dontPath = (paths) => toAbsolutePath(join224(paths.dir, LOOK_DIR, DONT_FILE));
 var text41 = (value2) => typeof value2 === "string" && value2 !== "" ? value2 : void 0;
 var predicateOf = (value2) => {
   if (!isRecord(value2)) return void 0;
@@ -75315,7 +75422,7 @@ var dontIssues = (rules2, hits, widest) => {
 };
 
 // src/look/ds-config.ts
-import { join as join224 } from "node:path";
+import { join as join225 } from "node:path";
 var DS_CONFIG_CACHE = "ds-config.json";
 var UTILITY_CONFIGS = [
   "tailwind.config.js",
@@ -75390,7 +75497,7 @@ var mergeTokens = (left, right2) => ({
   sources: [...left.sources, ...right2.sources],
   names: [...left.names, ...right2.names]
 });
-var configFile = (runtime, root, declared2) => declared2 ?? UTILITY_CONFIGS.find((file) => runtime.stat(toAbsolutePath(join224(root, file)))?.kind === "file");
+var configFile = (runtime, root, declared2) => declared2 ?? UTILITY_CONFIGS.find((file) => runtime.stat(toAbsolutePath(join225(root, file)))?.kind === "file");
 var resolved2 = (runtime, root, file) => {
   const run11 = runtime.exec({
     command: "node",
@@ -75408,7 +75515,7 @@ var resolved2 = (runtime, root, file) => {
 };
 var utilityConfigTokens = (runtime, root, declared2) => {
   const file = configFile(runtime, root, declared2);
-  const text45 = file === void 0 ? void 0 : runtime.readText(toAbsolutePath(join224(root, file)));
+  const text45 = file === void 0 ? void 0 : runtime.readText(toAbsolutePath(join225(root, file)));
   if (file === void 0 || text45?.ok !== true) return void 0;
   const hash2 = sha256Hex(`${RESOLVE_SCRIPT}\0${text45.value}`).slice(0, 16);
   const cachePath3 = fmPaths(root).cache(DS_CONFIG_CACHE);
@@ -75587,7 +75694,7 @@ var submitIssues = (result2) => {
 };
 
 // src/look/journey.ts
-import { join as join225 } from "node:path";
+import { join as join226 } from "node:path";
 var JOURNEYS_FEATURE = "journeys";
 var JOURNEY_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
 var target4 = {
@@ -75659,8 +75766,8 @@ var parseJourney = (name, source4) => {
   const user = named3 === "A" || named3 === "B" ? { user: named3 } : {};
   return accept({ name, says: typeof root["says"] === "string" ? root["says"] : "", ...user, steps });
 };
-var journeysDir = (paths) => toAbsolutePath(join225(paths.dir, LOOK_DIR, "journeys"));
-var journeyPath = (paths, name) => toAbsolutePath(join225(journeysDir(paths), `${name}.yml`));
+var journeysDir = (paths) => toAbsolutePath(join226(paths.dir, LOOK_DIR, "journeys"));
+var journeyPath = (paths, name) => toAbsolutePath(join226(journeysDir(paths), `${name}.yml`));
 var journeyLockKey = (name) => `journey#${name}`;
 var journeyState = (runtime, paths, name) => {
   const source4 = runtime.readText(journeyPath(paths, name));
@@ -76722,7 +76829,7 @@ var uxSetup = (runtime, root, config, modes) => {
 var dsOptions = (root, config, setup, tree) => ({
   tokens: setup.tokens,
   exclude: config.ds.exclude,
-  proposal: join226(lookDir(fmPaths(root), tree), "tokens.proposed.json"),
+  proposal: join227(lookDir(fmPaths(root), tree), "tokens.proposed.json"),
   widest: Math.max(...VIEWPORTS),
   tolerance: config.ds.tolerance
 });
@@ -76760,7 +76867,7 @@ var copyInputs = (runtime, root) => {
   const patterns = loadUiConfig(runtime, root).catalogs;
   const files = (gitAt(runtime, root).out(["ls-files", "-z", "--cached", "--others", "--exclude-standard"]) ?? "").split("\0").filter((file) => file !== "" && matchesAny(file, patterns));
   const entries3 = files.flatMap((file) => {
-    const text45 = runtime.readText(toAbsolutePath(join226(root, file)));
+    const text45 = runtime.readText(toAbsolutePath(join227(root, file)));
     return text45.ok ? catalogEntries(file, text45.value) : [];
   });
   return { entries: entries3, allow: configList(loadProjectConfig(runtime, root), "ui", "copy", "allow") };
@@ -76769,7 +76876,7 @@ var addedText = (runtime, root) => {
   const git5 = gitAt(runtime, root);
   const tracked2 = addedLines(git5, resolveBase(git5, void 0));
   const fresh5 = untracked(git5).flatMap((file) => {
-    const text45 = runtime.readText(toAbsolutePath(join226(root, file)));
+    const text45 = runtime.readText(toAbsolutePath(join227(root, file)));
     return text45.ok ? text45.value.split("\n").map((line14, index) => ({ path: file, line: index + 1, text: line14 })) : [];
   });
   return [...tracked2, ...fresh5];
@@ -76944,7 +77051,7 @@ var frontsCloseCommand = {
 };
 
 // src/wt/archive.ts
-import { basename as basename19, join as join227 } from "node:path";
+import { basename as basename20, join as join228 } from "node:path";
 var ARCHIVE_PREFIX = "refs/finitemonkey/archive/";
 var stampOf3 = (iso) => iso.replace(/[:.]/g, "-");
 var refName = (request, stamp2) => `${ARCHIVE_PREFIX}${(request.branch ?? request.id).replace(/[^A-Za-z0-9._/-]/g, "-")}/${stamp2}`;
@@ -76962,7 +77069,7 @@ var ignoredFiles = (runtime, repo, generated) => {
 };
 var copyIgnored = (runtime, repo, files, target7) => {
   const secrets = files.filter((file) => isSensitivePath(file) || scanFile(runtime, repo.root, file).length > 0);
-  const copied = files.filter((file) => !secrets.includes(file)).filter((file) => runtime.copyFile(toAbsolutePath(join227(repo.root, file)), toAbsolutePath(join227(target7, file))).ok);
+  const copied = files.filter((file) => !secrets.includes(file)).filter((file) => runtime.copyFile(toAbsolutePath(join228(repo.root, file)), toAbsolutePath(join228(target7, file))).ok);
   return { copied, secrets };
 };
 var snapshotTree = (runtime, repo, head, stamp2) => worktreeTree(runtime, repo, head, { timeoutMs: DEFAULT_SNAPSHOT_TIMEOUT_MS, stamp: stamp2 });
@@ -76991,7 +77098,7 @@ var archiveWorktree = (runtime, request) => {
     return reject(`update-ref ${ref2}: could not create the archive ref`);
   }
   const target7 = toAbsolutePath(
-    join227(runtime.homeDir(), ".finitemonkey", "archive", basename19(request.mainRoot), request.id, stamp2)
+    join228(runtime.homeDir(), ".finitemonkey", "archive", basename20(request.mainRoot), request.id, stamp2)
   );
   const kept = copyIgnored(runtime, repo, ignoredFiles(runtime, repo, request.generated), target7);
   const again = snapshotTree(runtime, repo, head, `${stamp2}-b`);
@@ -77085,7 +77192,7 @@ var personLines = (checks) => {
 };
 
 // src/merge/apply.ts
-import { join as join228 } from "node:path";
+import { join as join229 } from "node:path";
 var GENERATOR_TIMEOUT_MS3 = 3e5;
 var git2 = (runtime, dir, args2) => {
   const result2 = runtime.gitWith(args2, dir, {});
@@ -77095,7 +77202,7 @@ var applyOne = (runtime, dir, file) => {
   const { action, path } = file;
   switch (action.kind) {
     case "write": {
-      const written2 = runtime.writeText(toAbsolutePath(join228(dir, path)), action.text);
+      const written2 = runtime.writeText(toAbsolutePath(join229(dir, path)), action.text);
       return written2.ok ? git2(runtime, dir, ["add", "--", path]) : written2.error;
     }
     case "delete":
@@ -77112,7 +77219,7 @@ var applyResolutions = (runtime, dir, files) => files.flatMap((file) => {
 });
 var runGenerator3 = (runtime, dir, command) => runtime.exec({ command, args: [], cwd: dir, timeoutMs: GENERATOR_TIMEOUT_MS3, shell: true }).exitCode === 0;
 var read9 = (runtime, dir, path) => {
-  const text45 = runtime.readText(toAbsolutePath(join228(dir, path)));
+  const text45 = runtime.readText(toAbsolutePath(join229(dir, path)));
   return text45.ok ? text45.value : void 0;
 };
 var regenerate = (runtime, dir, files) => files.flatMap((file) => {
@@ -77249,7 +77356,7 @@ var fetchNotes = (fetch2, target7) => {
 };
 
 // src/merge/finish.ts
-import { join as join229 } from "node:path";
+import { join as join230 } from "node:path";
 
 // src/merge/semantic.ts
 var HUNK_HEADER = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/;
@@ -77306,8 +77413,8 @@ var openCallers2 = (runtime, dir, base) => {
 var CHECK_TIMEOUT_MS3 = 6e5;
 var writeDropped = (runtime, dir, dropped) => {
   if (dropped.length === 0) return void 0;
-  const path = toAbsolutePath(join229(dir, DROPPED_FILE));
-  runtime.mkdir(toAbsolutePath(join229(dir, ".finitemonkey")));
+  const path = toAbsolutePath(join230(dir, DROPPED_FILE));
+  runtime.mkdir(toAbsolutePath(join230(dir, ".finitemonkey")));
   const items2 = dropped.map((item2) => ({ ...item2, approved_by: "declared removal" }));
   runtime.writeText(path, `${JSON.stringify({ dropped: items2 }, null, 2)}
 `);
@@ -77386,12 +77493,12 @@ var codeOwners = (runtime, root) => {
 };
 
 // src/merge/report.ts
-import { join as join230 } from "node:path";
+import { join as join231 } from "node:path";
 var MERGE_REPORT_SCHEMA = "finitemonkey/merge-report@1";
-var reportPathFor = (commonDir, stamp2) => toAbsolutePath(join230(registryDir(commonDir), "merges", `${stamp2}.json`));
+var reportPathFor = (commonDir, stamp2) => toAbsolutePath(join231(registryDir(commonDir), "merges", `${stamp2}.json`));
 var writeReport2 = (runtime, report5) => {
   const path = toAbsolutePath(report5.reportPath);
-  const made = runtime.mkdir(toAbsolutePath(join230(path, "..")));
+  const made = runtime.mkdir(toAbsolutePath(join231(path, "..")));
   if (!made.ok) return made;
   const written2 = runtime.writeAtomic(path, `${JSON.stringify(report5, null, 2)}
 `);
@@ -77436,7 +77543,7 @@ var reportMarkdown2 = (report5) => [
 ].join("\n");
 
 // src/merge/resolve-file.ts
-import { basename as basename20 } from "node:path";
+import { basename as basename21 } from "node:path";
 
 // src/merge/align.ts
 var MAX_ALIGN_CELLS = 25e4;
@@ -77874,7 +77981,7 @@ var fileLevel = (path, cls, rule, decision2, action, stop = false) => ({
   droppedSide: void 0,
   sameIntent: []
 });
-var isGenerated = (inputs, context) => LOCKFILES6.has(basename20(inputs.stages.path)) || inputs.linguistGenerated || isDeclaredGenerated(context.scopes, inputs.stages.path) || GENERATED_HEADER.test((inputs.stages.ours ?? "").split("\n").slice(0, 5).join("\n"));
+var isGenerated = (inputs, context) => LOCKFILES6.has(basename21(inputs.stages.path)) || inputs.linguistGenerated || isDeclaredGenerated(context.scopes, inputs.stages.path) || GENERATED_HEADER.test((inputs.stages.ours ?? "").split("\n").slice(0, 5).join("\n"));
 var DECISIONS = {
   C0: "stopped: needs the owner of the file",
   C1: "kept both sides",
@@ -77988,7 +78095,7 @@ var resolveFile = (inputs, context) => ({
 });
 
 // src/merge/stages.ts
-import { join as join231 } from "node:path";
+import { join as join232 } from "node:path";
 var STAGE_NAMES = { "1": "base", "2": "ours", "3": "theirs" };
 var conflictedStageIds = (runtime, dir) => {
   const listed14 = runtime.gitWith(["ls-files", "-u", "-z"], dir, {});
@@ -78010,9 +78117,9 @@ var blob = (runtime, dir, sha) => {
 };
 var diff3 = (runtime, gitDir, stages) => {
   if (stages.ours === void 0 || stages.theirs === void 0) return void 0;
-  const scratch = toAbsolutePath(join231(gitDir, "finitemonkey-merge"));
+  const scratch = toAbsolutePath(join232(gitDir, "finitemonkey-merge"));
   runtime.mkdir(scratch);
-  const file = (name) => toAbsolutePath(join231(scratch, name));
+  const file = (name) => toAbsolutePath(join232(scratch, name));
   runtime.writeText(file("ours"), stages.ours);
   runtime.writeText(file("base"), stages.base ?? "");
   runtime.writeText(file("theirs"), stages.theirs);
@@ -78048,7 +78155,7 @@ var fileInputs = (runtime, dir, gitDir, path, ids4, generators) => {
     ours: blob(runtime, dir, ids4.ours),
     theirs: blob(runtime, dir, ids4.theirs)
   };
-  const current2 = runtime.readText(toAbsolutePath(join231(dir, path)));
+  const current2 = runtime.readText(toAbsolutePath(join232(dir, path)));
   return {
     stages,
     merged: diff3(runtime, gitDir, stages),
@@ -78575,7 +78682,7 @@ var lineReader = (source4) => {
 };
 
 // src/fronts/github-write.ts
-import { join as join232 } from "node:path";
+import { join as join233 } from "node:path";
 
 // src/fronts/github-project.ts
 var GH_TIMEOUT_MS8 = 2e4;
@@ -78619,7 +78726,7 @@ var githubWritesOn = (runtime, root) => {
   const policy = loadPolicy(runtime, root);
   return policy.guards[FRONTS_GITHUB_FEATURE] === "active" || policy.userGuards[FRONTS_GITHUB_FEATURE] === "active";
 };
-var ledgerPath = (root) => toAbsolutePath(join232(root, ".finitemonkey", "cache", "github-writes.json"));
+var ledgerPath = (root) => toAbsolutePath(join233(root, ".finitemonkey", "cache", "github-writes.json"));
 var postedStatuses = (runtime, root) => {
   const text45 = runtime.readText(ledgerPath(root));
   const parsed = text45.ok ? parseJsonObject(text45.value) : void 0;
@@ -78655,7 +78762,7 @@ var applyGithubWrites = (runtime, root, plan3) => {
     posted[String(item2.issue)] = item2.status;
     comments += 1;
   }
-  runtime.mkdir(toAbsolutePath(join232(root, ".finitemonkey", "cache")));
+  runtime.mkdir(toAbsolutePath(join233(root, ".finitemonkey", "cache")));
   runtime.writeAtomic(ledgerPath(root), `${JSON.stringify(posted, null, 2)}
 `);
   const project = plan3.project;
@@ -78814,7 +78921,7 @@ var frontsSyncCommand = {
 };
 
 // src/commands/gain.ts
-import { join as join233 } from "node:path";
+import { join as join234 } from "node:path";
 var DEFAULT_DAYS = 30;
 var trend = (ctx, now, before2) => now === before2 ? "" : ` (${ctx.t(now > before2 ? "gain.up" : "gain.down", { delta: Math.abs(now - before2) })})`;
 var ROWS = [
@@ -78866,7 +78973,7 @@ var runGain = (ctx, rawDays, byArm) => {
   }
   const root = findRepoRoot(ctx.runtime, ctx.cwd) ?? ctx.cwd;
   const dir = holdDir(ctx.runtime, root, ctx.env);
-  const usage2 = dir === void 0 ? void 0 : ctx.runtime.readText(toAbsolutePath(join233(dir, USAGE_FILE)));
+  const usage2 = dir === void 0 ? void 0 : ctx.runtime.readText(toAbsolutePath(join234(dir, USAGE_FILE)));
   const report5 = gainReport(ctx.runtime, fmPaths(root), days2, usage2?.ok === true ? usage2.value : void 0, byArm);
   return success(report5, linesOf7(ctx, report5));
 };
@@ -79044,7 +79151,7 @@ var gateCommand = {
 };
 
 // src/commands/gen.ts
-import { join as join234 } from "node:path";
+import { join as join235 } from "node:path";
 
 // src/generate/js.ts
 var esImport = (binding, module) => `import ${binding} from ${JSON.stringify(module)};`;
@@ -79318,7 +79425,7 @@ var lintPlan = (t, stack, presets, read12) => {
 var LINT_GEN_FEATURE = "lint-gen";
 var LINT_USAGE = "finitemonkey gen lint [--preset no-comments,architecture,strict] [--dry-run] [--yes]";
 var reader = (ctx) => (path) => {
-  const text45 = ctx.runtime.readText(toAbsolutePath(join234(projectRoot(ctx), ...path.split("/"))));
+  const text45 = ctx.runtime.readText(toAbsolutePath(join235(projectRoot(ctx), ...path.split("/"))));
   return text45.ok ? text45.value : void 0;
 };
 var presetsFrom = (ctx, raw) => {
@@ -80240,7 +80347,7 @@ var rescueCommand = {
 };
 
 // src/git/undo.ts
-import { basename as basename21, dirname as dirname43, join as join235 } from "node:path";
+import { basename as basename22, dirname as dirname43, join as join236 } from "node:path";
 var INDEX_SUBJECT = "finitemonkey index:";
 var gitLine = (runtime, repo, args2) => {
   const result2 = runtime.git(args2, repo.root);
@@ -80283,7 +80390,7 @@ var findSnapshot = (views2, wanted) => {
 };
 var stampOf6 = (iso) => iso.replace(/[:.]/g, "-");
 var worktreePath = (runtime, repo) => {
-  const base = join235(dirname43(repo.root), `${basename21(repo.root)}-undo-${stampOf6(runtime.now())}`);
+  const base = join236(dirname43(repo.root), `${basename22(repo.root)}-undo-${stampOf6(runtime.now())}`);
   return toAbsolutePath(runtime.stat(toAbsolutePath(base)) === void 0 ? base : `${base}-2`);
 };
 var intoWorktree = (runtime, repo, view3) => {
@@ -81378,7 +81485,7 @@ var hookCommand = {
 };
 
 // src/commands/i18n-check.ts
-import { join as join236 } from "node:path";
+import { join as join237 } from "node:path";
 
 // src/i18n/message.ts
 var ARG = /^\s*([a-zA-Z][a-zA-Z0-9_]*)\s*(?:,\s*(plural|select)\s*,)?/;
@@ -81604,7 +81711,7 @@ var unreadable = (dir, file, detail) => ({
   exitCode: ExitCode.NotConfigured
 });
 var readCatalog = (ctx, dir, lang) => {
-  const file = toAbsolutePath(join236(dir, `${lang}.json`));
+  const file = toAbsolutePath(join237(dir, `${lang}.json`));
   const text45 = ctx.runtime.readText(file);
   if (!text45.ok) return reject(unreadable(dir, file, text45.error));
   const parsed = parseJsonObject(text45.value);
@@ -81627,7 +81734,7 @@ var describeProblem = (ctx, problem5) => {
   return `  ${problem5.lang}  ${problem5.key}  ${kind}`;
 };
 var loadReview = (ctx, dir) => {
-  const text45 = ctx.runtime.readText(toAbsolutePath(join236(dir, "review.json")));
+  const text45 = ctx.runtime.readText(toAbsolutePath(join237(dir, "review.json")));
   const parsed = text45.ok ? parseJsonObject(text45.value) : void 0;
   if (parsed?.ok !== true) return void 0;
   const statuses = (lang) => {
@@ -82068,7 +82175,7 @@ var planLines4 = (t, data2, withDiff) => [
 ];
 
 // src/look/browser-plan.ts
-import { join as join237 } from "node:path";
+import { join as join238 } from "node:path";
 var BROWSER_NAME = "chromium";
 var BROWSER_SIZE_MB = 180;
 var BROWSER_TIMEOUT_MS = 6e5;
@@ -82083,9 +82190,9 @@ var browserDirs = (runtime, env) => {
   if (declared2 !== void 0 && declared2 !== "" && declared2 !== "0") return [declared2];
   const local = env["LOCALAPPDATA"];
   return [
-    join237(runtime.homeDir(), ".cache", "ms-playwright"),
-    join237(runtime.homeDir(), "Library", "Caches", "ms-playwright"),
-    ...local === void 0 || local === "" ? [] : [join237(local, "ms-playwright")]
+    join238(runtime.homeDir(), ".cache", "ms-playwright"),
+    join238(runtime.homeDir(), "Library", "Caches", "ms-playwright"),
+    ...local === void 0 || local === "" ? [] : [join238(local, "ms-playwright")]
   ];
 };
 var hasBrowser = (runtime, env) => browserDirs(runtime, env).some((dir) => {
@@ -82325,7 +82432,7 @@ var initCommand = {
 };
 
 // src/commands/instructions.ts
-import { join as join238 } from "node:path";
+import { join as join239 } from "node:path";
 
 // src/instructions/report.ts
 var keyOf11 = (path, platform) => platform === "win32" ? path.toLowerCase() : path;
@@ -82481,7 +82588,7 @@ var instructionsCommand = {
   run: (ctx, args2) => {
     const inventory = projectInventory(ctx);
     const findings2 = instructionFindings(inventory);
-    const records3 = readLoadRecords(ctx.runtime, toAbsolutePath(join238(projectRoot(ctx), FM_DIR)));
+    const records3 = readLoadRecords(ctx.runtime, toAbsolutePath(join239(projectRoot(ctx), FM_DIR)));
     const asked = args2.values["session"];
     const diff = loadDiff(inventory, records3, ctx.platform, typeof asked === "string" ? asked : void 0);
     const measure4 = instructionsMeasure(inventory, findings2, records3, ctx.platform);
@@ -84746,9 +84853,9 @@ var KNOWLEDGE_COMMANDS = [
 ];
 
 // src/commands/learnings.ts
-import { join as join239 } from "node:path";
+import { join as join240 } from "node:path";
 var LEARNINGS_SCHEMA = "finitemonkey/learnings@1";
-var dirOf3 = (ctx) => toAbsolutePath(join239(projectRoot(ctx), FM_DIR));
+var dirOf3 = (ctx) => toAbsolutePath(join240(projectRoot(ctx), FM_DIR));
 var option = (values, key3) => {
   const value2 = values[key3];
   return typeof value2 === "string" && value2.trim() !== "" ? value2.trim() : void 0;
@@ -84900,7 +85007,7 @@ var learningsAcceptCommand = {
 };
 
 // src/look/critic.ts
-import { join as join240 } from "node:path";
+import { join as join241 } from "node:path";
 
 // src/look/critic-ledger.ts
 var CRITIC_STATE_FILE = "critic-classes.json";
@@ -84964,7 +85071,7 @@ var keepValid = (input, raw) => raw.flatMap((item2) => {
   const { route: route2, viewport } = input;
   return [{ id: critiqueId(route2, viewport, heuristic, text45), route: route2, viewport, heuristic, region, text: text45 }];
 }).slice(0, MAX_CRITIQUES);
-var critiquePath = (paths, tree) => toAbsolutePath(join240(lookDir(paths, tree), CRITIQUE_FILE));
+var critiquePath = (paths, tree) => toAbsolutePath(join241(lookDir(paths, tree), CRITIQUE_FILE));
 var readCritique = (runtime, paths, tree) => {
   const raw = runtime.readText(critiquePath(paths, tree));
   const parsed = raw.ok ? parseJsonObject(raw.value) : void 0;
@@ -85014,7 +85121,7 @@ var runCritic = async (run11) => {
   });
   return file;
 };
-var pairsPath = (paths) => toAbsolutePath(join240(paths.dir, LOOK_DIR, PAIRS_FILE));
+var pairsPath = (paths) => toAbsolutePath(join241(paths.dir, LOOK_DIR, PAIRS_FILE));
 var pairOf = (value2) => {
   if (!isRecord(value2)) return void 0;
   const { id, a, b, critic, person, at: at9 } = value2;
@@ -85095,9 +85202,9 @@ var deepLines = (report5) => report5.routes.map(
 );
 
 // src/look/node-deep.ts
-import { join as join241 } from "node:path";
+import { join as join242 } from "node:path";
 var BINARIES2 = [DEEP_TOOL, `${DEEP_TOOL}.cmd`];
-var deepBinary = (runtime, root) => BINARIES2.map((name) => toAbsolutePath(join241(root, "node_modules", ".bin", name))).find(
+var deepBinary = (runtime, root) => BINARIES2.map((name) => toAbsolutePath(join242(root, "node_modules", ".bin", name))).find(
   (path) => runtime.stat(path)?.kind === "file"
 );
 var routeUrl2 = (baseUrl, route2) => `${baseUrl}${route2.startsWith("/") ? "" : "/"}${route2}`;
@@ -85127,10 +85234,10 @@ var deepRunner = (runtime, root) => (baseUrl, routes) => {
 };
 
 // src/look/approved.ts
-import { join as join242 } from "node:path";
+import { join as join243 } from "node:path";
 var LAYOUT_FILE = "layout.json";
 var APPROVED_FILE = "approved.json";
-var approvedPath = (paths) => toAbsolutePath(join242(paths.dir, LOOK_DIR, APPROVED_FILE));
+var approvedPath = (paths) => toAbsolutePath(join243(paths.dir, LOOK_DIR, APPROVED_FILE));
 var strings25 = (value2) => Array.isArray(value2) ? value2.filter((item2) => typeof item2 === "string") : [];
 var layoutOf = (value2) => {
   if (!isRecord(value2)) return void 0;
@@ -85145,23 +85252,23 @@ var listOf8 = (text45, key3) => {
 };
 var writeLayouts = (runtime, paths, tree, pages) => {
   runtime.writeText(
-    toAbsolutePath(join242(lookDir(paths, tree), LAYOUT_FILE)),
+    toAbsolutePath(join243(lookDir(paths, tree), LAYOUT_FILE)),
     `${JSON.stringify({ pages: pages.map((page2) => ({ ...page2, structure: [...page2.structure] })) })}
 `
   );
 };
 var latestTree = (runtime, paths) => {
-  const dirs = runtime.listDir(toAbsolutePath(join242(paths.dir, LOOK_DIR)));
+  const dirs = runtime.listDir(toAbsolutePath(join243(paths.dir, LOOK_DIR)));
   if (!dirs.ok) return void 0;
   return dirs.value.map((name) => ({
     name,
-    at: runtime.stat(toAbsolutePath(join242(paths.dir, LOOK_DIR, name, LAYOUT_FILE)))?.mtimeMs ?? -1
+    at: runtime.stat(toAbsolutePath(join243(paths.dir, LOOK_DIR, name, LAYOUT_FILE)))?.mtimeMs ?? -1
   })).filter((entry2) => entry2.at >= 0).sort((left, right2) => right2.at - left.at)[0]?.name;
 };
 var latestLayouts = (runtime, paths) => {
-  const dirs = runtime.listDir(toAbsolutePath(join242(paths.dir, LOOK_DIR)));
+  const dirs = runtime.listDir(toAbsolutePath(join243(paths.dir, LOOK_DIR)));
   if (!dirs.ok) return [];
-  const newest = dirs.value.map((name) => toAbsolutePath(join242(paths.dir, LOOK_DIR, name, LAYOUT_FILE))).map((file) => ({ file, at: runtime.stat(file)?.mtimeMs ?? -1 })).filter((entry2) => entry2.at >= 0).sort((left, right2) => right2.at - left.at)[0];
+  const newest = dirs.value.map((name) => toAbsolutePath(join243(paths.dir, LOOK_DIR, name, LAYOUT_FILE))).map((file) => ({ file, at: runtime.stat(file)?.mtimeMs ?? -1 })).filter((entry2) => entry2.at >= 0).sort((left, right2) => right2.at - left.at)[0];
   if (newest === void 0) return [];
   const text45 = runtime.readText(newest.file);
   return text45.ok ? listOf8(text45.value, "pages").flatMap((item2) => layoutOf(item2) ?? []) : [];
@@ -85231,7 +85338,7 @@ var applyAllows = (findings2, allows, decided2) => {
 
 // src/look/node-playwright.ts
 import { createRequire as createRequire4 } from "node:module";
-import { join as join243 } from "node:path";
+import { join as join244 } from "node:path";
 import { fileURLToPath as fileURLToPath3, pathToFileURL } from "node:url";
 var NAMES3 = ["playwright", "playwright-core"];
 var isPlaywright = (value2) => isRecord(value2) && isRecord(value2["chromium"]) && typeof value2["chromium"]["launch"] === "function";
@@ -85246,7 +85353,7 @@ var tryLoad = async (base, name) => {
   }
 };
 var loadPlaywright = async (root) => {
-  for (const base of [join243(root, "package.json"), fileURLToPath3(import.meta.url)]) {
+  for (const base of [join244(root, "package.json"), fileURLToPath3(import.meta.url)]) {
     for (const name of NAMES3) {
       const found2 = await tryLoad(base, name);
       if (found2 !== void 0) return found2;
@@ -85267,7 +85374,7 @@ var launchBrowser = async (playwright) => {
 
 // src/look/node-sheet.ts
 import { readFileSync as readFileSync4 } from "node:fs";
-import { join as join244 } from "node:path";
+import { join as join245 } from "node:path";
 var escapeHtml = (text45) => text45.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char] ?? char);
 var card = (result2) => {
   const image = (() => {
@@ -85290,7 +85397,7 @@ var contactSheet = async (browser, results, dir) => {
   if (shown12.length === 0) return void 0;
   const page2 = await browser.newPage({ viewport: { width: 1600, height: 900 } });
   await page2.setContent(`<!doctype html><style>${STYLE2}</style>${shown12.map(card).join("")}`);
-  const path = join244(dir, "contact-sheet.png");
+  const path = join245(dir, "contact-sheet.png");
   await page2.screenshot({ path, fullPage: true });
   await page2.close();
   return path;
@@ -85623,7 +85730,7 @@ var measureJourney = async (browser, request, journey) => {
 
 // src/look/node-visual.ts
 import { copyFileSync as copyFileSync2, existsSync as existsSync2, mkdirSync as mkdirSync6, readFileSync as readFileSync5 } from "node:fs";
-import { join as join245 } from "node:path";
+import { join as join246 } from "node:path";
 var DIFF_SCRIPT = `async ([base, next, threshold, cell]) => {
   const load = (src) => new Promise((ok, fail) => { const img = new Image(); img.onload = () => ok(img); img.onerror = fail; img.src = src; });
   const [left, right] = await Promise.all([load(base), load(next)]);
@@ -85672,7 +85779,7 @@ var SHEET = (base, next3, boxes) => [
   "</div></figure>",
   "<script>const img=document.getElementById('cur');const k=img.clientWidth/img.naturalWidth;for(const b of document.querySelectorAll('.box')){b.style.left=b.dataset.x*k+'px';b.style.top=b.dataset.y*k+'px';b.style.width=b.dataset.w*k+'px';b.style.height=b.dataset.h*k+'px';}</script>"
 ].join("");
-var approvedImage = (imagesDir, route2, viewport) => join245(imagesDir, `${slugOf3(route2)}-${String(viewport)}.png`);
+var approvedImage = (imagesDir, route2, viewport) => join246(imagesDir, `${slugOf3(route2)}-${String(viewport)}.png`);
 var visualDiffs = async (browser, input) => {
   const page2 = await browser.newPage({ viewport: { width: 1600, height: 900 } });
   try {
@@ -85688,7 +85795,7 @@ var visualDiffs = async (browser, input) => {
       const regions = over2 ? regionsOf(found2.cells, CELL_PX) : [];
       let sideBySide;
       if (over2 || found2.sizeChanged) {
-        sideBySide = join245(input.dir, `${slugOf3(capture2.route)}-${String(capture2.viewport)}.visual.png`);
+        sideBySide = join246(input.dir, `${slugOf3(capture2.route)}-${String(capture2.viewport)}.visual.png`);
         await page2.setContent(SHEET(base, capture2.path, regions));
         await page2.screenshot({ path: sideBySide, fullPage: true });
       }
@@ -85850,7 +85957,7 @@ var sameRunPages = (base, current2) => {
 };
 
 // src/look/bundle.ts
-import { dirname as dirname45, join as join246 } from "node:path";
+import { dirname as dirname45, join as join247 } from "node:path";
 var MANIFESTS5 = [
   { path: "dist/.vite/manifest.json", kind: "vite", assets: "dist" },
   { path: "dist/manifest.json", kind: "vite", assets: "dist" },
@@ -85876,9 +85983,9 @@ var sourceOf8 = (manifest3) => {
   const assets = kind === "vite" && manifest3.endsWith(".vite/manifest.json") ? dirname45(dirname45(manifest3)) : dirname45(manifest3);
   return [{ path: manifest3, kind, assets }];
 };
-var sizeOf2 = (runtime, root, assets, file) => runtime.stat(toAbsolutePath(join246(root, assets, file.replace(/^\//, ""))))?.size ?? 0;
+var sizeOf2 = (runtime, root, assets, file) => runtime.stat(toAbsolutePath(join247(root, assets, file.replace(/^\//, ""))))?.size ?? 0;
 var measured2 = (runtime, root, source4) => {
-  const text45 = runtime.readText(toAbsolutePath(join246(root, source4.path)));
+  const text45 = runtime.readText(toAbsolutePath(join247(root, source4.path)));
   const parsed = text45.ok ? parseJsonObject(text45.value) : void 0;
   if (parsed?.ok !== true) return void 0;
   const files = [...new Set(FILES_OF[source4.kind](parsed.value).filter(isScript2))].sort();
@@ -86006,7 +86113,7 @@ var measureRoute = async (browser, request, route2, options2) => {
 };
 
 // src/look/queries.ts
-import { isAbsolute as isAbsolute14, join as join247 } from "node:path";
+import { isAbsolute as isAbsolute14, join as join248 } from "node:path";
 var N_PLUS_ONE_MIN = 5;
 var STATEMENT = /\b(select|insert|update|delete|with)\b[\s\S]*$/i;
 var queryShape = (sql) => sql.replace(/'(?:[^']|'')*'/g, "?").replace(/"(?:[^"\\]|\\.)*"/g, (quoted7) => /^"\w+"$/.test(quoted7) ? quoted7 : "?").replace(/\$\d+|:\w+|@\w+/g, "?").replace(/\b\d+(?:\.\d+)?\b/g, "?").replace(/\(\s*\?(?:\s*,\s*\?)*\s*\)/g, "(?)").replace(/\s+/g, " ").replace(/\s*;\s*$/, "").trim().toLowerCase();
@@ -86024,7 +86131,7 @@ var countQueries = (text45, min = N_PLUS_ONE_MIN) => {
   const repeated = [...counts2.entries()].filter(([, count13]) => count13 >= min).map(([shape3, count13]) => ({ shape: shape3, count: count13 })).sort((left, right2) => right2.count - left.count || left.shape.localeCompare(right2.shape));
   return { total: statements2.length, repeated };
 };
-var queryLogPath = (root, file) => toAbsolutePath(isAbsolute14(file) ? file : join247(root, file));
+var queryLogPath = (root, file) => toAbsolutePath(isAbsolute14(file) ? file : join248(root, file));
 var fileQueryLog = (runtime, path) => {
   const read12 = () => {
     const text45 = runtime.readText(path);
@@ -86393,7 +86500,7 @@ var lookCommand = {
 };
 
 // src/commands/look-approve.ts
-import { join as join248 } from "node:path";
+import { join as join249 } from "node:path";
 var LOOK_APPROVE_SCHEMA = "finitemonkey/look-approve@1";
 var USAGE20 = "finitemonkey look approve <route> [--reason <why>]";
 var REJECT_USAGE2 = "finitemonkey look reject <route> --reason <why>";
@@ -86405,7 +86512,7 @@ var record15 = (ctx, paths, verdict5) => {
 var storeImages = (paths, tree, route2, viewports) => {
   const dir = lookDir(paths, tree);
   storeApprovedImages(
-    viewports.map((viewport) => ({ route: route2, viewport, path: join248(dir, `${slugOf3(route2)}-${String(viewport)}.png`) })),
+    viewports.map((viewport) => ({ route: route2, viewport, path: join249(dir, `${slugOf3(route2)}-${String(viewport)}.png`) })),
     approvedImagesDir(paths)
   );
 };
@@ -88539,7 +88646,7 @@ var observeCommand = {
 };
 
 // src/commands/onboard.ts
-import { join as join249 } from "node:path";
+import { join as join250 } from "node:path";
 
 // src/onboard/block.ts
 var DEFAULT_BLOCK_MAX_LINES = 30;
@@ -88737,10 +88844,10 @@ var USAGE25 = "finitemonkey onboard [--timeout <seconds>]";
 var LOCKS2 = ["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb"];
 var diskFiles2 = (ctx, root) => ({
   read: (relative42) => {
-    const text45 = ctx.runtime.readText(toAbsolutePath(join249(root, relative42)));
+    const text45 = ctx.runtime.readText(toAbsolutePath(join250(root, relative42)));
     return text45.ok ? text45.value : void 0;
   },
-  exists: (relative42) => ctx.runtime.stat(toAbsolutePath(join249(root, relative42))) !== void 0
+  exists: (relative42) => ctx.runtime.stat(toAbsolutePath(join250(root, relative42))) !== void 0
 });
 var historyCount = async (ctx, root, previous) => {
   if (previous?.historyFindings !== void 0) return previous.historyFindings;
@@ -88849,7 +88956,7 @@ var onboardCommand = {
 };
 
 // src/commands/organize.ts
-import { isAbsolute as isAbsolute15, join as join251, posix as posix22 } from "node:path";
+import { isAbsolute as isAbsolute15, join as join252, posix as posix22 } from "node:path";
 
 // src/organize/plan.ts
 import { posix as posix20 } from "node:path";
@@ -89064,16 +89171,16 @@ var hotspots = (runtime, git5, paths, sensitive) => {
 };
 
 // src/organize/step.ts
-import { join as join250 } from "node:path";
+import { join as join251 } from "node:path";
 var TARGETS = "organize-targets.json";
 var stepId = (file, step5) => `organize-${file.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`.slice(0, 56).concat(`-${String(step5)}`);
 var stepContract = (runtime, root, id, goal) => {
   const files = {
     read: (relative42) => {
-      const text45 = runtime.readText(toAbsolutePath(join250(root, relative42)));
+      const text45 = runtime.readText(toAbsolutePath(join251(root, relative42)));
       return text45.ok ? text45.value : void 0;
     },
-    exists: (relative42) => runtime.stat(toAbsolutePath(join250(root, relative42))) !== void 0
+    exists: (relative42) => runtime.stat(toAbsolutePath(join251(root, relative42))) !== void 0
   };
   return {
     id,
@@ -89146,7 +89253,7 @@ var rank3 = (ctx, top2) => {
 var plan = (ctx, raw) => {
   const root = projectRoot(ctx);
   const file = relativeFile3(ctx, root, raw);
-  const text45 = ctx.runtime.readText(toAbsolutePath(join251(root, file)));
+  const text45 = ctx.runtime.readText(toAbsolutePath(join252(root, file)));
   if (!text45.ok || raw === "") return failureFrom(ctx.t, invalid3(raw === "" ? "<file>" : raw));
   const paths = fmPaths(root);
   const open = openTargets(ctx.runtime, paths);
@@ -89174,7 +89281,7 @@ var plan = (ctx, raw) => {
 var step4 = (ctx, raw, number6) => {
   const root = projectRoot(ctx);
   const file = relativeFile3(ctx, root, raw);
-  const markdown = ctx.runtime.readText(toAbsolutePath(join251(root, planPath2(file))));
+  const markdown = ctx.runtime.readText(toAbsolutePath(join252(root, planPath2(file))));
   const index = Number.parseInt(number6, 10);
   const goal = markdown.ok ? stepsIn(markdown.value)[index - 1] : void 0;
   if (goal === void 0) return failureFrom(ctx.t, invalid3(`${raw} ${number6}`));
@@ -89690,7 +89797,7 @@ var unparkCommand = {
 };
 
 // src/pr/scope.ts
-import { join as join252 } from "node:path";
+import { join as join253 } from "node:path";
 var changedSince3 = (runtime, root, base) => {
   const result2 = runtime.git(["diff", "--name-status", "-M", "-z", `${base}..HEAD`], root);
   if (!result2.ok) return [];
@@ -89716,7 +89823,7 @@ var contractFor = (runtime, root, explicit) => {
   const fromRegistry = registryContract(runtime, root);
   if (fromRegistry !== void 0) return fromRegistry;
   const active = readState(runtime, fmPaths(root)).active;
-  return active === void 0 ? void 0 : toPosixPath(join252(".finitemonkey", "tasks", `${active}.yml`));
+  return active === void 0 ? void 0 : toPosixPath(join253(".finitemonkey", "tasks", `${active}.yml`));
 };
 var declaredOf = (scope2) => scope2 === void 0 ? [] : [...scope2.paths, ...scope2.append, ...scope2.generated];
 var checkScope = (runtime, root, files, explicit) => {
@@ -90259,7 +90366,7 @@ var policyExplainCommand = {
 };
 
 // src/pr/open.ts
-import { join as join254 } from "node:path";
+import { join as join255 } from "node:path";
 
 // src/stale/section.ts
 var SECTION_LIMIT = 20;
@@ -90280,7 +90387,7 @@ var staleSection = (mentions6, base) => {
 };
 
 // src/pr/checklist.ts
-import { basename as basename22 } from "node:path";
+import { basename as basename23 } from "node:path";
 var API_CONTRACT = [
   "**/openapi*.yml",
   "**/openapi*.yaml",
@@ -90317,7 +90424,7 @@ var checklistLines = (runtime, root, input) => {
       )
     );
   }
-  for (const path of paths.filter((item2) => LOCKFILES6.has(basename22(item2))))
+  for (const path of paths.filter((item2) => LOCKFILES6.has(basename23(item2))))
     lines11.push(box(false, `Lockfile ${path} changed: dependency change reviewed`));
   return lines11;
 };
@@ -90347,7 +90454,7 @@ var prBody = (runtime, root, input) => {
 };
 
 // src/pr/merge-report.ts
-import { join as join253 } from "node:path";
+import { join as join254 } from "node:path";
 var REVIEWER = /^@?([A-Za-z0-9][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9][A-Za-z0-9_.-]*)?)$/;
 var readReport2 = (runtime, path) => {
   const text45 = runtime.readText(path);
@@ -90358,13 +90465,13 @@ var branchOf2 = (report5) => isRecord(report5["integration"]) ? report5["integra
 var latestMergeReport = (runtime, root, branch) => {
   const common = commonDirOf(runtime, root);
   if (common === void 0) return void 0;
-  const dir = toAbsolutePath(join253(registryDir(common), "merges"));
+  const dir = toAbsolutePath(join254(registryDir(common), "merges"));
   const names3 = runtime.listDir(dir);
   const reports = (names3.ok ? names3.value : []).filter((name) => name.endsWith(".json")).sort().reverse();
   for (const name of reports) {
-    const json3 = readReport2(runtime, toAbsolutePath(join253(dir, name)));
+    const json3 = readReport2(runtime, toAbsolutePath(join254(dir, name)));
     if (json3 !== void 0 && branchOf2(json3) === branch) {
-      return { json: json3, markdownPath: toAbsolutePath(join253(dir, name.replace(/\.json$/, ".md"))) };
+      return { json: json3, markdownPath: toAbsolutePath(join254(dir, name.replace(/\.json$/, ".md"))) };
     }
   }
   return void 0;
@@ -90475,8 +90582,8 @@ var predicted2 = (runtime, root, baseRef) => {
 };
 var snapshotsFor = (runtime, root, branch) => readJournal(runtime, root).filter((entry2) => entry2.branch === branch).slice(-5).map((entry2) => entry2.ref);
 var recordAcceptance = (runtime, root, branch, acceptance2, files) => {
-  const path = toAbsolutePath(join254(root, ".finitemonkey", "pr", `${branch.replace(/[^A-Za-z0-9._-]+/g, "-")}.json`));
-  runtime.mkdir(toAbsolutePath(join254(root, ".finitemonkey", "pr")));
+  const path = toAbsolutePath(join255(root, ".finitemonkey", "pr", `${branch.replace(/[^A-Za-z0-9._-]+/g, "-")}.json`));
+  runtime.mkdir(toAbsolutePath(join255(root, ".finitemonkey", "pr")));
   const record16 = {
     schema: "finitemonkey/pr-scope@1",
     branch,
@@ -90549,7 +90656,7 @@ var openPr = (runtime, cwd, request) => {
     timeoutMs: NETWORK_TIMEOUT_MS
   });
   if (!pushed.ok) return reject({ kind: "push", detail: pushed.stderr.trim() });
-  const bodyFile = toAbsolutePath(join254(repo.gitDir, "finitemonkey-pr-body.md"));
+  const bodyFile = toAbsolutePath(join255(repo.gitDir, "finitemonkey-pr-body.md"));
   runtime.writeText(bodyFile, body2);
   const title = request.title ?? line11(runtime, repo.root, ["log", "-1", "--format=%s"]) ?? branch;
   const args2 = [
@@ -90654,7 +90761,7 @@ var prOpenCommand = {
 };
 
 // src/commands/preset.ts
-import { join as join255 } from "node:path";
+import { join as join256 } from "node:path";
 
 // src/python/templates.ts
 var RUFF_TOML = [
@@ -90770,10 +90877,10 @@ var python = (ctx, values) => {
     return failureFrom(ctx.t, usageProblem("invalid_arguments", "preset.off", USAGE30));
   const project = detectPython(
     (relative42) => {
-      const text45 = ctx.runtime.readText(toAbsolutePath(join255(root, relative42)));
+      const text45 = ctx.runtime.readText(toAbsolutePath(join256(root, relative42)));
       return text45.ok ? text45.value : void 0;
     },
-    (relative42) => ctx.runtime.stat(toAbsolutePath(join255(root, relative42))) !== void 0
+    (relative42) => ctx.runtime.stat(toAbsolutePath(join256(root, relative42))) !== void 0
   );
   if (project === void 0) return failureFrom(ctx.t, usageProblem("invalid_arguments", "preset.not_python", USAGE30));
   const arch = loadArch(ctx.runtime, root);
@@ -90940,7 +91047,7 @@ var proseCheckCommand = {
 };
 
 // src/commands/reminders.ts
-import { join as join256 } from "node:path";
+import { join as join257 } from "node:path";
 var REMINDERS_SCHEMA = "finitemonkey/reminders@1";
 var EVENTS = ["session", "subagent", "tool", "prompt"];
 var option2 = (values, key3) => {
@@ -90998,7 +91105,7 @@ var run9 = (ctx, values) => {
   const selection = selectReminders(rules2.value, trigger2, {
     counts: summary2.counts,
     pending: summary2.pending,
-    seen: seenNow(ctx, join256(paths.dir, "cache", "reminders.json")),
+    seen: seenNow(ctx, join257(paths.dir, "cache", "reminders.json")),
     limits
   });
   const picked = selection.picked.map((item2) => ({
@@ -91312,12 +91419,12 @@ var researchCheckCommand = {
 };
 
 // src/review/packet.ts
-import { join as join257 } from "node:path";
+import { join as join258 } from "node:path";
 var REVIEW_STATE_FILE = ".finitemonkey/review/state.json";
 var FULL_ROUNDS = 3;
 var REVIEW_FILE_MAX_LINES = 200;
 var LEDGER_MAX_LINES = 100;
-var statePath = (root) => toAbsolutePath(join257(root, REVIEW_STATE_FILE));
+var statePath = (root) => toAbsolutePath(join258(root, REVIEW_STATE_FILE));
 var readReviewState = (runtime, root) => {
   const raw = runtime.readText(statePath(root));
   const parsed = raw.ok ? parseJsonObject(raw.value) : void 0;
@@ -91339,7 +91446,7 @@ var taskSections = (runtime, root) => {
   const active = readState(runtime, paths).active;
   if (active === void 0)
     return [section2("Contract", void 0, "(no active task)"), section2("Evidence ledger", void 0, "(none)")];
-  const contract = runtime.readText(toAbsolutePath(join257(root, taskRelative(active))));
+  const contract = runtime.readText(toAbsolutePath(join258(root, taskRelative(active))));
   const ledger = runtime.readText(paths.evidence(active));
   return [
     section2("Contract", contract.ok ? contract.value : void 0, "(contract file missing)"),
@@ -91369,7 +91476,7 @@ var buildPacket2 = (runtime, root, base, head) => {
     ...taskSections(runtime, root),
     ...owners === void 0 ? [] : [section2("REVIEW.md (base branch)", owners, "")]
   ].join("\n");
-  runtime.mkdir(toAbsolutePath(join257(root, ".finitemonkey", "review")));
+  runtime.mkdir(toAbsolutePath(join258(root, ".finitemonkey", "review")));
   runtime.writeAtomic(statePath(root), `${JSON.stringify(state, null, 2)}
 `);
   return { round: state.rounds, base, head, range, text: text45 };
@@ -91622,7 +91729,7 @@ var rulesCheckCommand = {
 };
 
 // src/commands/rules-propose.ts
-import { join as join258 } from "node:path";
+import { join as join259 } from "node:path";
 
 // src/rules/from-task.ts
 var MIN_FINDING_REPEATS = 2;
@@ -91710,7 +91817,7 @@ var blockEnd = (lines11, start2) => {
 };
 var itemIndent = (lines11, start2, end) => /^(\s*)- /.exec(lines11.slice(start2 + 1, end).find((line14) => /^\s*- /.test(line14)) ?? "")?.[1] ?? "  ";
 var reindent = (yaml, indent) => yaml.split("\n").slice(1).filter((line14) => line14 !== "").map((line14) => `${indent}${line14.slice(2)}`);
-var countOf4 = (current2) => {
+var countOf5 = (current2) => {
   if (!current2?.split("\n").some((line14) => RULES_KEY.test(line14))) return 0;
   const parsed = parseRules(current2, PRESET_RULES);
   return parsed.ok ? parsed.value.length : void 0;
@@ -91722,7 +91829,7 @@ var verified = (text45, check2) => {
 };
 var withNewRules = (current2, proposals2) => {
   const entries3 = proposals2.map(entryOf8);
-  const count13 = countOf4(current2);
+  const count13 = countOf5(current2);
   if (count13 === void 0) return reject("rules.yml does not parse; fix it before adding rules");
   if (entries3.length === 0) return accept(current2 ?? "");
   const wanted = (rules2) => rules2.length === count13 + entries3.length;
@@ -91787,7 +91894,7 @@ var withPromotion = (current2, proposal2) => {
 // src/commands/rules-propose.ts
 var RULES_PROPOSE_SCHEMA = "finitemonkey/rules-propose@1";
 var YES2 = /* @__PURE__ */ new Set(["y", "yes", "s", "sim", "si", "sí"]);
-var fmDir = (root) => toAbsolutePath(join258(root, FM_DIR));
+var fmDir = (root) => toAbsolutePath(join259(root, FM_DIR));
 var detectorText = (proposal2) => {
   const detector = proposal2.detector;
   if (detector === void 0) return "-";
@@ -91930,7 +92037,7 @@ var rulesViolationCommand = {
 };
 
 // src/commands/run.ts
-import { join as join260 } from "node:path";
+import { join as join261 } from "node:path";
 
 // src/runlog/summary.ts
 var ERROR_LINE2 = /\b(?:error|errors|fail|failed|failure|exception|panic|fatal|traceback|cannot|denied|refused|not found|undefined reference)\b|✗|✖|\bnot ok\b/i;
@@ -91960,7 +92067,7 @@ var fullLog = (command, exitCode, stdout, stderr) => maskText(
 );
 
 // src/autonomy/chain.ts
-import { join as join259 } from "node:path";
+import { join as join260 } from "node:path";
 var subcontracts = (contract, pieces) => pieces.length <= 1 ? [contract] : pieces.map((acceptance2, index) => ({
   ...contract,
   id: `${contract.id}-u${String(index + 1)}`,
@@ -92050,7 +92157,7 @@ var runChain = (runtime, paths, deps, config, parent, contracts, onStart = () =>
     holds: holdsDuring(runtime, paths, run11),
     stoppedBy
   };
-  writeJsonFile(runtime, toAbsolutePath(join259(paths.dir, "reports", `unattended-${run11}.json`)), { ...report5 });
+  writeJsonFile(runtime, toAbsolutePath(join260(paths.dir, "reports", `unattended-${run11}.json`)), { ...report5 });
   logEvent(runtime, paths, "unattended_end", {
     run: run11,
     stoppedBy,
@@ -92239,12 +92346,12 @@ var prune = (ctx, dir) => {
   const names3 = ctx.runtime.listDir(dir);
   if (!names3.ok) return;
   const old = [...names3.value].filter((name) => name.endsWith(".log")).sort().slice(0, -KEEP_RUNS);
-  for (const name of old) ctx.runtime.remove(toAbsolutePath(join260(dir, name)));
+  for (const name of old) ctx.runtime.remove(toAbsolutePath(join261(dir, name)));
 };
 var saveLog = (ctx, root, line14, text45) => {
-  const dir = toAbsolutePath(join260(root, FM_DIR, RUNS_DIR));
+  const dir = toAbsolutePath(join261(root, FM_DIR, RUNS_DIR));
   const name = `${ctx.runtime.now().replace(/[:.]/g, "-")}-${slug5(line14)}.log`;
-  ctx.runtime.writeText(toAbsolutePath(join260(dir, name)), text45);
+  ctx.runtime.writeText(toAbsolutePath(join261(dir, name)), text45);
   prune(ctx, dir);
   return `${FM_DIR}/${RUNS_DIR}/${name}`;
 };
@@ -92305,15 +92412,15 @@ var runCommandSpec = {
 };
 
 // src/scenarios/gen.ts
-import { join as join261 } from "node:path";
+import { join as join262 } from "node:path";
 var TWO_TENANT_FILE = "two-tenant.test.mjs";
 var TWO_TENANT_LOCK = "scenarios-test#two-tenant";
 var DEFAULT_TEST_PATH = "test/two-tenant.test.mjs";
-var proposalPath = (paths) => toAbsolutePath(join261(paths.dir, "scenarios", TWO_TENANT_FILE));
+var proposalPath = (paths) => toAbsolutePath(join262(paths.dir, "scenarios", TWO_TENANT_FILE));
 var testPath = (tree, root) => {
   const value2 = configAt(tree, "access", "test_path");
   const relative42 = typeof value2 === "string" && value2.trim() !== "" ? value2.trim() : DEFAULT_TEST_PATH;
-  return toAbsolutePath(join261(root, relative42));
+  return toAbsolutePath(join262(root, relative42));
 };
 var HELPERS = [
   'import assert from "node:assert/strict";',
@@ -92364,7 +92471,7 @@ var twoTenantTest = (resources, config) => [
   ...resources.flatMap((resource) => block6(resource, config))
 ].join("\n");
 var proposeTwoTenant = (runtime, paths, source4) => {
-  runtime.mkdir(toAbsolutePath(join261(paths.dir, "scenarios")));
+  runtime.mkdir(toAbsolutePath(join262(paths.dir, "scenarios")));
   const wrote = runtime.writeText(proposalPath(paths), source4);
   return wrote.ok ? accept(uiHash(source4)) : reject(wrote.error);
 };
@@ -92372,7 +92479,7 @@ var approveTwoTenant = (runtime, paths, target7, hash2) => {
   const source4 = runtime.readText(proposalPath(paths));
   if (!source4.ok) return reject("missing");
   if (hash2 !== void 0 && hash2 !== uiHash(source4.value)) return reject("hash");
-  runtime.mkdir(toAbsolutePath(join261(target7, "..")));
+  runtime.mkdir(toAbsolutePath(join262(target7, "..")));
   if (!runtime.writeText(target7, source4.value).ok) return reject("write");
   const lock = readTrust(runtime, paths);
   const saved = writeTrust(runtime, paths, {
@@ -92546,7 +92653,7 @@ var secretsAcceptCommand = {
 };
 
 // src/secrets/runbooks.ts
-import { dirname as dirname46, join as join262 } from "node:path";
+import { dirname as dirname46, join as join263 } from "node:path";
 var PROVIDER_OF_RULE = {
   "aws-access-token": "aws",
   "aws-secret-access-key": "aws",
@@ -92568,14 +92675,14 @@ var RUNBOOKS_URL = "https://github.com/gabrielvieiraf/finitemonkey/blob/main/run
 var runbookProvider = (rule) => PROVIDER_OF_RULE[rule] ?? "generic";
 var runbookLink = (runtime, rule) => {
   const file = `${runbookProvider(rule)}.md`;
-  const local = toAbsolutePath(join262(dirname46(dirname46(runtime.selfPath)), "runbooks", file));
+  const local = toAbsolutePath(join263(dirname46(dirname46(runtime.selfPath)), "runbooks", file));
   return runtime.stat(local)?.kind === "file" ? local : `${RUNBOOKS_URL}/${file}`;
 };
 
 // src/commands/secrets-incident.ts
 var INCIDENT_ACTIONS = ["list", "rotated", "close", "purge"];
 var USAGE32 = "finitemonkey secrets incident [list | rotated <id> | close <id> | purge <id>]";
-var TARGET = { rotated: "rotacionado", close: "fechado" };
+var TARGET2 = { rotated: "rotacionado", close: "fechado" };
 var PURGE_STEPS = [
   "secrets.purge.step1",
   "secrets.purge.step2",
@@ -92620,7 +92727,7 @@ var notRotated = (ctx, incident) => fail4(ctx, {
   exitCode: ExitCode.NeedsPerson
 });
 var move = (ctx, root, incident, action) => {
-  const to = TARGET[action];
+  const to = TARGET2[action];
   if (!isPerson(ctx)) {
     return fail4(
       ctx,
@@ -93317,7 +93424,7 @@ var signalsLocateCommand = {
 };
 
 // src/commands/slop.ts
-import { join as join263 } from "node:path";
+import { join as join264 } from "node:path";
 var SLOP_STATS_SCHEMA = "finitemonkey/slop-stats@1";
 var SLOP_DISMISS_SCHEMA = "finitemonkey/slop-dismiss@1";
 var DISMISS_USAGE = `finitemonkey slop dismiss <${SLOP_DETECTORS.join("|")}> <file>:<line> --reason <why>`;
@@ -93335,7 +93442,7 @@ var dismiss2 = (ctx, args2, reason) => {
   if (spot === void 0) return invalid8(ctx, where3 === "" ? "<file>:<line>" : where3);
   if (reason.trim() === "") return invalid8(ctx, "--reason");
   const root = projectRoot(ctx);
-  const text45 = ctx.runtime.readText(toAbsolutePath(join263(root, spot.file)));
+  const text45 = ctx.runtime.readText(toAbsolutePath(join264(root, spot.file)));
   const lineText = text45.ok ? text45.value.split("\n")[spot.line - 1] : void 0;
   const subject2 = FILE_DETECTORS.has(detector) ? spot.file : lineText ?? spot.file;
   const paths = fmPaths(root);
@@ -93605,7 +93712,7 @@ var statuslineCommand = {
 };
 
 // src/task/create.ts
-import { join as join264 } from "node:path";
+import { join as join265 } from "node:path";
 var explicitChecks = (draft) => [
   ...draft.runs.map((run11, index) => ({ id: `C${String(index + 1)}`, kind: "command", run: run11 })),
   draft.tests === void 0 ? { id: "tests", kind: "tests" } : { id: "tests", kind: "tests", run: draft.tests }
@@ -93614,10 +93721,10 @@ var hasBannedCopy = (config) => config !== void 0 && configList(parseConfigYaml(
 var draftChecks = (runtime, paths, draft) => {
   const disk = {
     read: (relative42) => {
-      const text45 = runtime.readText(toAbsolutePath(join264(paths.root, relative42)));
+      const text45 = runtime.readText(toAbsolutePath(join265(paths.root, relative42)));
       return text45.ok ? text45.value : void 0;
     },
-    exists: (relative42) => runtime.stat(toAbsolutePath(join264(paths.root, relative42))) !== void 0
+    exists: (relative42) => runtime.stat(toAbsolutePath(join265(paths.root, relative42))) !== void 0
   };
   const detected = detectChecks(disk);
   const base = draft.runs.length > 0 || draft.tests !== void 0 ? explicitChecks(draft) : detected;
@@ -93637,7 +93744,7 @@ var draftChecks = (runtime, paths, draft) => {
     { id: "slop", kind: "slop" },
     { id: "regression", kind: "regression" },
     ...draft.paths.length > 0 || draft.budget !== void 0 ? [{ id: "diff", kind: "diff" }] : [],
-    ...runtime.stat(toAbsolutePath(join264(paths.root, LOOK_CONFIG))) === void 0 ? [] : [
+    ...runtime.stat(toAbsolutePath(join265(paths.root, LOOK_CONFIG))) === void 0 ? [] : [
       { id: "look", kind: "look" },
       { id: "headers", kind: "headers" }
     ],
@@ -93970,11 +94077,11 @@ var taskDoneCommand = {
 };
 
 // src/commands/task-diverge.ts
-import { join as join265 } from "node:path";
+import { join as join266 } from "node:path";
 var USAGE36 = "finitemonkey task diverge [<id>] [--choose <letter> | --want <output> | --pending]";
 var load = (ctx, paths, task) => {
   const disk = (relative42) => {
-    const text45 = ctx.runtime.readText(toAbsolutePath(join265(paths.root, relative42)));
+    const text45 = ctx.runtime.readText(toAbsolutePath(join266(paths.root, relative42)));
     return text45.ok ? text45.value : void 0;
   };
   const loaded2 = loadTask(ctx.runtime, paths, { disk, base: () => void 0 }, task);
@@ -94235,7 +94342,7 @@ var taskAmendCommand = {
 };
 
 // src/commands/task-examples.ts
-import { join as join266 } from "node:path";
+import { join as join267 } from "node:path";
 var USAGE37 = "finitemonkey task examples [<id>] [--says <sentence> --run <cmd> --expect <output> [--input <stdin>]] [--approve E1,E2] [--reject E3]";
 var ids3 = (values, name) => {
   const value2 = values[name];
@@ -94271,7 +94378,7 @@ var propose4 = (ctx, paths, task, draft) => {
 };
 var decide6 = (ctx, paths, task, values) => {
   const disk = (relative42) => {
-    const text45 = ctx.runtime.readText(toAbsolutePath(join266(paths.root, relative42)));
+    const text45 = ctx.runtime.readText(toAbsolutePath(join267(paths.root, relative42)));
     return text45.ok ? text45.value : void 0;
   };
   const loaded2 = loadTask(ctx.runtime, paths, { disk, base: () => void 0 }, task);
@@ -94952,7 +95059,7 @@ var lookPerfAcceptCommand = {
 };
 
 // src/look/node-sheet-run.ts
-import { join as join267 } from "node:path";
+import { join as join268 } from "node:path";
 
 // src/look/sheet-render.ts
 var PLAN_WIDTH = 560;
@@ -95057,8 +95164,8 @@ var views = async (browser, ready, route2, selector, states) => {
 };
 var write6 = (runtime, paths, sheet2) => {
   const dir = lookDir(paths, sheet2.tree);
-  const html = toAbsolutePath(join267(dir, `sheet-${slugOf3(sheet2.route)}.html`));
-  const json3 = toAbsolutePath(join267(dir, `sheet-${slugOf3(sheet2.route)}.json`));
+  const html = toAbsolutePath(join268(dir, `sheet-${slugOf3(sheet2.route)}.html`));
+  const json3 = toAbsolutePath(join268(dir, `sheet-${slugOf3(sheet2.route)}.json`));
   runtime.writeText(html, renderSheet(sheet2));
   runtime.writeText(json3, `${JSON.stringify(sheet2, null, 2)}
 `);
@@ -95176,7 +95283,7 @@ var lookSheetCommand = {
 };
 
 // src/look/contract-propose.ts
-import { join as join268 } from "node:path";
+import { join as join269 } from "node:path";
 
 // src/look/contract-budget.ts
 var UI_BUDGET = {
@@ -95230,7 +95337,7 @@ var capUiContract = (tree, size) => {
 
 // src/look/contract-propose.ts
 var taskSizeOf = (runtime, paths, task) => {
-  const text45 = runtime.readText(toAbsolutePath(join268(paths.root, taskRelative(task))));
+  const text45 = runtime.readText(toAbsolutePath(join269(paths.root, taskRelative(task))));
   const parsed = text45.ok ? parseContract(task, text45.value) : void 0;
   return parsed?.ok === true ? parsed.value.size : void 0;
 };
@@ -95532,7 +95639,7 @@ var wtDismissCommand = {
 };
 
 // src/wt/clean.ts
-import { basename as basename23 } from "node:path";
+import { basename as basename24 } from "node:path";
 var DEFAULT_INCLUDE = ["contained", "equivalent", "orphan"];
 var actionFor2 = (cls, options2) => {
   if (cls === "unpushed") return "archive-keep";
@@ -95542,7 +95649,7 @@ var actionFor2 = (cls, options2) => {
   return cls === "orphan" ? "prune" : "keep";
 };
 var planItem = (item2, options2) => ({
-  id: item2.entry?.id ?? basename23(item2.path),
+  id: item2.entry?.id ?? basename24(item2.path),
   path: toPosixPath(item2.path),
   branch: item2.branch,
   cls: item2.cls,
@@ -96062,7 +96169,7 @@ var REGISTRY2 = [
 ];
 
 // src/i18n/lang-settings.ts
-import { join as join269 } from "node:path";
+import { join as join270 } from "node:path";
 var read11 = (runtime, path) => {
   const text45 = runtime.readText(toAbsolutePath(path));
   return text45.ok ? text45.value : void 0;
@@ -96077,14 +96184,14 @@ var languageIn = (text45) => {
   const value2 = parsed.ok && isRecord(parsed.value) ? parsed.value["language"] : void 0;
   return typeof value2 === "string" && value2.trim() !== "" ? value2 : void 0;
 };
-var claudeDir = (runtime, env) => env["CLAUDE_CONFIG_DIR"] ?? join269(runtime.homeDir(), ".claude");
+var claudeDir = (runtime, env) => env["CLAUDE_CONFIG_DIR"] ?? join270(runtime.homeDir(), ".claude");
 var langSettings = (runtime, cwd, env, platform) => {
   const root = findGitRoot(cwd, runtime) ?? cwd;
-  const config = parseConfigYaml(read11(runtime, join269(root, CONFIG_FILE2)) ?? "");
+  const config = parseConfigYaml(read11(runtime, join270(root, CONFIG_FILE2)) ?? "");
   const claudeFiles = [
-    join269(root, ".claude", "settings.local.json"),
-    join269(root, ".claude", "settings.json"),
-    join269(claudeDir(runtime, env), "settings.json")
+    join270(root, ".claude", "settings.local.json"),
+    join270(root, ".claude", "settings.json"),
+    join270(claudeDir(runtime, env), "settings.json")
   ];
   return {
     config: configText2(config, "lang"),

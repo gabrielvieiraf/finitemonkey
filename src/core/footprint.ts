@@ -70,7 +70,7 @@ export const FOOTPRINT = [
   {
     id: "secrets",
     kind: "writes",
-    targets: [".finitemonkey/findings/baseline.json", ".finitemonkey/incidents/"],
+    targets: [".finitemonkey/findings/baseline.json", ".finitemonkey/incidents/", "~/.config/finitemonkey/secrets/"],
   },
   {
     id: "git-safety",
