@@ -1149,12 +1149,12 @@ var ratchetFor = (check2, findings2, baseline, now, inScope4) => {
   const mine = baseline.entries.filter((entry2) => entry2.check === check2);
   const byId = new Map(mine.map((entry2) => [entry2.id, entry2]));
   const seen = new Set(findings2.map((finding7) => finding7.id));
-  const entryOf10 = (finding7) => byId.get(finding7.id);
+  const entryOf11 = (finding7) => byId.get(finding7.id);
   return {
-    fresh: findings2.filter((finding7) => entryOf10(finding7) === void 0),
-    known: findings2.filter((finding7) => (entryOf10(finding7)?.expiresAt ?? "") >= now),
+    fresh: findings2.filter((finding7) => entryOf11(finding7) === void 0),
+    known: findings2.filter((finding7) => (entryOf11(finding7)?.expiresAt ?? "") >= now),
     expired: findings2.filter((finding7) => {
-      const entry2 = entryOf10(finding7);
+      const entry2 = entryOf11(finding7);
       return entry2 !== void 0 && entry2.expiresAt < now;
     }),
     fixed: inScope4 === void 0 ? [] : mine.filter((entry2) => !seen.has(entry2.id) && inScope4(entry2.file))
@@ -2557,9 +2557,10 @@ var fmPaths = (root) => {
 // src/gate/git.ts
 var EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904";
 var GIT_TIMEOUT_MS = 15e3;
+var TREE_HASH_TIMEOUT_MS = 3e5;
 var EXCLUDE_FM = `:(exclude)${FM_DIR}`;
 var gitAt = (runtime, cwd) => {
-  const run11 = (args2) => runtime.exec({ command: "git", args: ["-c", "core.quotepath=off", ...args2], cwd, timeoutMs: GIT_TIMEOUT_MS });
+  const run11 = (args2, timeoutMs = GIT_TIMEOUT_MS) => runtime.exec({ command: "git", args: ["-c", "core.quotepath=off", ...args2], cwd, timeoutMs });
   return {
     cwd,
     run: run11,
@@ -2620,7 +2621,10 @@ var changedFiles = (git5, base) => {
 var fileAt = (git5, rev, path) => rev === EMPTY_TREE ? void 0 : git5.out(["show", `${rev}:${path}`]);
 var treeHash = (git5) => {
   const head = headSha(git5) ?? EMPTY_TREE;
-  const diff = git5.run(["diff", "HEAD", "--binary", "--no-ext-diff", "--no-color", "--", ".", EXCLUDE_FM]);
+  const diff = git5.run(
+    ["diff", "HEAD", "--binary", "--no-ext-diff", "--no-color", "--", ".", EXCLUDE_FM],
+    TREE_HASH_TIMEOUT_MS
+  );
   if (!diff.found || diff.exitCode !== 0 && head !== EMPTY_TREE) return void 0;
   const files = untracked(git5);
   const hashes = files.length === 0 ? "" : git5.out(["hash-object", "--", ...files]) ?? "";
@@ -3542,7 +3546,7 @@ import { join as join13 } from "node:path";
 
 // src/gate/hooks/common.ts
 import { dirname as dirname6, join as join12 } from "node:path";
-var DEFAULT_GATE_BUDGET_MS = 3e5;
+var DEFAULT_GATE_BUDGET_MS = 9e4;
 var sessionCwd = (input) => input.payload.cwd === void 0 ? input.cwd : toAbsolutePath(input.payload.cwd, input.cwd);
 var MAX_DEPTH2 = 64;
 var findRepoRoot = (runtime, start2) => {
@@ -13406,6 +13410,7 @@ var prepareGate = (options2) => {
     base,
     changes,
     deadline: nowMs(options2.runtime) + options2.budgetMs,
+    fast: options2.fast,
     sessionId: options2.sessionId,
     env: options2.env,
     trust,
@@ -19400,6 +19405,7 @@ var en_default = {
   "gate.note.untrusted": "commands of task {task} are not approved on this machine yet",
   "gate.note.rewriter": "output passed through an output rewriter; only Finite Monkey's own run counts",
   "gate.note.budget": "gate time budget ran out before this check",
+  "gate.note.too_slow": "this check took {seconds} s last time and was skipped at stop so it does not hold you; run `finitemonkey gate` or leave it to CI",
   "gate.note.tool_missing": "command not found: {command}",
   "gate.note.timeout": "stopped after {seconds} s",
   "gate.note.rate_limited": "rate limit or quota reached, retry later",
@@ -22562,6 +22568,7 @@ var es_default = {
   "gate.note.untrusted": "los comandos de la tarea {task} aún no están aprobados en esta máquina",
   "gate.note.rewriter": "la salida pasó por un reescritor; solo cuenta la ejecución propia de Finite Monkey",
   "gate.note.budget": "el presupuesto de tiempo se agotó antes de esta verificación",
+  "gate.note.too_slow": "este check tardó {seconds} s la última vez y se omitió en Stop para no retenerte; ejecuta `finitemonkey gate` o déjalo para el CI",
   "gate.note.tool_missing": "comando no encontrado: {command}",
   "gate.note.timeout": "detenido después de {seconds} s",
   "gate.note.rate_limited": "límite de uso o cuota alcanzado, intente después",
@@ -25724,6 +25731,7 @@ var pt_BR_default = {
   "gate.note.untrusted": "os comandos da tarefa {task} ainda não foram aprovados nesta máquina",
   "gate.note.rewriter": "a saída passou por um reescritor; só conta a execução do próprio Finite Monkey",
   "gate.note.budget": "o orçamento de tempo do portão acabou antes desta checagem",
+  "gate.note.too_slow": "este check levou {seconds} s da última vez e foi pulado no Stop para não te segurar; rode `finitemonkey gate` ou deixe para o CI",
   "gate.note.tool_missing": "comando não encontrado: {command}",
   "gate.note.timeout": "parado depois de {seconds} s",
   "gate.note.rate_limited": "limite de uso ou cota atingido, tente depois",
@@ -28887,6 +28895,7 @@ var review_default = {
     "gate.note.untrusted": "machine",
     "gate.note.rewriter": "machine",
     "gate.note.budget": "machine",
+    "gate.note.too_slow": "machine",
     "gate.note.tool_missing": "machine",
     "gate.note.timeout": "machine",
     "gate.note.rate_limited": "machine",
@@ -32047,6 +32056,7 @@ var review_default = {
     "gate.note.untrusted": "machine",
     "gate.note.rewriter": "machine",
     "gate.note.budget": "machine",
+    "gate.note.too_slow": "machine",
     "gate.note.tool_missing": "machine",
     "gate.note.timeout": "machine",
     "gate.note.rate_limited": "machine",
@@ -37747,7 +37757,7 @@ var depsScanCommand = {
 };
 
 // src/commands/doctor.ts
-import { dirname as dirname40, join as join220 } from "node:path";
+import { dirname as dirname41, join as join220 } from "node:path";
 
 // src/install/apply.ts
 import { dirname as dirname16 } from "node:path";
@@ -51537,7 +51547,9 @@ var appsecCheck = (_check, ctx) => {
   const found2 = scanFiles(runtime, paths.root, changed, contextFor(runtime, paths.root));
   const outcome3 = ratchetFor(APPSEC_CHECK, found2, baseline.value, runtime.now(), void 0);
   recordFindingConcepts(runtime, paths, outcome3.fresh, ctx.contract.id);
-  const dataMap = dataMapProblems(runtime, paths.root, changed);
+  const dataMap = dataMapProblems(runtime, paths.root, changed).filter(
+    (problem5) => problem5.kind === "ai" || changed.includes(problem5.field.file)
+  );
   const notes3 = [
     ...outcome3.fresh.slice(0, MAX_LISTED3).map((finding7) => findingNote2("gate.appsec.finding", finding7)),
     ...outcome3.expired.slice(0, MAX_LISTED3).map((finding7) => findingNote2("gate.appsec.expired", finding7)),
@@ -51663,7 +51675,46 @@ var archCheck = (_check, ctx) => {
 };
 
 // src/mutation/run.ts
-import { dirname as dirname19, join as join138 } from "node:path";
+import { dirname as dirname20, join as join138 } from "node:path";
+
+// src/gate/slow-checks.ts
+import { dirname as dirname19 } from "node:path";
+var SLOW_CHECK_MS = 6e4;
+var SLOW_CHECK_RETRY_SKIPS = 5;
+var SLOW_FILE = "slow-checks.json";
+var slowKey = (checkId, run11) => `${checkId}::${run11}`;
+var entryOf7 = (value2) => {
+  if (!isRecord(value2) || typeof value2["ms"] !== "number") return void 0;
+  return { ms: value2["ms"], skips: typeof value2["skips"] === "number" ? value2["skips"] : 0 };
+};
+var readSlowChecks = (runtime, paths) => {
+  const table3 = readJsonFile(runtime, paths.cache(SLOW_FILE))?.["table"];
+  if (!isRecord(table3)) return {};
+  return Object.fromEntries(
+    Object.entries(table3).flatMap(([key3, value2]) => {
+      const entry2 = entryOf7(value2);
+      return entry2 === void 0 ? [] : [[key3, entry2]];
+    })
+  );
+};
+var save2 = (runtime, paths, table3) => {
+  runtime.mkdir(toAbsolutePath(dirname19(paths.cache(SLOW_FILE))));
+  writeJsonFile(runtime, paths.cache(SLOW_FILE), { table: table3 });
+};
+var skippedSeconds = (runtime, paths, key3) => {
+  const table3 = readSlowChecks(runtime, paths);
+  const known4 = table3[key3];
+  if (known4 === void 0 || known4.ms <= SLOW_CHECK_MS || known4.skips >= SLOW_CHECK_RETRY_SKIPS) return void 0;
+  save2(runtime, paths, { ...table3, [key3]: { ...known4, skips: known4.skips + 1 } });
+  return Math.round(known4.ms / 1e3);
+};
+var rememberDuration = (runtime, paths, key3, ms, timedOut) => {
+  const table3 = readSlowChecks(runtime, paths);
+  const slow = timedOut || ms > SLOW_CHECK_MS;
+  if (!slow && table3[key3] === void 0) return;
+  const others = Object.fromEntries(Object.entries(table3).filter(([name]) => name !== key3));
+  save2(runtime, paths, slow ? { ...others, [key3]: { ms, skips: 0 } } : others);
+};
 
 // src/gate/test-summary.ts
 var ANSI3 = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, "g");
@@ -51810,6 +51861,10 @@ var shadowed = (ctx, check2, real, pinned3) => {
   return { ...real, notes: [...real.notes, ...pinned3.notes, note("gate.pin.shadow", { status: pinned3.status })] };
 };
 var executeShell = (check2, run11, ctx, exec = run11) => {
+  const key3 = slowKey(check2.id, run11);
+  const skipped2 = ctx.fast === true ? skippedSeconds(ctx.runtime, ctx.paths, key3) : void 0;
+  if (skipped2 !== void 0)
+    return { ...unverified("budget", [note("gate.note.too_slow", { seconds: skipped2 })]), command: run11 };
   const remaining = ctx.deadline - nowMs(ctx.runtime);
   if (remaining < MIN_REMAINING_MS) return { ...unverified("budget", [note("gate.note.budget")]), command: run11 };
   const timeoutMs = Math.min(remaining, (check2.timeoutS ?? DEFAULT_CHECK_TIMEOUT_S) * 1e3);
@@ -51822,6 +51877,7 @@ var executeShell = (check2, run11, ctx, exec = run11) => {
     env: { CI: "1" },
     unset: ["NODE_TEST_CONTEXT"]
   });
+  rememberDuration(ctx.runtime, ctx.paths, key3, result2.timedOut ? timeoutMs : result2.durationMs, result2.timedOut);
   return {
     command: run11,
     exitCode: result2.exitCode,
@@ -51921,7 +51977,7 @@ var copyWorking = (ctx, dir) => {
       ctx.runtime.remove(target7);
       continue;
     }
-    ctx.runtime.mkdir(toAbsolutePath(dirname19(target7)));
+    ctx.runtime.mkdir(toAbsolutePath(dirname20(target7)));
     ctx.runtime.copyFile(toAbsolutePath(join138(ctx.paths.root, change2.path)), target7);
   }
 };
@@ -54085,7 +54141,7 @@ var headersCheck = (_check, ctx) => {
 };
 
 // src/gate/checks/infra-plan.ts
-import { dirname as dirname20, join as join147 } from "node:path";
+import { dirname as dirname21, join as join147 } from "node:path";
 
 // src/infra/manifests.ts
 var IMMUTABLE_FIELDS = ["serviceName", "selector", "volumeClaimTemplates", "podManagementPolicy"];
@@ -54319,7 +54375,7 @@ var allowed3 = (ctx, config) => {
 };
 var infraDirs = (ctx) => [
   ...new Set(
-    ctx.changes.filter((change2) => INFRA_FILE.test(change2.path) || INFRA_FILE.test(change2.oldPath ?? "")).map((change2) => dirname20(change2.path).replace(/^\.$/, ""))
+    ctx.changes.filter((change2) => INFRA_FILE.test(change2.path) || INFRA_FILE.test(change2.oldPath ?? "")).map((change2) => dirname21(change2.path).replace(/^\.$/, ""))
   )
 ];
 var shadowed2 = (mode, outcome3, notes3) => mode === "shadow" ? passed([note("gate.infra_plan.shadow"), ...notes3]) : outcome3;
@@ -56402,7 +56458,7 @@ var parityCheck = (_check, ctx) => {
 import { join as join154 } from "node:path";
 var MAX_LISTED24 = 10;
 var SKIP_FILES = /\.(md|mdx|txt|rst|lock|snap|svg|png|jpg|gif|json)$|(^|\/)(CHANGELOG|LICENSE)/i;
-var PLACEHOLDER = /\b(TODO|FIXME|XXX)\b|not implemented|NotImplementedError|unimplemented!|todo!\(|lorem ipsum/i;
+var PLACEHOLDER = /\b(?:TODO|FIXME|XXX)\b|(?:not|Not|NOT) (?:implemented|Implemented|IMPLEMENTED)|NotImplementedError|unimplemented!|todo!\(|(?:lorem|Lorem|LOREM) (?:ipsum|Ipsum|IPSUM)/;
 var findPlaceholders = (lines11) => lines11.filter((line14) => !isTestFile(line14.path) && !SKIP_FILES.test(line14.path) && PLACEHOLDER.test(line14.text));
 var untrackedAdded = (ctx) => ctx.changes.filter((change2) => change2.status === "A" && !SKIP_FILES.test(change2.path)).flatMap((change2) => {
   const text45 = ctx.runtime.readText(toAbsolutePath(join154(ctx.paths.root, change2.path)));
@@ -58103,10 +58159,10 @@ var quotesCheck = (_check, ctx) => {
 };
 
 // src/gate/checks/red-green.ts
-import { dirname as dirname22, join as join157 } from "node:path";
+import { dirname as dirname23, join as join157 } from "node:path";
 
 // src/gate/checks/regression.ts
-import { dirname as dirname21, join as join156 } from "node:path";
+import { dirname as dirname22, join as join156 } from "node:path";
 var REGRESSION_GUARD = "regression";
 var REGRESSION_DIR = ".finitemonkey/regression";
 var CACHE_FILE3 = "regression.json";
@@ -58132,7 +58188,7 @@ var runOnBase = (ctx, check2, run11, files) => {
   try {
     for (const file of files) {
       const target7 = toAbsolutePath(join156(dir, file));
-      ctx.runtime.mkdir(toAbsolutePath(dirname21(target7)));
+      ctx.runtime.mkdir(toAbsolutePath(dirname22(target7)));
       ctx.runtime.writeText(target7, readWorking(ctx, file) ?? "");
     }
     const at9 = { ...ctx, paths: { ...ctx.paths, root: dir }, baseline: void 0 };
@@ -58192,7 +58248,7 @@ var runOnBase2 = (ctx, run11, files) => {
   try {
     for (const file of files) {
       const target7 = toAbsolutePath(join157(dir, file));
-      ctx.runtime.mkdir(toAbsolutePath(dirname22(target7)));
+      ctx.runtime.mkdir(toAbsolutePath(dirname23(target7)));
       ctx.runtime.writeText(target7, readWorking(ctx, file) ?? "");
     }
     const result2 = ctx.runtime.exec({
@@ -58889,9 +58945,12 @@ var secretsGateStatus = (runtime, root, since) => {
 // src/gate/checks/secrets.ts
 var MAX_LISTED30 = 10;
 var EPOCH = "1970-01-01T00:00:00.000Z";
+var INCIDENT_WINDOW_MS = 24 * 60 * 60 * 1e3;
 var sinceOf = (ctx) => {
   const session = readSession(ctx.runtime, ctx.paths);
-  return session === void 0 ? EPOCH : new Date(session.at).toISOString();
+  const floor = new Date(Date.parse(ctx.runtime.now()) - INCIDENT_WINDOW_MS).toISOString();
+  const started = session === void 0 ? EPOCH : new Date(session.at).toISOString();
+  return started > floor ? started : floor;
 };
 var envNote = (problem5) => {
   if (problem5.kind === "unignored") return note("env.unignored", { file: problem5.file });
@@ -59284,7 +59343,7 @@ var slopCheck = (_check, ctx) => {
 };
 
 // src/gate/checks/test-budget.ts
-import { dirname as dirname23, join as join163 } from "node:path";
+import { dirname as dirname24, join as join163 } from "node:path";
 
 // src/testbudget/reporters.ts
 import { isAbsolute as isAbsolute5, relative as relative15 } from "node:path";
@@ -59490,7 +59549,7 @@ var budgetFindings = (runtime, root) => {
 // src/gate/checks/test-budget.ts
 var MAX_LISTED32 = 10;
 var allLedgers = (ctx) => {
-  const dir = toAbsolutePath(dirname23(ctx.paths.evidence(ctx.contract.id)));
+  const dir = toAbsolutePath(dirname24(ctx.paths.evidence(ctx.contract.id)));
   const listed14 = ctx.runtime.listDir(dir);
   const files = listed14.ok ? listed14.value.filter((name) => name.endsWith(".jsonl")) : [];
   return files.flatMap((name) => readLedger2(ctx.runtime, toAbsolutePath(join163(dir, name))));
@@ -61756,7 +61815,7 @@ var frontsSessionStart = (input) => {
 };
 
 // src/guards/files/hook.ts
-import { dirname as dirname24, join as join177 } from "node:path";
+import { dirname as dirname25, join as join177 } from "node:path";
 
 // src/guards/files/locks.ts
 import { join as join176 } from "node:path";
@@ -61804,9 +61863,9 @@ var releaseOwner = (runtime, root, owner) => {
 var BACKUPS_DIR2 = ".finitemonkey/backups";
 var ALLOW10 = { kind: "allow" };
 var existingDir = (runtime, path) => {
-  let dir = dirname24(path);
+  let dir = dirname25(path);
   while (runtime.stat(toAbsolutePath(dir))?.kind !== "dir") {
-    const parent = dirname24(dir);
+    const parent = dirname25(dir);
     if (parent === dir) return void 0;
     dir = parent;
   }
@@ -62328,7 +62387,7 @@ var remotePostToolUse = (input) => {
 };
 
 // src/guards/scope/copy.ts
-import { basename as basename13, dirname as dirname25, join as join179 } from "node:path";
+import { basename as basename13, dirname as dirname26, join as join179 } from "node:path";
 var ALLOW12 = { kind: "allow" };
 var COPIERS2 = /* @__PURE__ */ new Set(["cp", "mv", "rsync", "install", "ln", "scp"]);
 var transferOf = (command) => {
@@ -62346,7 +62405,7 @@ var canonical = (runtime, path) => {
   let head = path;
   const tail2 = [];
   while (runtime.stat(toAbsolutePath(head)) === void 0) {
-    const parent = dirname25(head);
+    const parent = dirname26(head);
     if (parent === head) return path;
     tail2.unshift(basename13(head));
     head = parent;
@@ -62627,7 +62686,7 @@ var appendJournal = (runtime, root, entry2) => {
 
 // src/git/snapshot.ts
 var BACKUP_PREFIX = "refs/finitemonkey/backup/";
-var DEFAULT_SNAPSHOT_TIMEOUT_MS = 5e3;
+var DEFAULT_SNAPSHOT_TIMEOUT_MS = 45e3;
 var storeName = (ref2) => ref2.replace(BACKUP_PREFIX, "");
 var stampOf2 = (iso) => iso.replace(/[:.]/g, "-");
 var slug2 = (op) => op.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "manual";
@@ -63046,7 +63105,7 @@ var wtPostToolUse = (input) => {
 };
 
 // src/git/hooks/pre-tool.ts
-import { basename as basename14, dirname as dirname26 } from "node:path";
+import { basename as basename14, dirname as dirname27 } from "node:path";
 
 // src/git/pathspec.ts
 import { posix as posix18 } from "node:path";
@@ -63558,7 +63617,7 @@ var BROAD_RULES = /* @__PURE__ */ new Set([
 var leftToBlocker = (scan, rule) => BROAD_RULES.has(rule) && scan.blockers().length > 0;
 var mayExist = (input, target7, path) => {
   if (/^[$~%]|[*?[]/.test(target7) || input.runtime.stat(toAbsolutePath(path)) !== void 0) return true;
-  const siblings = input.runtime.listDir(toAbsolutePath(dirname26(path)));
+  const siblings = input.runtime.listDir(toAbsolutePath(dirname27(path)));
   return siblings.ok && siblings.value.includes(basename14(path));
 };
 var inRepo5 = (input, scan, command) => {
@@ -63671,7 +63730,7 @@ var gitPreToolUse = (input) => {
 };
 
 // src/git/hooks/session.ts
-import { dirname as dirname27, relative as relative18 } from "node:path";
+import { dirname as dirname28, relative as relative18 } from "node:path";
 var ALLOW18 = { kind: "allow" };
 var EDIT_TOOLS4 = /* @__PURE__ */ new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
 var gitSessionStart = (input) => {
@@ -63684,7 +63743,7 @@ var editedPath = (input) => {
   const raw = optionalString(inputs, "file_path") ?? optionalString(inputs, "notebook_path");
   if (raw === void 0 || raw === "") return void 0;
   const file = toAbsolutePath(raw, input.cwd);
-  const repo = openRepo(input.runtime, toAbsolutePath(dirname27(file))) ?? openRepo(input.runtime, input.cwd);
+  const repo = openRepo(input.runtime, toAbsolutePath(dirname28(file))) ?? openRepo(input.runtime, input.cwd);
   if (repo === void 0) return void 0;
   const path = toPosixPath(relative18(input.runtime.realpath(repo.root), input.runtime.realpath(file)));
   return path === "" || path.startsWith("..") || path.startsWith(STATE_PREFIX) ? void 0 : { repo, path };
@@ -64616,7 +64675,7 @@ var triageAfterWrite = (input) => {
 var TRIAGE_HANDLERS = { PostToolUse: [triageAfterWrite] };
 
 // src/learnings/hooks.ts
-import { dirname as dirname29, relative as relative25 } from "node:path";
+import { dirname as dirname30, relative as relative25 } from "node:path";
 
 // src/policy/inject.ts
 var injectContext = (input, paths, guard, text45, data2) => {
@@ -65076,7 +65135,7 @@ var lessonsText = (lessons) => [LESSONS_HEADER, dataBlock("finitemonkey lessons 
 import { relative as relative24 } from "node:path";
 
 // src/learnings/reverts.ts
-import { dirname as dirname28 } from "node:path";
+import { dirname as dirname29 } from "node:path";
 var AGENT_CHANGES_FILE = "agent-changes.json";
 var REPEATS_TO_LEARN = 2;
 var MAX_PENDING2 = 50;
@@ -65093,7 +65152,7 @@ var readChanges = (runtime, paths) => {
   return { pending: listOf6(raw?.["pending"]), reverts: listOf6(raw?.["reverts"]) };
 };
 var writeChanges = (runtime, paths, changes) => {
-  runtime.mkdir(toAbsolutePath(dirname28(paths.cache(AGENT_CHANGES_FILE))));
+  runtime.mkdir(toAbsolutePath(dirname29(paths.cache(AGENT_CHANGES_FILE))));
   writeJsonFile(runtime, paths.cache(AGENT_CHANGES_FILE), {
     pending: changes.pending.slice(-MAX_PENDING2).map((item2) => ({ ...item2 })),
     reverts: changes.reverts.slice(-MAX_REVERTS).map((item2) => ({ ...item2 }))
@@ -65233,7 +65292,7 @@ var markUsed = (input, paths, all, used, seen) => {
     paths.dir,
     all.map((lesson) => ids4.has(lesson.id) ? { ...lesson, lastMatchedAt: now, uses: lesson.uses + 1 } : lesson)
   );
-  input.runtime.mkdir(toAbsolutePath(dirname29(paths.cache(SEEN_FILE2))));
+  input.runtime.mkdir(toAbsolutePath(dirname30(paths.cache(SEEN_FILE2))));
   const next3 = { session: input.payload.sessionId ?? "", seen: [.../* @__PURE__ */ new Set([...seen, ...ids4])] };
   input.runtime.writeText(paths.cache(SEEN_FILE2), `${JSON.stringify(next3)}
 `);
@@ -65284,7 +65343,7 @@ var untrustedRecorder = (input) => {
   if (!readsUntrusted(tool)) return ALLOW22;
   const paths = projectPaths(input);
   if (paths === void 0 || input.runtime.stat(paths.dir)?.kind !== "dir") return ALLOW22;
-  input.runtime.mkdir(toAbsolutePath(dirname29(paths.cache(SEEN_FILE2))));
+  input.runtime.mkdir(toAbsolutePath(dirname30(paths.cache(SEEN_FILE2))));
   markUntrusted(input.runtime, paths, input.payload.sessionId ?? "", tool);
   return ALLOW22;
 };
@@ -65321,7 +65380,7 @@ var MEMORY_QUARANTINE_HANDLERS = {
 };
 
 // src/knowledge/who-knows.ts
-import { dirname as dirname30 } from "node:path";
+import { dirname as dirname31 } from "node:path";
 var KNOWLEDGE_MAP_FEATURE = "knowledge-map";
 var QUESTIONS_FILE = "questions.json";
 var SESSION_TAIL_MS = 30 * 6e4;
@@ -65425,7 +65484,7 @@ var takeQuestion = (runtime, paths, session, due5) => {
   const state = readQuestions(runtime, paths);
   const next3 = due5[0];
   if (next3 === void 0 || state.sessions.includes(session)) return void 0;
-  runtime.mkdir(toAbsolutePath(dirname30(paths.cache(QUESTIONS_FILE))));
+  runtime.mkdir(toAbsolutePath(dirname31(paths.cache(QUESTIONS_FILE))));
   writeJsonFile(runtime, paths.cache(QUESTIONS_FILE), {
     asked: [...state.asked, keyOf8(next3)],
     sessions: [...state.sessions, session].slice(-50)
@@ -65434,7 +65493,7 @@ var takeQuestion = (runtime, paths, session, due5) => {
 };
 var MAP_CACHE = "knowledge-map.json";
 var writeMapCache = (runtime, paths, areas) => {
-  runtime.mkdir(toAbsolutePath(dirname30(paths.cache(MAP_CACHE))));
+  runtime.mkdir(toAbsolutePath(dirname31(paths.cache(MAP_CACHE))));
   writeJsonFile(runtime, paths.cache(MAP_CACHE), {
     person: areas.filter((area) => area.holder === "person").map((area) => area.area)
   });
@@ -65626,10 +65685,10 @@ var diffSheets = (before2, after2) => after2.views.flatMap((view3) => {
 });
 
 // src/look/sheet-contract.ts
-import { dirname as dirname32 } from "node:path";
+import { dirname as dirname33 } from "node:path";
 
 // src/look/contract.ts
-import { dirname as dirname31, join as join185 } from "node:path";
+import { dirname as dirname32, join as join185 } from "node:path";
 
 // src/look/schema-check.ts
 var CHECKS = {
@@ -65771,7 +65830,7 @@ var proposeUi = (runtime, paths, task, source4) => {
   const parsed = parseUiContract(source4);
   if (!parsed.ok) return parsed;
   const target7 = uiContractPath(paths, task);
-  runtime.mkdir(toAbsolutePath(dirname31(target7)));
+  runtime.mkdir(toAbsolutePath(dirname32(target7)));
   const wrote = runtime.writeText(target7, source4);
   return wrote.ok ? accept(uiHash(source4)) : reject([wrote.error]);
 };
@@ -65857,7 +65916,7 @@ var approveSheetInContract = (runtime, paths, task, ref2) => {
   const current2 = runtime.readText(uiContractPath(paths, task));
   const next3 = withSheetEntry(current2.ok ? current2.value : void 0, ref2);
   const target7 = uiContractPath(paths, task);
-  runtime.mkdir(toAbsolutePath(dirname32(target7)));
+  runtime.mkdir(toAbsolutePath(dirname33(target7)));
   const wrote = runtime.writeText(target7, next3);
   if (!wrote.ok) return reject(wrote.error);
   if (!before2.approved) return accept({ contractHash: uiHash(next3), relocked: false });
@@ -65935,7 +65994,7 @@ var parseMeasure = (value2) => {
 // src/look/node-ux.ts
 import { readFileSync as readFileSync3 } from "node:fs";
 import { createRequire as createRequire2 } from "node:module";
-import { dirname as dirname33, join as join186 } from "node:path";
+import { dirname as dirname34, join as join186 } from "node:path";
 
 // src/look/probe-dom.ts
 var clean3 = (value2) => (value2 ?? "").replace(/\s+/g, " ").trim();
@@ -66231,7 +66290,7 @@ var AXE_OWN_RULES = [
 var loadAxeSource = (root) => {
   try {
     const main2 = createRequire2(join186(root, "package.json")).resolve("axe-core");
-    const minified = join186(dirname33(main2), "axe.min.js");
+    const minified = join186(dirname34(main2), "axe.min.js");
     try {
       return readFileSync3(minified, "utf8");
     } catch {
@@ -68550,7 +68609,7 @@ var relayDetector = (input) => {
 var RELAY_HANDLERS = { UserPromptSubmit: [relayDetector] };
 
 // src/reminders/hooks.ts
-import { dirname as dirname34, relative as relative28 } from "node:path";
+import { dirname as dirname35, relative as relative28 } from "node:path";
 
 // src/rules/manifest.ts
 var MANIFEST_FILE2 = ".finitemonkey/rules-compiled.json";
@@ -68788,7 +68847,7 @@ var triggerOf3 = (input, root) => BUILDERS2[input.event]?.(input.payload.raw, ro
 var remember2 = (input, paths, state, ids4, reset) => {
   if (input.event === "SubagentStart") return;
   const seen = reset ? ids4 : [.../* @__PURE__ */ new Set([...state.seen, ...ids4])];
-  input.runtime.mkdir(toAbsolutePath(dirname34(paths.cache(STATE_FILE2))));
+  input.runtime.mkdir(toAbsolutePath(dirname35(paths.cache(STATE_FILE2))));
   input.runtime.writeText(paths.cache(STATE_FILE2), `${JSON.stringify({ session: state.session, seen })}
 `);
 };
@@ -70046,7 +70105,7 @@ var syntaxProblem = (file, text45, tools = { strip: stripper() }) => {
 
 // src/signals/syntax-tools.ts
 import { createRequire as createRequire3 } from "node:module";
-import { dirname as dirname35, join as join198, relative as relative34 } from "node:path";
+import { dirname as dirname36, join as join198, relative as relative34 } from "node:path";
 var MODULE_CHECK_MS = 5e3;
 var ERROR_CATEGORY = 1;
 var nodeModuleCheck = (runtime, cwd) => (_file, text45) => {
@@ -70103,12 +70162,12 @@ var declaresModule = (runtime, dir) => {
   return parsed.ok && parsed.value["type"] === "module";
 };
 var packageIsModule = (runtime, root, file) => {
-  let dir = dirname35(join198(root, file));
+  let dir = dirname36(join198(root, file));
   while (!relative34(root, dir).startsWith("..")) {
     const found2 = declaresModule(runtime, dir);
     if (found2 !== void 0) return found2;
     if (dir === root) break;
-    dir = dirname35(dir);
+    dir = dirname36(dir);
   }
   return false;
 };
@@ -70847,7 +70906,7 @@ var frontScopeGuard = (input) => {
 };
 
 // src/teach/blueprint-first.ts
-import { dirname as dirname36, relative as relative38 } from "node:path";
+import { dirname as dirname37, relative as relative38 } from "node:path";
 
 // src/teach/types.ts
 var TEACH_FEATURE = "teach-back";
@@ -70890,7 +70949,7 @@ var askedTasks = (runtime, paths) => {
   return Array.isArray(list15) ? list15.filter((item2) => typeof item2 === "string") : [];
 };
 var remember3 = (runtime, paths, task) => {
-  runtime.mkdir(toAbsolutePath(dirname36(paths.cache(BLUEPRINT_ASKED_FILE))));
+  runtime.mkdir(toAbsolutePath(dirname37(paths.cache(BLUEPRINT_ASKED_FILE))));
   writeJsonFile(runtime, paths.cache(BLUEPRINT_ASKED_FILE), {
     tasks: [...askedTasks(runtime, paths), task].slice(-100)
   });
@@ -70918,7 +70977,7 @@ var blueprintFirst = (input) => {
 };
 
 // src/teach/pause.ts
-import { dirname as dirname37 } from "node:path";
+import { dirname as dirname38 } from "node:path";
 
 // src/conceitos/probes.ts
 var PROBES_SCHEMA = "finitemonkey/probes@1";
@@ -71319,7 +71378,7 @@ var skipOf = (raw, id, at9) => {
   return question === void 0 ? void 0 : { type: "skip", id, at: at9, question };
 };
 var PARSERS3 = { question: questionOf2, answer: answerOf4, explanation: explanationOf, skip: skipOf };
-var entryOf7 = (line14) => {
+var entryOf8 = (line14) => {
   const parsed = parseJsonObject(line14);
   if (!parsed.ok || !isRecord(parsed.value)) return void 0;
   const raw = parsed.value;
@@ -71332,7 +71391,7 @@ var readTeach = (runtime, paths) => {
   const text45 = runtime.readText(teachPath(paths));
   if (!text45.ok) return [];
   return text45.value.split("\n").flatMap((line14) => {
-    const entry2 = line14.trim() === "" ? void 0 : entryOf7(line14);
+    const entry2 = line14.trim() === "" ? void 0 : entryOf8(line14);
     return entry2 === void 0 ? [] : [entry2];
   });
 };
@@ -71485,7 +71544,7 @@ var freshPause = (runtime, paths) => {
   const status = readGateStatus(runtime, paths);
   if (status?.status !== "passed") return false;
   if (readJsonFile(runtime, paths.cache(PAUSE_FILE2))?.["at"] === status.at) return false;
-  runtime.mkdir(toAbsolutePath(dirname37(paths.cache(PAUSE_FILE2))));
+  runtime.mkdir(toAbsolutePath(dirname38(paths.cache(PAUSE_FILE2))));
   writeJsonFile(runtime, paths.cache(PAUSE_FILE2), { at: status.at, task: status.task });
   return true;
 };
@@ -72849,7 +72908,7 @@ var instructionFindings = (inventory) => {
 };
 
 // src/instructions/resolve.ts
-import { dirname as dirname38, isAbsolute as isAbsolute13, join as join211, relative as relative39 } from "node:path";
+import { dirname as dirname39, isAbsolute as isAbsolute13, join as join211, relative as relative39 } from "node:path";
 var MAX_IMPORT_HOPS = 4;
 var MAX_WALK_DEPTH = 8;
 var MAX_WALK_DIRS = 3e3;
@@ -72887,7 +72946,7 @@ var ancestorsOf = (cwd) => {
   const chain2 = [];
   let current2 = cwd;
   for (; ; ) {
-    const parent = toAbsolutePath(dirname38(current2));
+    const parent = toAbsolutePath(dirname39(current2));
     if (parent === current2) break;
     chain2.push(current2);
     current2 = parent;
@@ -72983,7 +73042,7 @@ var baseCandidates = (input, settings) => {
 var resolveImport2 = (input, from, target7) => {
   if (target7.startsWith("~/")) return toAbsolutePath(join211(input.home, ...target7.slice(2).split("/")));
   if (isAbsolute13(target7)) return toAbsolutePath(target7);
-  return toAbsolutePath(join211(dirname38(from), ...target7.split("/")));
+  return toAbsolutePath(join211(dirname39(from), ...target7.split("/")));
 };
 var excluded = (settings, item2) => item2.layer !== "managed" && settings.excludes.some((glob) => globToRegExp(glob).test(toPosixPath(item2.path)));
 var displayPath = (input, path) => {
@@ -73872,7 +73931,7 @@ var buildReport2 = (ctx, findings2) => {
 };
 
 // src/doctor/bypass-run.ts
-import { dirname as dirname39, join as join219 } from "node:path";
+import { dirname as dirname40, join as join219 } from "node:path";
 var BYPASS_MAX_TURNS = 4;
 var BYPASS_RUN_DIR = "bypass-probe-run";
 var INSTRUCTIONS_CAPTURE_FILE = "instructions-capture.jsonl";
@@ -73907,12 +73966,12 @@ var writeProbeProject = (runtime, dir) => {
   return work;
 };
 var pluginDirOf = (runtime) => {
-  let dir = dirname39(runtime.selfPath);
+  let dir = dirname40(runtime.selfPath);
   for (let depth = 0; depth < 5; depth += 1) {
     for (const candidate2 of [dir, join219(dir, "plugin")])
       if (runtime.stat(toAbsolutePath(join219(candidate2, ".claude-plugin", "plugin.json")))?.kind === "file")
         return toAbsolutePath(candidate2);
-    dir = dirname39(dir);
+    dir = dirname40(dir);
   }
   return void 0;
 };
@@ -74066,7 +74125,7 @@ var writeReport = (ctx, data2, result2) => {
   const env = doctorEnvFrom(ctx);
   const path = reportPath(env);
   const text45 = reportMarkdown(env, ctx, toEnvelope("doctor", result2));
-  const dir = ctx.runtime.mkdir(toAbsolutePath(dirname40(path)));
+  const dir = ctx.runtime.mkdir(toAbsolutePath(dirname41(path)));
   const written2 = dir.ok ? ctx.runtime.writeAtomic(path, text45) : dir;
   if (!written2.ok) return failureFrom(ctx.t, applyProblem({ path, detail: written2.error }));
   const human2 = [...result2.human ?? [], ctx.t("doctor.report.written", { path })];
@@ -74141,7 +74200,7 @@ var doctorCommand = {
 };
 
 // src/dssync/files.ts
-import { dirname as dirname41, join as join221 } from "node:path";
+import { dirname as dirname42, join as join221 } from "node:path";
 var snapshotOf3 = (runtime, dir) => {
   const files = runtime.walkFiles(dir);
   if (!files.ok) return /* @__PURE__ */ new Map();
@@ -74159,7 +74218,7 @@ var mirror = (runtime, from, to) => {
   let changed = 0;
   for (const file of wanted) {
     const destination2 = toAbsolutePath(join221(to, file));
-    runtime.mkdir(toAbsolutePath(dirname41(destination2)));
+    runtime.mkdir(toAbsolutePath(dirname42(destination2)));
     if (runtime.copyFile(toAbsolutePath(join221(from, file)), destination2).ok) changed += 1;
   }
   for (const file of target7.ok ? target7.value : []) {
@@ -75937,7 +75996,7 @@ var copyPass = (options2) => ({
 
 // src/look/node-ds.ts
 import { mkdirSync as mkdirSync5, writeFileSync } from "node:fs";
-import { dirname as dirname42 } from "node:path";
+import { dirname as dirname43 } from "node:path";
 var excludedIn = (kit, doc, selectors) => selectors.flatMap((selector) => {
   const roots = (() => {
     try {
@@ -75960,7 +76019,7 @@ var propose2 = async (at9, options2) => {
   if (at9.viewport !== options2.widest) return [];
   const probe = await at9.probe();
   if (probe !== void 0) {
-    mkdirSync5(dirname42(options2.proposal), { recursive: true });
+    mkdirSync5(dirname43(options2.proposal), { recursive: true });
     writeFileSync(options2.proposal, `${JSON.stringify(proposeTokens(probe.nodes), null, 2)}
 `);
   }
@@ -80240,7 +80299,7 @@ var rescueCommand = {
 };
 
 // src/git/undo.ts
-import { basename as basename21, dirname as dirname43, join as join235 } from "node:path";
+import { basename as basename21, dirname as dirname44, join as join235 } from "node:path";
 var INDEX_SUBJECT = "finitemonkey index:";
 var gitLine = (runtime, repo, args2) => {
   const result2 = runtime.git(args2, repo.root);
@@ -80283,7 +80342,7 @@ var findSnapshot = (views2, wanted) => {
 };
 var stampOf6 = (iso) => iso.replace(/[:.]/g, "-");
 var worktreePath = (runtime, repo) => {
-  const base = join235(dirname43(repo.root), `${basename21(repo.root)}-undo-${stampOf6(runtime.now())}`);
+  const base = join235(dirname44(repo.root), `${basename21(repo.root)}-undo-${stampOf6(runtime.now())}`);
   return toAbsolutePath(runtime.stat(toAbsolutePath(base)) === void 0 ? base : `${base}-2`);
 };
 var intoWorktree = (runtime, repo, view3) => {
@@ -80417,7 +80476,7 @@ var undoCommand = {
 };
 
 // src/commands/golden.ts
-import { dirname as dirname44 } from "node:path";
+import { dirname as dirname45 } from "node:path";
 var GOLDEN_ACCEPT_SCHEMA = "finitemonkey/golden-accept@1";
 var USAGE13 = "finitemonkey golden accept <check-id> [--case <name>] [--task <id>]";
 var invalid2 = (detail) => usageProblem("invalid_arguments", "error.invalid_arguments", USAGE13, { detail });
@@ -80436,7 +80495,7 @@ var store = (ctx, gate2, spec3, result2) => {
   if (result2.kind === "exit") return void 0;
   const path = expectedPath(gate2.paths.root, spec3.id, result2.name);
   const prior = ctx.runtime.readText(path);
-  ctx.runtime.mkdir(toAbsolutePath(dirname44(path)));
+  ctx.runtime.mkdir(toAbsolutePath(dirname45(path)));
   if (!ctx.runtime.writeText(path, result2.stdout).ok) return void 0;
   const accepted2 = {
     case: result2.name,
@@ -82780,7 +82839,7 @@ var rowOf3 = (id, capability, state) => ({
   state,
   decision: ""
 });
-var save2 = (runtime, root, rows3, state) => {
+var save3 = (runtime, root, rows3, state) => {
   const made = runtime.mkdir(planDir(root));
   const table3 = made.ok && runtime.writeText(planPath(root, PARITY_FILE), renderParity(rows3)).ok;
   const json3 = JSON.stringify({ schema: PARITY_SCHEMA, ...state }, null, 2);
@@ -82793,7 +82852,7 @@ var initParity = (runtime, root, ref2, covered) => {
   const hash2 = resolveCommit(git5, ref2);
   if (hash2 === void 0) return reject("ref");
   const rows3 = capabilitiesAt(git5, hash2, covered).map((capability, index) => rowOf3(index + 1, capability, "pending"));
-  if (!save2(runtime, root, rows3, { hash: hash2, covered: covered.length === 0 ? ["."] : covered })) return reject("write");
+  if (!save3(runtime, root, rows3, { hash: hash2, covered: covered.length === 0 ? ["."] : covered })) return reject("write");
   return accept({ rows: rows3.length, added: rows3.length, hash: hash2 });
 };
 var readState2 = (runtime, root) => {
@@ -82820,7 +82879,7 @@ var updateParity = (runtime, root, ref2) => {
   );
   const first2 = nextId2(rows3);
   const next3 = [...rows3, ...fresh5.map((capability, index) => rowOf3(first2 + index, capability, "new"))];
-  if (!save2(runtime, root, next3, { hash: hash2, covered: state.covered })) return reject("write");
+  if (!save3(runtime, root, next3, { hash: hash2, covered: state.covered })) return reject("write");
   return accept({ rows: next3.length, added: fresh5.length, hash: hash2 });
 };
 
@@ -85850,7 +85909,7 @@ var sameRunPages = (base, current2) => {
 };
 
 // src/look/bundle.ts
-import { dirname as dirname45, join as join246 } from "node:path";
+import { dirname as dirname46, join as join246 } from "node:path";
 var MANIFESTS5 = [
   { path: "dist/.vite/manifest.json", kind: "vite", assets: "dist" },
   { path: "dist/manifest.json", kind: "vite", assets: "dist" },
@@ -85873,7 +85932,7 @@ var kindOf6 = (path) => path.endsWith("build-manifest.json") ? "next" : "vite";
 var sourceOf8 = (manifest3) => {
   if (manifest3 === void 0) return MANIFESTS5;
   const kind = kindOf6(manifest3);
-  const assets = kind === "vite" && manifest3.endsWith(".vite/manifest.json") ? dirname45(dirname45(manifest3)) : dirname45(manifest3);
+  const assets = kind === "vite" && manifest3.endsWith(".vite/manifest.json") ? dirname46(dirname46(manifest3)) : dirname46(manifest3);
   return [{ path: manifest3, kind, assets }];
 };
 var sizeOf2 = (runtime, root, assets, file) => runtime.stat(toAbsolutePath(join246(root, assets, file.replace(/^\//, ""))))?.size ?? 0;
@@ -91683,7 +91742,7 @@ var detectorYaml = (proposal2) => {
     ])
   );
 };
-var entryOf8 = (proposal2) => {
+var entryOf9 = (proposal2) => {
   const detector = detectorYaml(proposal2);
   const scope2 = scopeYaml(proposal2.scope);
   return {
@@ -91721,7 +91780,7 @@ var verified = (text45, check2) => {
   return check2(parsed.value) ? accept(text45) : reject("rules.yml did not take the change");
 };
 var withNewRules = (current2, proposals2) => {
-  const entries3 = proposals2.map(entryOf8);
+  const entries3 = proposals2.map(entryOf9);
   const count13 = countOf4(current2);
   if (count13 === void 0) return reject("rules.yml does not parse; fix it before adding rules");
   if (entries3.length === 0) return accept(current2 ?? "");
@@ -92471,7 +92530,7 @@ var inputProblem2 = (ctx, id, reason, days2) => {
   }
   return void 0;
 };
-var entryOf9 = (ctx, finding7, args2) => {
+var entryOf10 = (ctx, finding7, args2) => {
   const now = ctx.runtime.now();
   return {
     check: "secrets",
@@ -92503,7 +92562,7 @@ var acceptEntry = (ctx, args2) => {
       })
     );
   }
-  const entry2 = entryOf9(ctx, finding7, args2);
+  const entry2 = entryOf10(ctx, finding7, args2);
   const entries3 = [...baseline.value.entries.filter((item2) => item2.id !== entry2.id), entry2];
   const saved = saveBaseline(ctx.runtime, root, { schema: baseline.value.schema, entries: entries3 });
   if (!saved.ok) {
@@ -92546,7 +92605,7 @@ var secretsAcceptCommand = {
 };
 
 // src/secrets/runbooks.ts
-import { dirname as dirname46, join as join262 } from "node:path";
+import { dirname as dirname47, join as join262 } from "node:path";
 var PROVIDER_OF_RULE = {
   "aws-access-token": "aws",
   "aws-secret-access-key": "aws",
@@ -92568,7 +92627,7 @@ var RUNBOOKS_URL = "https://github.com/gabrielvieiraf/finitemonkey/blob/main/run
 var runbookProvider = (rule) => PROVIDER_OF_RULE[rule] ?? "generic";
 var runbookLink = (runtime, rule) => {
   const file = `${runbookProvider(rule)}.md`;
-  const local = toAbsolutePath(join262(dirname46(dirname46(runtime.selfPath)), "runbooks", file));
+  const local = toAbsolutePath(join262(dirname47(dirname47(runtime.selfPath)), "runbooks", file));
   return runtime.stat(local)?.kind === "file" ? local : `${RUNBOOKS_URL}/${file}`;
 };
 
@@ -94403,7 +94462,7 @@ var idFrom = (file) => {
   const change2 = /openspec[\\/]changes[\\/]([^\\/]+)[\\/]/.exec(file)?.[1];
   return slugOf(change2 ?? file.replace(/^.*[\\/]/, "").replace(/\.md$/, "")).slice(0, 64);
 };
-var save3 = (ctx, paths, contract, text45) => {
+var save4 = (ctx, paths, contract, text45) => {
   if (ctx.runtime.stat(paths.task(contract.id)) !== void 0) return false;
   if (!ctx.runtime.writeText(paths.task(contract.id), text45).ok) return false;
   const lock = readTrust(ctx.runtime, paths);
@@ -94451,7 +94510,7 @@ var taskFromSpecCommand = {
       implicit: false
     };
     const text45 = stringifyYaml(contractYaml(contract));
-    const written2 = stringOption(args2.values, "id") !== void 0 && save3(ctx, fmPaths(repo.root), contract, text45);
+    const written2 = stringOption(args2.values, "id") !== void 0 && save4(ctx, fmPaths(repo.root), contract, text45);
     const data2 = {
       schema: TASK_SCHEMA,
       source: file,

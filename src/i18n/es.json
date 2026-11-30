@@ -298,6 +298,7 @@
   "gate.note.untrusted": "los comandos de la tarea {task} aún no están aprobados en esta máquina",
   "gate.note.rewriter": "la salida pasó por un reescritor; solo cuenta la ejecución propia de Finite Monkey",
   "gate.note.budget": "el presupuesto de tiempo se agotó antes de esta verificación",
+  "gate.note.too_slow": "este check tardó {seconds} s la última vez y se omitió en Stop para no retenerte; ejecuta `finitemonkey gate` o déjalo para el CI",
   "gate.note.tool_missing": "comando no encontrado: {command}",
   "gate.note.timeout": "detenido después de {seconds} s",
   "gate.note.rate_limited": "límite de uso o cuota alcanzado, intente después",

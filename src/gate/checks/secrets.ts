@@ -11,9 +11,13 @@ const EPOCH = "1970-01-01T00:00:00.000Z";
 
 type SecretsGateContext = Pick<GateContext, "runtime" | "paths">;
 
+const INCIDENT_WINDOW_MS = 24 * 60 * 60 * 1000;
+
 const sinceOf = (ctx: SecretsGateContext): string => {
   const session = readSession(ctx.runtime, ctx.paths);
-  return session === undefined ? EPOCH : new Date(session.at).toISOString();
+  const floor = new Date(Date.parse(ctx.runtime.now()) - INCIDENT_WINDOW_MS).toISOString();
+  const started = session === undefined ? EPOCH : new Date(session.at).toISOString();
+  return started > floor ? started : floor;
 };
 
 const envNote = (problem: HygieneProblem): ReturnType<typeof note> | undefined => {
