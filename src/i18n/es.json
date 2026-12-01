@@ -192,6 +192,7 @@
   "secrets.block.person_only.claim": "`{command}` es una decisión de la persona, no del modelo",
   "secrets.block.person_only.requires": "Pide a la persona que lo ejecute en su propia terminal",
   "secrets.block.prompt": "tu mensaje no se envió al modelo: tiene una credencial ({found}). Si esta clave se pegó en otro lugar, trátala como expuesta y rótala. Para usarla, ponla en .env y dime solo el nombre de la variable. Nunca pegues claves en el chat. Incidente: {incident}.",
+  "secrets.prompt.stashed": "guardé la clave en {file} (fuera de git, solo tú la lees) como {names}. El modelo no vio el valor. Reenvía el pedido sin la clave y cita solo el nombre de la variable. Para cargarla: set -a; . {file}; set +a.",
   "secrets.post.context": "Finite Monkey: la salida de {tool} contenía una credencial ({found}). El incidente {incident} está abierto; rotar la clave es decisión de la persona. La salida de Finite Monkey nunca repite el valor.",
   "secrets.incident.unsaved": "no registrado ({detail})",
   "secrets.scan.title": "Búsqueda de secretos ({mode}): {total} hallados, {new} nuevos, {known} conocidos, {expired} vencidos, {fixed} corregidos",
@@ -626,8 +627,12 @@
   "pause.off": "Compuerta pausada en esta sesión por la persona. Los bloqueos de secretos, producción y git destructivo siguen activos. Escribe `fm on` para reanudar.",
   "pause.on": "Compuerta reanudada.",
   "pause.report": "La compuerta no revisó esta parada: la persona la pausó con fm off a las {since}.",
+<<<<<<< HEAD
   "advise.human": "aviso, nada fue bloqueado: {reason}",
   "advise.note": "finitemonkey señaló esto pero no lo bloqueó (modo aviso). Comprueba si la persona lo pidió antes de seguir. Motivo: {reason}",
+=======
+  "status.quick": "desde tu último pedido, hace {mins} min: {runs} comandos, {edits} ediciones, {errors} errores. Última actividad hace {idle} s. Esta respuesta no usó el modelo.",
+>>>>>>> pr/486
   "pause.no_session": "Todavía no hay una sesión de Claude Code registrada en este proyecto; abre una y vuelve a ejecutarlo, o escribe `fm off` allí.",
   "pause.error.person_only": "Solo la persona puede pausar o reanudar la compuerta, y esto no parece su terminal (sin TTY, o dentro de Claude Code)",
   "secrets.incident.runbook": "    guía: {link}",

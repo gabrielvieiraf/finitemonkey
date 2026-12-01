@@ -193,6 +193,7 @@
     "secrets.block.person_only.claim": "machine",
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
+    "secrets.prompt.stashed": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -627,8 +628,12 @@
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+<<<<<<< HEAD
     "advise.human": "machine",
     "advise.note": "machine",
+=======
+    "status.quick": "machine",
+>>>>>>> pr/486
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -3358,6 +3363,7 @@
     "secrets.block.person_only.claim": "machine",
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
+    "secrets.prompt.stashed": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -3792,8 +3798,12 @@
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+<<<<<<< HEAD
     "advise.human": "machine",
     "advise.note": "machine",
+=======
+    "status.quick": "machine",
+>>>>>>> pr/486
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",

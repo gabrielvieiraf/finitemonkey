@@ -192,6 +192,7 @@
   "secrets.block.person_only.claim": "`{command}` is a decision for the person, not the model",
   "secrets.block.person_only.requires": "Ask the person to run it in their own terminal",
   "secrets.block.prompt": "your message was not sent to the model: it has a credential ({found}). If this key was pasted anywhere else, treat it as exposed and rotate it. To use it, put it in .env and tell me only the variable name. Never paste keys into the chat. Incident: {incident}.",
+  "secrets.prompt.stashed": "I stored the key in {file} (outside git, readable only by you) as {names}. The model never saw the value. Send the request again without the key and name only the variable. To load it: set -a; . {file}; set +a.",
   "secrets.post.context": "Finite Monkey: the {tool} output contained a credential ({found}). Incident {incident} is open; rotating the key is the person's decision. Finite Monkey output never repeats the value.",
   "secrets.incident.unsaved": "not recorded ({detail})",
   "secrets.scan.title": "Secrets scan ({mode}): {total} found, {new} new, {known} known, {expired} expired, {fixed} fixed",
@@ -626,8 +627,12 @@
   "pause.off": "Gate paused for this session by the person. Secrets, production and destructive git guards stay on. Type `fm on` to resume.",
   "pause.on": "Gate resumed.",
   "pause.report": "The gate did not check this stop: the person paused it with fm off at {since}.",
+<<<<<<< HEAD
   "advise.human": "warning, nothing was blocked: {reason}",
   "advise.note": "finitemonkey flagged this but did not block it (advise mode). Check that the person asked for it before going on. Reason: {reason}",
+=======
+  "status.quick": "since your last request, {mins} min ago: {runs} commands, {edits} edits, {errors} errors. Last activity {idle} s ago. This answer did not use the model.",
+>>>>>>> pr/486
   "pause.no_session": "No Claude Code session is recorded for this project yet; start one, then run this again or type `fm off` there.",
   "pause.error.person_only": "Only the person can pause or resume the gate, and this does not look like their terminal (no TTY, or running inside Claude Code)",
   "secrets.incident.runbook": "    runbook: {link}",
