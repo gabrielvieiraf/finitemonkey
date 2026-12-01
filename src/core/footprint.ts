@@ -71,11 +71,7 @@ export const FOOTPRINT = [
   {
     id: "secrets",
     kind: "writes",
-<<<<<<< HEAD
-    targets: [".fm/findings/baseline.json", ".fm/incidents/"],
-=======
-    targets: [".finitemonkey/findings/baseline.json", ".finitemonkey/incidents/", "~/.config/finitemonkey/secrets/"],
->>>>>>> pr/486
+    targets: [".fm/findings/baseline.json", ".fm/incidents/", "~/.config/finitemonkey/secrets/"],
   },
   {
     id: "git-safety",
