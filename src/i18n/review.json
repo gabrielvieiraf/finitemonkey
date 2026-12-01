@@ -628,12 +628,9 @@
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
-<<<<<<< HEAD
     "advise.human": "machine",
     "advise.note": "machine",
-=======
     "status.quick": "machine",
->>>>>>> pr/486
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -3798,12 +3795,9 @@
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
-<<<<<<< HEAD
     "advise.human": "machine",
     "advise.note": "machine",
-=======
     "status.quick": "machine",
->>>>>>> pr/486
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
