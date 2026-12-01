@@ -90,7 +90,7 @@ describe("a status question answered without the model", () => {
   before(() => {
     repo = tempRepo({
       "README.md": "x\n",
-      ".finitemonkey/signals.jsonl": `${[
+      ".fm/signals.jsonl": `${[
         entry("prompt", 12 * MINUTE),
         entry("run", 10 * MINUTE),
         entry("run", 8 * MINUTE),

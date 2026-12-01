@@ -627,7 +627,7 @@
   "pause.off": "Gate paused for this session by the person. Secrets, production and destructive git guards stay on. Type `fm on` to resume.",
   "pause.on": "Gate resumed.",
   "pause.report": "The gate did not check this stop: the person paused it with fm off at {since}.",
-  "advise.human": "warning, nothing was blocked: {reason}",
+  "advise.human": "warning, nothing was blocked: {reason}. To pause every check: `fm off`",
   "advise.note": "finitemonkey flagged this but did not block it (advise mode). Check that the person asked for it before going on. Reason: {reason}",
   "status.quick": "since your last request, {mins} min ago: {runs} commands, {edits} edits, {errors} errors. Last activity {idle} s ago. This answer did not use the model.",
   "pause.no_session": "No Claude Code session is recorded for this project yet; start one, then run this again or type `fm off` there.",

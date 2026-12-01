@@ -627,7 +627,7 @@
   "pause.off": "Portão pausado nesta sessão pela pessoa. As travas de segredos, produção e git destrutivo continuam ligadas. Digite `fm on` para retomar.",
   "pause.on": "Portão retomado.",
   "pause.report": "O portão não conferiu esta parada: a pessoa pausou com fm off em {since}.",
-  "advise.human": "aviso, nada foi barrado: {reason}",
+  "advise.human": "aviso, nada foi barrado: {reason}. Para pausar todas as checagens: `fm off`",
   "advise.note": "o finitemonkey sinalizou isto mas não barrou (modo aviso). Confira se foi a pessoa quem pediu antes de seguir. Motivo: {reason}",
   "status.quick": "desde o seu último pedido, há {mins} min: {runs} comandos, {edits} edições, {errors} erros. Última atividade há {idle} s. Esta resposta não usou o modelo.",
   "pause.no_session": "Ainda não há sessão do Claude Code registrada neste projeto; abra uma e rode de novo, ou digite `fm off` nela.",
