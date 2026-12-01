@@ -265,7 +265,7 @@ Generated from `src/core/footprint.ts`, the list the tests hold the code to. No 
 | Writes | `.fm/tasks/`, `.fm/state.json` | Task contracts and which task is active. |
 | Writes | `.fm/evidence/`, `.fm/log.jsonl`, `.fm/prod-evidence.jsonl` | Evidence of each check, tied to the tree hash, and the gate log. |
 | Writes | `.fm/trust.json`, `.fm/allow/`, `.fm/cache/` | Approvals and grants typed by the person, and a short-lived cache of open pull requests. |
-| Writes | `.fm/findings/baseline.json`, `.fm/incidents/` | The accepted-findings baseline and exposure incidents. Both hold fingerprints and masks, never a secret value. |
+| Writes | `.fm/findings/baseline.json`, `.fm/incidents/`, `~/.config/finitemonkey/secrets/` | The accepted-findings baseline and exposure incidents. Both hold fingerprints and masks, never a secret value. |
 | Writes | `.fm/git/`, `.fm/git-journal.jsonl`, `.fm/merge-dropped.json`, `refs/finitemonkey/backup/`, `.git/finitemonkey/snapshots/` | Snapshots before destructive git commands and `rm` in the repository, with copies of ignored and untracked secret files up to 50 MB inside .git, the journal that `undo` reads and dropped-line decisions from merges. |
 | Writes | `.git/finitemonkey/mirror/`, `~/.finitemonkey/projects/`, `refs/notes/finitemonkey` | A signed copy of the approvals, incidents and backups in `.fm/`, kept inside .git and under `~/.finitemonkey/projects/<id>/` and copied back when `.fm/` is deleted, and a git note per gate run with the running hash of the evidence ledger (notes are not pushed unless you push them). |
 | Writes | `.fm/reports/` | Masked bug reports that `doctor --report` writes, only when asked, and the report each front writes before it stops. |
