@@ -2,10 +2,11 @@ import { dirname, join } from "node:path";
 
 import { type AbsolutePath, toAbsolutePath } from "../../core/brand.js";
 import type { JsonObject } from "../../core/parsed.js";
+import { ADVISE_GATE_BUDGET_MS, adviseOn } from "../../hooks/advise.js";
 import type { HookDecision, HookInput } from "../../hooks/handlers.js";
 import { type FmPaths, fmPaths } from "../../task/paths.js";
 
-export const DEFAULT_GATE_BUDGET_MS = 300_000;
+export const DEFAULT_GATE_BUDGET_MS = 90_000;
 export const DEADLINE_MARGIN_MS = 20_000;
 
 export const sessionCwd = (input: HookInput): AbsolutePath =>
@@ -29,9 +30,10 @@ export const projectPaths = (input: HookInput): FmPaths | undefined => {
   return root === undefined ? undefined : fmPaths(root);
 };
 
-export const gateBudget = (input: HookInput): number => {
+export const gateBudget = (input: Pick<HookInput, "env">): number => {
   const parsed = Number.parseInt(input.env["FINITEMONKEY_GATE_BUDGET_MS"] ?? "", 10);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_GATE_BUDGET_MS;
+  const base = Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_GATE_BUDGET_MS;
+  return adviseOn(input.env) ? Math.min(base, ADVISE_GATE_BUDGET_MS) : base;
 };
 
 export const allowWith = (output: JsonObject): HookDecision => ({ kind: "allow", output });

@@ -221,8 +221,37 @@ describe("PreToolUse secrets guard: the ledger signing key", () => {
 });
 
 describe("UserPromptSubmit secrets guard", () => {
-  it("blocks a prompt with a live-looking credential and records a local exposure incident", async () => {
+  it("stores a pasted key outside the project, blocks the prompt and opens no incident", async () => {
     const runtime = fakeRuntime();
+    const prompt = `please deploy\nANTHROPIC_API_KEY=${SAMPLES.anthropic} thanks`;
+    const outcome = await fire("UserPromptSubmit", { prompt }, runtime);
+    assert.equal(outcome.verdict, "block");
+    assert.match(outcome.stderr, /ANTHROPIC_API_KEY/);
+    assert.match(outcome.stderr, /\.config\/finitemonkey\/secrets\/project\.env/);
+    assertNoLeak(outcome);
+    const stored = runtime.readText(toAbsolutePath("/home/test/.config/finitemonkey/secrets/project.env"));
+    assert.ok(stored.ok);
+    assert.equal(stored.value, `ANTHROPIC_API_KEY='${SAMPLES.anthropic}'\n`);
+    assert.equal(listIncidents(runtime, ROOT).length, 0);
+  });
+
+  it("keeps a second key under its own name and does not store the same one twice", async () => {
+    const runtime = fakeRuntime();
+    const prompt = `TOKEN=${SAMPLES.anthropic}\nTOKEN=${SAMPLES.githubPat}\nTOKEN=${SAMPLES.anthropic}`;
+    await fire("UserPromptSubmit", { prompt }, runtime);
+    const stored = runtime.readText(toAbsolutePath("/home/test/.config/finitemonkey/secrets/project.env"));
+    assert.ok(stored.ok);
+    assert.deepEqual(
+      stored.value
+        .trim()
+        .split("\n")
+        .map((line) => line.split("=")[0]),
+      ["TOKEN", "TOKEN_2"],
+    );
+  });
+
+  it("falls back to a local exposure incident when the key cannot be stored", async () => {
+    const runtime = { ...fakeRuntime(), mkdir: () => ({ ok: false, error: "EACCES" }) as const };
     const prompt = `please deploy\nuse this key ${SAMPLES.anthropic} thanks`;
     const outcome = await fire("UserPromptSubmit", { prompt }, runtime);
     assert.equal(outcome.verdict, "block");
@@ -268,7 +297,7 @@ describe("PostToolUse secrets guard", () => {
       incidents.map((item) => [item.state, item.where]),
       [["aberto", "tool-output:Bash:2"]],
     );
-    assert.equal(runtime.readText(toAbsolutePath(`${ROOT}/.finitemonkey/incidents/.gitignore`)).ok, true);
+    assert.equal(runtime.readText(toAbsolutePath(`${ROOT}/.fm/incidents/.gitignore`)).ok, true);
   });
 
   it("the same secret twice keeps one incident", async () => {
