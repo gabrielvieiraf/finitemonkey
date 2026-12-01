@@ -263,6 +263,7 @@ export const prepareGate = (options: GateOptions): PrepareResult => {
     base,
     changes,
     deadline: nowMs(options.runtime) + options.budgetMs,
+    fast: options.fast,
     sessionId: options.sessionId,
     env: options.env,
     trust,

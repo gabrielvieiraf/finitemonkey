@@ -164,9 +164,21 @@ describe("data map", () => {
     );
   });
 
+  it("does not charge a schema the diff does not touch", () => {
+    const repo = project();
+    repo.write(".finitemonkey/data-map.yml", filled(ALL.slice(1)));
+    const outcome = stop(repo);
+    assert.equal(outcome.status, "passed");
+    assert.equal(
+      outcome.notes.some((item) => item.key === "gate.datamap.missing"),
+      false,
+    );
+  });
+
   it("takes the level from policy.yml: a warning at light, a block at strict", () => {
     const repo = project();
     repo.write(".fm/data-map.yml", filled(ALL.slice(1)));
+    repo.write("prisma/schema.prisma", `${PRISMA}\n`);
     repo.write(".fm/policy.yml", "level: light\n");
     const light = stop(repo);
     assert.equal(light.status, "passed");
