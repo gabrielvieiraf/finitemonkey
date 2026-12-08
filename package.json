@@ -48,7 +48,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p .",
-    "lint": "eslint .",
+    "lint": "eslint src && eslint test && eslint scripts assets eslint *.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node scripts/test.mjs",
