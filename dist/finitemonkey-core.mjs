@@ -20183,7 +20183,8 @@ var en_default = {
   "pause.report": "The gate did not check this stop: the person paused it with fm off at {since}.",
   "advise.human": "warning, nothing was blocked: {reason}. To pause every check: `fm off`",
   "advise.note": "finitemonkey flagged this but did not block it (advise mode). Check that the person asked for it before going on. Reason: {reason}",
-  "status.quick": "since your last request, {mins} min ago: {runs} commands, {edits} edits, {errors} errors. Last activity {idle} s ago. This answer did not use the model.",
+  "status.quick": "since your last request, {mins} min ago: {runs} commands, {edits} edits, {errors} errors. Last activity {idle} s ago.",
+  "status.context": "Finite Monkey: the person asked for a status. Answer in two lines: what is done, what is running now, what is left. Facts from this session: {facts}",
   "pause.no_session": "No Claude Code session is recorded for this project yet; start one, then run this again or type `fm off` there.",
   "pause.error.person_only": "Only the person can pause or resume the gate, and this does not look like their terminal (no TTY, or running inside Claude Code)",
   "secrets.incident.runbook": "    runbook: {link}",
@@ -23352,7 +23353,8 @@ var es_default = {
   "pause.report": "La compuerta no revisó esta parada: la persona la pausó con fm off a las {since}.",
   "advise.human": "aviso, nada fue bloqueado: {reason}. Para pausar todas las comprobaciones: `fm off`",
   "advise.note": "finitemonkey señaló esto pero no lo bloqueó (modo aviso). Comprueba si la persona lo pidió antes de seguir. Motivo: {reason}",
-  "status.quick": "desde tu último pedido, hace {mins} min: {runs} comandos, {edits} ediciones, {errors} errores. Última actividad hace {idle} s. Esta respuesta no usó el modelo.",
+  "status.quick": "desde tu último pedido, hace {mins} min: {runs} comandos, {edits} ediciones, {errors} errores. Última actividad hace {idle} s.",
+  "status.context": "Finite Monkey: la persona pidió un estado. Responde en dos líneas: lo que ya está, lo que está corriendo, lo que falta. Hechos de esta sesión: {facts}",
   "pause.no_session": "Todavía no hay una sesión de Claude Code registrada en este proyecto; abre una y vuelve a ejecutarlo, o escribe `fm off` allí.",
   "pause.error.person_only": "Solo la persona puede pausar o reanudar la compuerta, y esto no parece su terminal (sin TTY, o dentro de Claude Code)",
   "secrets.incident.runbook": "    guía: {link}",
@@ -26521,7 +26523,8 @@ var pt_BR_default = {
   "pause.report": "O portão não conferiu esta parada: a pessoa pausou com fm off em {since}.",
   "advise.human": "aviso, nada foi barrado: {reason}. Para pausar todas as checagens: `fm off`",
   "advise.note": "o finitemonkey sinalizou isto mas não barrou (modo aviso). Confira se foi a pessoa quem pediu antes de seguir. Motivo: {reason}",
-  "status.quick": "desde o seu último pedido, há {mins} min: {runs} comandos, {edits} edições, {errors} erros. Última atividade há {idle} s. Esta resposta não usou o modelo.",
+  "status.quick": "desde o seu último pedido, há {mins} min: {runs} comandos, {edits} edições, {errors} erros. Última atividade há {idle} s.",
+  "status.context": "Finite Monkey: a pessoa pediu um status. Responda em duas linhas: o que já foi, o que está rodando, o que falta. Fatos desta sessão: {facts}",
   "pause.no_session": "Ainda não há sessão do Claude Code registrada neste projeto; abra uma e rode de novo, ou digite `fm off` nela.",
   "pause.error.person_only": "Só a pessoa pode pausar ou retomar o portão, e isto não parece o terminal dela (sem TTY, ou rodando dentro do Claude Code)",
   "secrets.incident.runbook": "    passo a passo: {link}",
@@ -29692,6 +29695,7 @@ var review_default = {
     "advise.human": "machine",
     "advise.note": "machine",
     "status.quick": "machine",
+    "status.context": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -32859,6 +32863,7 @@ var review_default = {
     "advise.human": "machine",
     "advise.note": "machine",
     "status.quick": "machine",
+    "status.context": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -51672,16 +51677,14 @@ var statusPrompt = (input) => {
   const after2 = rows3.filter((row4) => row4.at > asked.at && row4.kind !== "prompt");
   const now = Date.parse(input.runtime.now());
   const lastAt = Math.max(Date.parse(asked.at), ...after2.map((row4) => Date.parse(row4.at)));
-  return {
-    kind: "block",
-    reason: input.t("status.quick", {
-      mins: String(Math.max(0, Math.round((now - Date.parse(asked.at)) / MS_PER_MINUTE))),
-      runs: countOf2(after2, "run"),
-      edits: countOf2(after2, "edit"),
-      errors: countOf2(after2, "error"),
-      idle: String(Math.max(0, Math.round((now - lastAt) / MS_PER_SECOND)))
-    })
-  };
+  const facts = input.t("status.quick", {
+    mins: String(Math.max(0, Math.round((now - Date.parse(asked.at)) / MS_PER_MINUTE))),
+    runs: countOf2(after2, "run"),
+    edits: countOf2(after2, "edit"),
+    errors: countOf2(after2, "error"),
+    idle: String(Math.max(0, Math.round((now - lastAt) / MS_PER_SECOND)))
+  });
+  return allowWith(contextOutput("UserPromptSubmit", input.t("status.context", { facts }), human(facts)));
 };
 
 // src/judge/triage-triggers.ts
