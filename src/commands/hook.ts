@@ -1,11 +1,12 @@
 import { stringOption } from "../core/args.js";
 import { toAbsolutePath } from "../core/brand.js";
+import { nowMs } from "../core/clock.js";
 import type { Ctx } from "../core/context.js";
 import { usageProblem } from "../core/problem.js";
 import { type CommandResult, failureFrom } from "../core/result.js";
 import { logEvent } from "../evidence/log.js";
 import { deadlineFor, HOOK_EVENTS, type HookEvent, parseHookEvent } from "../hooks/events.js";
-import { logHookFailure } from "../hooks/failure-log.js";
+import { logHookFailure, logSlowHook } from "../hooks/failure-log.js";
 import { DEFAULT_HANDLERS } from "../hooks/handlers.js";
 import { type HookVerdict, runHook } from "../hooks/runner.js";
 import { PLUGIN_VIA, projectOwnsHooks, YIELD_STDOUT } from "../install/plugin-yield.js";
@@ -48,6 +49,7 @@ export const hookCommand: CommandSpec = {
     }
     const benchRun = stringOption(args.values, "bench-run");
     if (benchRun !== undefined) recordBenchHook(ctx, benchRun, event);
+    const startedAt = nowMs(ctx.runtime);
     const outcome = await runHook(event, {
       stdin: ctx.io.stdin,
       deadlineMs: deadlineFor(event, ctx.env["FINITEMONKEY_HOOK_DEADLINE_MS"]),
@@ -59,6 +61,7 @@ export const hookCommand: CommandSpec = {
       env: ctx.env,
     });
     logHookFailure(ctx, event, outcome);
+    logSlowHook(ctx, event, nowMs(ctx.runtime) - startedAt);
     const data: HookData = { event, verdict: outcome.verdict };
     const output = { stdout: outcome.stdout, stderr: outcome.stderr };
     if (outcome.exitCode === 0) return { ok: true, exitCode: 0, data, raw: output };

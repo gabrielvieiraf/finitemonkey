@@ -56,13 +56,21 @@ export const parseDeadline = (raw: string | undefined): number => {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_HOOK_DEADLINE_MS;
 };
 
-export const LONG_HOOK_DEADLINE_MS = 570_000;
+export const LONG_HOOK_DEADLINE_MS = 60_000;
 
-export const SESSION_HOOK_DEADLINE_MS = 20_000;
+export const SESSION_HOOK_DEADLINE_MS = 3000;
 
 export const WORKTREE_HOOK_DEADLINE_MS = 110_000;
 
+export const INTERACTIVE_HOOK_DEADLINE_MS = 1000;
+
+export const TIMEOUT_PASSES: ReadonlySet<HookEvent> = new Set<HookEvent>(["UserPromptSubmit", "PreToolUse"]);
+
 const EVENT_DEADLINES: Readonly<Partial<Record<HookEvent, number>>> = {
+  UserPromptSubmit: INTERACTIVE_HOOK_DEADLINE_MS,
+  PreToolUse: INTERACTIVE_HOOK_DEADLINE_MS,
+  PostToolUse: INTERACTIVE_HOOK_DEADLINE_MS,
+  PostToolUseFailure: INTERACTIVE_HOOK_DEADLINE_MS,
   Stop: LONG_HOOK_DEADLINE_MS,
   SubagentStop: LONG_HOOK_DEADLINE_MS,
   SessionStart: SESSION_HOOK_DEADLINE_MS,

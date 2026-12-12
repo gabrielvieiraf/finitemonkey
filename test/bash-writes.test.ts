@@ -98,6 +98,20 @@ describe("bash writes: attribution", () => {
     assert.match(block, /- src\/a\.ts: agent edits \(1\), lines 1 agent/);
   });
 
+  it("skips both snapshots while the slow-repo breaker is open, so a Bash call never waits on git", async () => {
+    const repo = repoWith({ "src/a.ts": "export const a = 1;\n" });
+    repo.write(".fm/cache/bash-snapshot-slow", "");
+    const call = bash(repo, "sed -i 's/1/2/' src/a.ts", "b1");
+    await call.pre();
+    repo.write("src/a.ts", "export const a = 2;\n");
+    await call.post();
+    const entries = readEntries(repoRuntime(), signalFiles(fmPaths(repo.root)));
+    assert.equal(
+      entries.some((entry) => entry.kind === "bash_write"),
+      false,
+    );
+  });
+
   it("records nothing for a Bash call that changes no file", async () => {
     const repo = repoWith({ "src/a.ts": "export const a = 1;\n" });
     const call = bash(repo, "ls", "r1");
