@@ -227,7 +227,7 @@ describe("UserPromptSubmit secrets guard", () => {
     const outcome = await fire("UserPromptSubmit", { prompt }, runtime);
     assert.equal(outcome.verdict, "block");
     assert.match(outcome.stderr, /ANTHROPIC_API_KEY/);
-    assert.match(outcome.stderr, /\.config\/finitemonkey\/secrets\/project\.env/);
+    assert.match(outcome.stderr, /\.config[\\/]finitemonkey[\\/]secrets[\\/]project\.env/);
     assertNoLeak(outcome);
     const stored = runtime.readText(toAbsolutePath("/home/test/.config/finitemonkey/secrets/project.env"));
     assert.ok(stored.ok);
