@@ -2,43 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { toAbsolutePath } from "../src/core/brand.js";
-import type { GitResult, Runtime } from "../src/core/runtime.js";
-import { DEFAULT_HANDLERS } from "../src/hooks/handlers.js";
-import { type HookOutcome, runHook } from "../src/hooks/runner.js";
-import { createTranslator } from "../src/i18n/translate.js";
+import type { GitResult } from "../src/core/runtime.js";
 import { listIncidents } from "../src/secrets/incidents.js";
 import { SAMPLES } from "./secret-samples.js";
-import { fakeRuntime, reasonText, stdinFrom } from "./support.js";
-
-const ROOT = toAbsolutePath("/home/ana/project");
-
-type Event = "PreToolUse" | "UserPromptSubmit" | "PostToolUse";
-
-const fire = (
-  event: Event,
-  body: Readonly<Record<string, unknown>>,
-  runtime: Runtime = fakeRuntime(),
-): Promise<HookOutcome> =>
-  runHook(event, {
-    stdin: stdinFrom(JSON.stringify({ hook_event_name: event, session_id: "s1", cwd: ROOT, ...body })),
-    deadlineMs: 2000,
-    handlers: DEFAULT_HANDLERS,
-    cwd: ROOT,
-    t: createTranslator("en"),
-    startTimer: runtime.startTimer,
-    runtime,
-  });
-
-const tool = (name: string, input: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>> => ({
-  tool_name: name,
-  tool_input: input,
-});
-
-const assertNoLeak = (outcome: HookOutcome): void => {
-  for (const secret of Object.values(SAMPLES)) {
-    assert.ok(!`${outcome.stdout}${outcome.stderr}`.includes(secret), "hook output leaked a secret");
-  }
-};
+import { assertNoLeak, fire, ROOT, tool } from "./secrets-guard-support.js";
+import { fakeRuntime, reasonText } from "./support.js";
 
 const file = `${ROOT}/src/config.ts`;
 
@@ -218,66 +186,6 @@ describe("PreToolUse secrets guard: the ledger signing key", () => {
     assert.equal((await fire("PreToolUse", tool("Read", { file_path: key }))).verdict, "block");
     assert.equal((await fire("PreToolUse", tool("Bash", { command: `cat ${key}` }))).verdict, "block");
   });
-});
-
-describe("UserPromptSubmit secrets guard", () => {
-  it("stores a pasted key outside the project, blocks the prompt and opens no incident", async () => {
-    const runtime = fakeRuntime();
-    const prompt = `please deploy\nANTHROPIC_API_KEY=${SAMPLES.anthropic} thanks`;
-    const outcome = await fire("UserPromptSubmit", { prompt }, runtime);
-    assert.equal(outcome.verdict, "block");
-    assert.match(outcome.stderr, /ANTHROPIC_API_KEY/);
-    assert.match(outcome.stderr, /\.config[\\/]finitemonkey[\\/]secrets[\\/]project\.env/);
-    assertNoLeak(outcome);
-    const stored = runtime.readText(toAbsolutePath("/home/test/.config/finitemonkey/secrets/project.env"));
-    assert.ok(stored.ok);
-    assert.equal(stored.value, `ANTHROPIC_API_KEY='${SAMPLES.anthropic}'\n`);
-    assert.equal(listIncidents(runtime, ROOT).length, 0);
-  });
-
-  it("keeps a second key under its own name and does not store the same one twice", async () => {
-    const runtime = fakeRuntime();
-    const prompt = `TOKEN=${SAMPLES.anthropic}\nTOKEN=${SAMPLES.githubPat}\nTOKEN=${SAMPLES.anthropic}`;
-    await fire("UserPromptSubmit", { prompt }, runtime);
-    const stored = runtime.readText(toAbsolutePath("/home/test/.config/finitemonkey/secrets/project.env"));
-    assert.ok(stored.ok);
-    assert.deepEqual(
-      stored.value
-        .trim()
-        .split("\n")
-        .map((line) => line.split("=")[0]),
-      ["TOKEN", "TOKEN_2"],
-    );
-  });
-
-  it("falls back to a local exposure incident when the key cannot be stored", async () => {
-    const runtime = { ...fakeRuntime(), mkdir: () => ({ ok: false, error: "EACCES" }) as const };
-    const prompt = `please deploy\nuse this key ${SAMPLES.anthropic} thanks`;
-    const outcome = await fire("UserPromptSubmit", { prompt }, runtime);
-    assert.equal(outcome.verdict, "block");
-    assert.match(outcome.stderr, /not sent to the model/);
-    assert.match(outcome.stderr, /anthropic-api-key at line 2, column 14/);
-    assert.match(outcome.stderr, /rotate it/);
-    assert.match(outcome.stderr, /put it in \.env/);
-    assert.match(outcome.stderr, /Never paste keys/);
-    assertNoLeak(outcome);
-    const incident = listIncidents(runtime, ROOT).at(0);
-    assert.ok(incident !== undefined);
-    assert.equal(incident.state, "exposicao-local");
-    assert.equal(incident.source, "prompt");
-    assert.match(outcome.stderr, new RegExp(incident.id));
-  });
-
-  const passing = [
-    "my .env has ASAAS_API_KEY=$aact_YOUR_KEY_HERE, why does it fail?",
-    "set const key = process.env.ENCRYPTION_KEY ?? '0000' as a fallback?",
-    "the token is in GITHUB_TOKEN, please use it",
-  ] as const;
-  for (const prompt of passing) {
-    it(`lets "${prompt.slice(0, 30)}..." through`, async () => {
-      assert.equal((await fire("UserPromptSubmit", { prompt })).verdict, "allow");
-    });
-  }
 });
 
 describe("PostToolUse secrets guard", () => {
