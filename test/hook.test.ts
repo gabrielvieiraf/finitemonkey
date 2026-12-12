@@ -210,7 +210,7 @@ describe("hook deadlines per event", () => {
     ["SubagentStop", undefined, 60_000],
     ["SessionStart", undefined, 3000],
     ["PreCompact", undefined, 3000],
-    ["PreToolUse", undefined, 1000],
+    ["PreToolUse", undefined, DEFAULT_HOOK_DEADLINE_MS],
     ["PostToolUse", undefined, 1000],
     ["UserPromptSubmit", undefined, 1000],
     ["Notification", undefined, DEFAULT_HOOK_DEADLINE_MS],

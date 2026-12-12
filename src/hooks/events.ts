@@ -68,7 +68,6 @@ export const TIMEOUT_PASSES: ReadonlySet<HookEvent> = new Set<HookEvent>(["UserP
 
 const EVENT_DEADLINES: Readonly<Partial<Record<HookEvent, number>>> = {
   UserPromptSubmit: INTERACTIVE_HOOK_DEADLINE_MS,
-  PreToolUse: INTERACTIVE_HOOK_DEADLINE_MS,
   PostToolUse: INTERACTIVE_HOOK_DEADLINE_MS,
   PostToolUseFailure: INTERACTIVE_HOOK_DEADLINE_MS,
   Stop: LONG_HOOK_DEADLINE_MS,
