@@ -36,23 +36,34 @@ const record = (
   return [...new Set(ids)].join(", ");
 };
 
+export const PROMPT_MODE_ENV = "FINITEMONKEY_SECRETS_PROMPT";
+
+const proceeds = (note: string, context: string): HookDecision => ({
+  kind: "allow",
+  output: {
+    systemMessage: `finitemonkey: ${note}`,
+    hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: context },
+  },
+});
+
 export const secretsUserPromptSubmit: HookHandler = (input): HookDecision => {
   const prompt = optionalString(input.payload.raw, "prompt") ?? "";
   const findings = liveFindings(input, [prompt]);
   if (findings.length === 0) return { kind: "allow" };
+  const strict = input.env[PROMPT_MODE_ENV] === "block";
   const stashed = stashPromptSecrets(input.runtime, input.cwd, prompt, findings);
   if (stashed !== undefined) {
-    return {
-      kind: "block",
-      reason: input.t("secrets.prompt.stashed", { names: stashed.names.join(", "), file: stashed.file }),
-    };
+    const params = { names: stashed.names.join(", "), file: stashed.file };
+    return strict
+      ? { kind: "block", reason: input.t("secrets.prompt.stashed", params) }
+      : proceeds(input.t("secrets.prompt.kept_note", params), input.t("secrets.prompt.kept_context", params));
   }
   const incident = record(input, findings, { source: "prompt", state: "exposicao-local" }, "prompt");
   const items = findings.map((finding) => ({ ruleId: finding.ruleId, where: lineWhere(input.t, finding) }));
-  return {
-    kind: "block",
-    reason: input.t("secrets.block.prompt", { found: describeFindings(input.t, items), incident }),
-  };
+  const found = describeFindings(input.t, items);
+  if (strict) return { kind: "block", reason: input.t("secrets.block.prompt", { found, incident }) };
+  const exposed = input.t("secrets.prompt.exposed_context", { found, incident });
+  return proceeds(exposed, exposed);
 };
 
 export const secretsPostToolUse: HookHandler = (input): HookDecision => {

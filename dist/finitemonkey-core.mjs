@@ -19747,6 +19747,9 @@ var en_default = {
   "secrets.block.person_only.requires": "Ask the person to run it in their own terminal",
   "secrets.block.prompt": "your message was not sent to the model: it has a credential ({found}). If this key was pasted anywhere else, treat it as exposed and rotate it. To use it, put it in .env and tell me only the variable name. Never paste keys into the chat. Incident: {incident}.",
   "secrets.prompt.stashed": "I stored the key in {file} (outside git, readable only by you) as {names}. The model never saw the value. Send the request again without the key and name only the variable. To load it: set -a; . {file}; set +a.",
+  "secrets.prompt.kept_context": "Finite Monkey: the message has a credential ({names}). It is stored in {file}, outside git. Use only the variable name in commands, files and replies, never the value. To load it: set -a; . {file}; set +a. The value is in this conversation, so if the key is not meant to be shared, rotating it is the person's decision.",
+  "secrets.prompt.kept_note": "I stored the key in {file} (outside git, readable only by you) as {names} and sent your request on. The model did see the value in this message, so rotate it if it is not meant to be shared.",
+  "secrets.prompt.exposed_context": "Finite Monkey: the message has a credential ({found}) and it could not be stored outside the project. Incident {incident} is open. Use no value in commands, files or replies; rotating the key is the person's decision.",
   "secrets.post.context": "Finite Monkey: the {tool} output contained a credential ({found}). Incident {incident} is open; rotating the key is the person's decision. Finite Monkey output never repeats the value.",
   "secrets.incident.unsaved": "not recorded ({detail})",
   "secrets.scan.title": "Secrets scan ({mode}): {total} found, {new} new, {known} known, {expired} expired, {fixed} fixed",
@@ -22916,6 +22919,9 @@ var es_default = {
   "secrets.block.person_only.requires": "Pide a la persona que lo ejecute en su propia terminal",
   "secrets.block.prompt": "tu mensaje no se envió al modelo: tiene una credencial ({found}). Si esta clave se pegó en otro lugar, trátala como expuesta y rótala. Para usarla, ponla en .env y dime solo el nombre de la variable. Nunca pegues claves en el chat. Incidente: {incident}.",
   "secrets.prompt.stashed": "guardé la clave en {file} (fuera de git, solo tú la lees) como {names}. El modelo no vio el valor. Reenvía el pedido sin la clave y cita solo el nombre de la variable. Para cargarla: set -a; . {file}; set +a.",
+  "secrets.prompt.kept_context": "Finite Monkey: el mensaje tiene una credencial ({names}). Está guardada en {file}, fuera de git. Usa solo el nombre de la variable en comandos, archivos y respuestas, nunca el valor. Para cargarla: set -a; . {file}; set +a. El valor está en esta conversación; si la clave no debía compartirse, rotarla es decisión de la persona.",
+  "secrets.prompt.kept_note": "guardé la clave en {file} (fuera de git, solo tú la lees) como {names} y seguí con tu pedido. El modelo vio el valor en este mensaje, así que rótala si no debía compartirse.",
+  "secrets.prompt.exposed_context": "Finite Monkey: el mensaje tiene una credencial ({found}) y no se pudo guardar fuera del proyecto. El incidente {incident} está abierto. No uses el valor en comandos, archivos ni respuestas; rotar la clave es decisión de la persona.",
   "secrets.post.context": "Finite Monkey: la salida de {tool} contenía una credencial ({found}). El incidente {incident} está abierto; rotar la clave es decisión de la persona. La salida de Finite Monkey nunca repite el valor.",
   "secrets.incident.unsaved": "no registrado ({detail})",
   "secrets.scan.title": "Búsqueda de secretos ({mode}): {total} hallados, {new} nuevos, {known} conocidos, {expired} vencidos, {fixed} corregidos",
@@ -26085,6 +26091,9 @@ var pt_BR_default = {
   "secrets.block.person_only.requires": "Peça à pessoa que rode no terminal dela",
   "secrets.block.prompt": "sua mensagem não foi enviada ao modelo: ela tem uma credencial ({found}). Se essa chave foi colada em outro lugar, trate como exposta e troque. Para usá-la, ponha no .env e me diga só o nome da variável. Nunca cole chaves na conversa. Incidente: {incident}.",
   "secrets.prompt.stashed": "guardei a chave em {file} (fora do git, só você lê) como {names}. O modelo não viu o valor. Reenvie o pedido sem a chave e cite só o nome da variável. Para carregar: set -a; . {file}; set +a.",
+  "secrets.prompt.kept_context": "Finite Monkey: a mensagem tem uma credencial ({names}). Ela está guardada em {file}, fora do git. Use só o nome da variável em comandos, arquivos e respostas, nunca o valor. Para carregar: set -a; . {file}; set +a. O valor está nesta conversa; se a chave não era para ser compartilhada, trocá-la é decisão da pessoa.",
+  "secrets.prompt.kept_note": "guardei a chave em {file} (fora do git, só você lê) como {names} e segui com o seu pedido. O modelo viu o valor nesta mensagem, então troque a chave se ela não era para ser compartilhada.",
+  "secrets.prompt.exposed_context": "Finite Monkey: a mensagem tem uma credencial ({found}) e não foi possível guardá-la fora do projeto. O incidente {incident} está aberto. Não use o valor em comandos, arquivos ou respostas; trocar a chave é decisão da pessoa.",
   "secrets.post.context": "Finite Monkey: a saída de {tool} continha uma credencial ({found}). O incidente {incident} está aberto; trocar a chave é decisão da pessoa. A saída do Finite Monkey nunca repete o valor.",
   "secrets.incident.unsaved": "não registrado ({detail})",
   "secrets.scan.title": "Varredura de segredos ({mode}): {total} achados, {new} novos, {known} conhecidos, {expired} vencidos, {fixed} corrigidos",
@@ -29255,6 +29264,9 @@ var review_default = {
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
     "secrets.prompt.stashed": "machine",
+    "secrets.prompt.kept_context": "machine",
+    "secrets.prompt.kept_note": "machine",
+    "secrets.prompt.exposed_context": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -32422,6 +32434,9 @@ var review_default = {
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
     "secrets.prompt.stashed": "machine",
+    "secrets.prompt.kept_context": "machine",
+    "secrets.prompt.kept_note": "machine",
+    "secrets.prompt.exposed_context": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -70372,23 +70387,30 @@ var record13 = (input, findings2, draft, where3) => {
   });
   return [...new Set(ids4)].join(", ");
 };
+var PROMPT_MODE_ENV = "FINITEMONKEY_SECRETS_PROMPT";
+var proceeds = (note5, context) => ({
+  kind: "allow",
+  output: {
+    systemMessage: `finitemonkey: ${note5}`,
+    hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: context }
+  }
+});
 var secretsUserPromptSubmit = (input) => {
   const prompt = optionalString(input.payload.raw, "prompt") ?? "";
   const findings2 = liveFindings(input, [prompt]);
   if (findings2.length === 0) return { kind: "allow" };
+  const strict = input.env[PROMPT_MODE_ENV] === "block";
   const stashed = stashPromptSecrets(input.runtime, input.cwd, prompt, findings2);
   if (stashed !== void 0) {
-    return {
-      kind: "block",
-      reason: input.t("secrets.prompt.stashed", { names: stashed.names.join(", "), file: stashed.file })
-    };
+    const params2 = { names: stashed.names.join(", "), file: stashed.file };
+    return strict ? { kind: "block", reason: input.t("secrets.prompt.stashed", params2) } : proceeds(input.t("secrets.prompt.kept_note", params2), input.t("secrets.prompt.kept_context", params2));
   }
   const incident = record13(input, findings2, { source: "prompt", state: "exposicao-local" }, "prompt");
   const items2 = findings2.map((finding7) => ({ ruleId: finding7.ruleId, where: lineWhere(input.t, finding7) }));
-  return {
-    kind: "block",
-    reason: input.t("secrets.block.prompt", { found: describeFindings(input.t, items2), incident })
-  };
+  const found2 = describeFindings(input.t, items2);
+  if (strict) return { kind: "block", reason: input.t("secrets.block.prompt", { found: found2, incident }) };
+  const exposed = input.t("secrets.prompt.exposed_context", { found: found2, incident });
+  return proceeds(exposed, exposed);
 };
 var secretsPostToolUse = (input) => {
   const findings2 = liveFindings(input, stringLeaves(input.payload.raw["tool_response"]));
