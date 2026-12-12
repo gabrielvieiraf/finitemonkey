@@ -12,7 +12,9 @@ import { addedHashes, changedPaths, type PathMark, takeSnapshot, type TreeSnapsh
 export const SHELL_WRITERS = new Set(["Bash", "PowerShell"]);
 export const MAX_RECORDED_FILES = 200;
 const SNAPSHOT_PREFIX = "bash-before-";
-export const SNAPSHOT_BUDGET_MS = 1000;
+export const SNAPSHOT_BUDGET_MS = 400;
+const BREAKER_FILE = "bash-snapshot-slow";
+const BREAKER_MS = 600_000;
 
 const budgeted = (input: HookInput): HookInput["runtime"] =>
   boundedRuntime(input.runtime, nowMs(input.runtime) + SNAPSHOT_BUDGET_MS);
@@ -70,12 +72,23 @@ const pruneStale = (input: HookInput, paths: FmPaths): void => {
   }
 };
 
+const breakerFile = (paths: FmPaths): ReturnType<FmPaths["cache"]> => paths.cache(BREAKER_FILE);
+
+const breakerOpen = (input: HookInput, paths: FmPaths): boolean => {
+  const stat = input.runtime.stat(breakerFile(paths));
+  return stat !== undefined && nowMs(input.runtime) - stat.mtimeMs < BREAKER_MS;
+};
+
 export const bashSnapshot: HookHandler = (input) => {
   if (!SHELL_WRITERS.has(toolName(input.payload.raw))) return allow;
   const scope = scopeOf(input);
   if (scope === undefined) return allow;
+  if (breakerOpen(input, scope.paths)) return allow;
   pruneStale(input, scope.paths);
+  const startedAt = nowMs(input.runtime);
   const snapshot = takeSnapshot(budgeted(input), scope.paths.root, true);
+  if (snapshot === undefined || nowMs(input.runtime) - startedAt >= SNAPSHOT_BUDGET_MS / 2)
+    input.runtime.writeText(breakerFile(scope.paths), "");
   if (snapshot !== undefined)
     input.runtime.writeText(
       snapshotFile(scope.paths, input),

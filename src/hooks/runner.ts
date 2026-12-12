@@ -8,11 +8,11 @@ import { findRepoRoot } from "../gate/hooks/common.js";
 import type { Translate } from "../i18n/translate.js";
 import { fmPaths } from "../task/paths.js";
 import { boundedRuntime } from "./bounded-runtime.js";
-import { HOOK_POLICIES, type HookEvent } from "./events.js";
+import { HOOK_POLICIES, type HookEvent, TIMEOUT_PASSES } from "./events.js";
 import { allow, composeDecisions, type HookDecision, type HookHandlers, type HookInput } from "./handlers.js";
 import { type HookPayload, parseHookPayload } from "./payload.js";
 import { repairsItself } from "./repair.js";
-import { readAll, withDeadline } from "./stdin.js";
+import { DeadlineError, readAll, withDeadline } from "./stdin.js";
 
 export const HOOK_PROBE_ENV = "FINITEMONKEY_HOOK_PROBE";
 
@@ -101,6 +101,13 @@ const repairAllowed = (event: HookEvent, detail: string, t: Translate): HookOutc
   verdict: "repair_allowed",
 });
 
+const failedOpen = (event: HookEvent, detail: string, t: Translate): HookOutcome => ({
+  exitCode: 0,
+  stdout: "",
+  stderr: `finitemonkey: ${t("hook.failed_open", { event, detail })}\n`,
+  verdict: "failed_open",
+});
+
 const failed = (event: HookEvent, detail: string, t: Translate, payload?: HookPayload): HookOutcome =>
   HOOK_POLICIES[event].failClosed && repairsItself(event, payload)
     ? repairAllowed(event, detail, t)
@@ -111,12 +118,7 @@ const failed = (event: HookEvent, detail: string, t: Translate, payload?: HookPa
           stderr: `finitemonkey: ${t("hook.failed_closed", { event, detail })}\n`,
           verdict: "failed_closed",
         }
-      : {
-          exitCode: 0,
-          stdout: "",
-          stderr: `finitemonkey: ${t("hook.failed_open", { event, detail })}\n`,
-          verdict: "failed_open",
-        };
+      : failedOpen(event, detail, t);
 
 const worktreeCreated = (output: JsonObject | undefined, t: Translate): HookOutcome => {
   const path = output?.["worktreePath"];
@@ -152,6 +154,8 @@ export const runHook = async (event: HookEvent, options: HookRunOptions): Promis
       options.env?.[HOOK_PROBE_ENV] === "1",
     );
   } catch (error) {
+    if (error instanceof DeadlineError && TIMEOUT_PASSES.has(event))
+      return failedOpen(event, messageOf(error), options.t);
     return failed(event, messageOf(error), options.t, seen.payload);
   }
 };

@@ -159,8 +159,29 @@ describe("hook runner", () => {
 
   it("a real timer stops a hook whose stdin never closes", async () => {
     const outcome = await runHook("PreToolUse", { ...options(undefined), deadlineMs: 30 });
+    assert.equal(outcome.exitCode, 0);
+    assert.equal(outcome.verdict, "failed_open");
+    assert.match(outcome.stderr, /deadline of 30 ms/);
+  });
+
+  it("a real timer lets UserPromptSubmit through, with a note, when stdin never closes", async () => {
+    const outcome = await runHook("UserPromptSubmit", { ...options(undefined), deadlineMs: 30 });
+    assert.equal(outcome.exitCode, 0);
+    assert.equal(outcome.verdict, "failed_open");
+    assert.match(outcome.stderr, /deadline of 30 ms/);
+  });
+
+  it("a real timer still stops a Stop hook whose stdin never closes", async () => {
+    const outcome = await runHook("Stop", { ...options(undefined), deadlineMs: 30 });
     assert.equal(outcome.exitCode, 2);
     assert.match(outcome.stderr, /deadline of 30 ms/);
+  });
+
+  it("a handler that is still running at the deadline does not hold PreToolUse", async () => {
+    const slow: HookHandlers = { PreToolUse: [() => new Promise(() => undefined)] };
+    const outcome = await runHook("PreToolUse", { ...options(payload("PreToolUse"), slow), deadlineMs: 30 });
+    assert.equal(outcome.exitCode, 0);
+    assert.equal(outcome.verdict, "failed_open");
   });
 });
 
@@ -185,10 +206,14 @@ describe("finitemonkey hook", () => {
 });
 describe("hook deadlines per event", () => {
   const cases = [
-    ["Stop", undefined, 570_000],
-    ["SubagentStop", undefined, 570_000],
-    ["SessionStart", undefined, 20_000],
+    ["Stop", undefined, 60_000],
+    ["SubagentStop", undefined, 60_000],
+    ["SessionStart", undefined, 3000],
+    ["PreCompact", undefined, 3000],
     ["PreToolUse", undefined, DEFAULT_HOOK_DEADLINE_MS],
+    ["PostToolUse", undefined, 1000],
+    ["UserPromptSubmit", undefined, 1000],
+    ["Notification", undefined, DEFAULT_HOOK_DEADLINE_MS],
     ["Stop", "1500", 1500],
   ] as const;
   for (const [event, raw, ms] of cases) {

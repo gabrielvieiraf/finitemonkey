@@ -7800,10 +7800,15 @@ var HOOK_POLICIES = {
 var squash = (value2) => value2.replace(/[-_\s]/g, "").toLowerCase();
 var parseHookEvent = (raw) => HOOK_EVENTS.find((event) => squash(event) === squash(raw));
 var DEFAULT_HOOK_DEADLINE_MS = 3e3;
-var LONG_HOOK_DEADLINE_MS = 57e4;
-var SESSION_HOOK_DEADLINE_MS = 2e4;
+var LONG_HOOK_DEADLINE_MS = 6e4;
+var SESSION_HOOK_DEADLINE_MS = 3e3;
 var WORKTREE_HOOK_DEADLINE_MS = 11e4;
+var INTERACTIVE_HOOK_DEADLINE_MS = 1e3;
+var TIMEOUT_PASSES = /* @__PURE__ */ new Set(["UserPromptSubmit", "PreToolUse"]);
 var EVENT_DEADLINES = {
+  UserPromptSubmit: INTERACTIVE_HOOK_DEADLINE_MS,
+  PostToolUse: INTERACTIVE_HOOK_DEADLINE_MS,
+  PostToolUseFailure: INTERACTIVE_HOOK_DEADLINE_MS,
   Stop: LONG_HOOK_DEADLINE_MS,
   SubagentStop: LONG_HOOK_DEADLINE_MS,
   SessionStart: SESSION_HOOK_DEADLINE_MS,
@@ -39697,20 +39702,29 @@ import { join as join93 } from "node:path";
 
 // src/hooks/failure-log.ts
 var HOOK_FAILURE_EVENT = "hook.failed";
+var HOOK_SLOW_EVENT = "hook.slow";
+var LOGGED_SLOW_HOOK_MS = 500;
 var FAILURES = ["failed_open", "failed_closed", "stop_released"];
 var MAX_DETAIL = 500;
-var logHookFailure = (ctx, event, outcome3) => {
-  if (!FAILURES.includes(outcome3.verdict)) return;
+var logToProject = (ctx, name, fields2) => {
   const fromEnv = ctx.env["CLAUDE_PROJECT_DIR"];
   const root = fromEnv === void 0 ? findGitRoot(ctx.cwd, ctx.runtime) : toAbsolutePath(fromEnv);
   if (root === void 0) return;
   const paths = fmPaths(root);
   if (ctx.runtime.stat(paths.dir)?.kind !== "dir") return;
-  logEvent(ctx.runtime, paths, HOOK_FAILURE_EVENT, {
+  logEvent(ctx.runtime, paths, name, fields2);
+};
+var logHookFailure = (ctx, event, outcome3) => {
+  if (!FAILURES.includes(outcome3.verdict)) return;
+  logToProject(ctx, HOOK_FAILURE_EVENT, {
     hook: event,
     verdict: outcome3.verdict,
     detail: maskText(outcome3.stderr.trim()).slice(0, MAX_DETAIL)
   });
+};
+var logSlowHook = (ctx, event, tookMs) => {
+  if (tookMs < LOGGED_SLOW_HOOK_MS) return;
+  logToProject(ctx, HOOK_SLOW_EVENT, { hook: event, ms: Math.round(tookMs) });
 };
 
 // src/doctor/system.ts
@@ -71033,7 +71047,9 @@ var changedPaths3 = (before2, after2) => [.../* @__PURE__ */ new Set([...Object.
 var SHELL_WRITERS = /* @__PURE__ */ new Set(["Bash", "PowerShell"]);
 var MAX_RECORDED_FILES = 200;
 var SNAPSHOT_PREFIX = "bash-before-";
-var SNAPSHOT_BUDGET_MS = 1e3;
+var SNAPSHOT_BUDGET_MS = 400;
+var BREAKER_FILE = "bash-snapshot-slow";
+var BREAKER_MS = 6e5;
 var budgeted2 = (input) => boundedRuntime(input.runtime, nowMs(input.runtime) + SNAPSHOT_BUDGET_MS);
 var allow26 = { kind: "allow" };
 var snapshotKey = (input) => {
@@ -71077,12 +71093,21 @@ var pruneStale = (input, paths) => {
     if ((input.runtime.stat(file)?.mtimeMs ?? 0) < cutoff) input.runtime.remove(file);
   }
 };
+var breakerFile = (paths) => paths.cache(BREAKER_FILE);
+var breakerOpen = (input, paths) => {
+  const stat = input.runtime.stat(breakerFile(paths));
+  return stat !== void 0 && nowMs(input.runtime) - stat.mtimeMs < BREAKER_MS;
+};
 var bashSnapshot = (input) => {
   if (!SHELL_WRITERS.has(toolName(input.payload.raw))) return allow26;
   const scope2 = scopeOf(input);
   if (scope2 === void 0) return allow26;
+  if (breakerOpen(input, scope2.paths)) return allow26;
   pruneStale(input, scope2.paths);
+  const startedAt = nowMs(input.runtime);
   const snapshot2 = takeSnapshot2(budgeted2(input), scope2.paths.root, true);
+  if (snapshot2 === void 0 || nowMs(input.runtime) - startedAt >= SNAPSHOT_BUDGET_MS / 2)
+    input.runtime.writeText(breakerFile(scope2.paths), "");
   if (snapshot2 !== void 0)
     input.runtime.writeText(
       snapshotFile(scope2.paths, input),
@@ -72820,19 +72845,20 @@ var repairAllowed = (event, detail, t) => ({
 `,
   verdict: "repair_allowed"
 });
+var failedOpen2 = (event, detail, t) => ({
+  exitCode: 0,
+  stdout: "",
+  stderr: `finitemonkey: ${t("hook.failed_open", { event, detail })}
+`,
+  verdict: "failed_open"
+});
 var failed7 = (event, detail, t, payload) => HOOK_POLICIES[event].failClosed && repairsItself(event, payload) ? repairAllowed(event, detail, t) : HOOK_POLICIES[event].failClosed ? {
   exitCode: 2,
   stdout: "",
   stderr: `finitemonkey: ${t("hook.failed_closed", { event, detail })}
 `,
   verdict: "failed_closed"
-} : {
-  exitCode: 0,
-  stdout: "",
-  stderr: `finitemonkey: ${t("hook.failed_open", { event, detail })}
-`,
-  verdict: "failed_open"
-};
+} : failedOpen2(event, detail, t);
 var worktreeCreated = (output, t) => {
   const path = output?.["worktreePath"];
   if (typeof path === "string" && path !== "")
@@ -72868,6 +72894,8 @@ var runHook = async (event, options2) => {
       options2.env?.[HOOK_PROBE_ENV] === "1"
     );
   } catch (error) {
+    if (error instanceof DeadlineError && TIMEOUT_PASSES.has(event))
+      return failedOpen2(event, messageOf6(error), options2.t);
     return failed7(event, messageOf6(error), options2.t, seen.payload);
   }
 };
@@ -82127,6 +82155,7 @@ var hookCommand = {
     }
     const benchRun = stringOption(args2.values, "bench-run");
     if (benchRun !== void 0) recordBenchHook(ctx, benchRun, event);
+    const startedAt = nowMs(ctx.runtime);
     const outcome3 = await runHook(event, {
       stdin: ctx.io.stdin,
       deadlineMs: deadlineFor(event, ctx.env["FINITEMONKEY_HOOK_DEADLINE_MS"]),
@@ -82138,6 +82167,7 @@ var hookCommand = {
       env: ctx.env
     });
     logHookFailure(ctx, event, outcome3);
+    logSlowHook(ctx, event, nowMs(ctx.runtime) - startedAt);
     const data2 = { event, verdict: outcome3.verdict };
     const output = { stdout: outcome3.stdout, stderr: outcome3.stderr };
     if (outcome3.exitCode === 0) return { ok: true, exitCode: 0, data: data2, raw: output };
