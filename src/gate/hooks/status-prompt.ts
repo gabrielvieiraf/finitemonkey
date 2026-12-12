@@ -2,7 +2,7 @@ import { comesFromPerson } from "../../guards/release/markers.js";
 import { textField } from "../../hooks/fields.js";
 import type { HookHandler } from "../../hooks/handlers.js";
 import { readEntries, type SignalEntry, signalFiles } from "../../signals/store.js";
-import { projectPaths } from "./common.js";
+import { allowWith, contextOutput, human, projectPaths } from "./common.js";
 
 const ASK =
   /^\s*(?:ta\s+)?(?:e\s+a[ií]|como\s+(?:t[aá]|est[aá]|anda)|terminou|j[aá]\s+(?:acabou|terminou|foi)|status)\b[^\n]{0,40}$/i;
@@ -25,14 +25,12 @@ export const statusPrompt: HookHandler = (input) => {
   const after = rows.filter((row) => row.at > asked.at && row.kind !== "prompt");
   const now = Date.parse(input.runtime.now());
   const lastAt = Math.max(Date.parse(asked.at), ...after.map((row) => Date.parse(row.at)));
-  return {
-    kind: "block",
-    reason: input.t("status.quick", {
-      mins: String(Math.max(0, Math.round((now - Date.parse(asked.at)) / MS_PER_MINUTE))),
-      runs: countOf(after, "run"),
-      edits: countOf(after, "edit"),
-      errors: countOf(after, "error"),
-      idle: String(Math.max(0, Math.round((now - lastAt) / MS_PER_SECOND))),
-    }),
-  };
+  const facts = input.t("status.quick", {
+    mins: String(Math.max(0, Math.round((now - Date.parse(asked.at)) / MS_PER_MINUTE))),
+    runs: countOf(after, "run"),
+    edits: countOf(after, "edit"),
+    errors: countOf(after, "error"),
+    idle: String(Math.max(0, Math.round((now - lastAt) / MS_PER_SECOND))),
+  });
+  return allowWith(contextOutput("UserPromptSubmit", input.t("status.context", { facts }), human(facts)));
 };

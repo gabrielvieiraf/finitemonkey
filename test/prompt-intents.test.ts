@@ -5,7 +5,7 @@ import { statusPrompt } from "../src/gate/hooks/status-prompt.js";
 import { pausedFor } from "../src/policy/pause.js";
 import { pausePrompt, wantsOff } from "../src/policy/pause-hooks.js";
 import { fmPaths } from "../src/task/paths.js";
-import { hook, reasonOf, runtime, SESSION, type TempRepo, tempRepo } from "./git-support.js";
+import { hook, runtime, SESSION, type TempRepo, tempRepo } from "./git-support.js";
 
 describe("what a prompt says about pausing the gate", () => {
   it("reads a pause in plain words", () => {
@@ -107,18 +107,29 @@ describe("a status question answered without the model", () => {
   it("counts what happened since the last request", async () => {
     assert.ok(repo);
     const decision = await hook(statusPrompt, "UserPromptSubmit", repo.root, { prompt: "e ai" });
-    assert.equal(decision.kind, "block");
-    const text = reasonOf(decision);
+    assert.equal(decision.kind, "allow");
+    const text = JSON.stringify(decision.output);
     assert.match(text, /12 min/);
     assert.match(text, /3 commands, 1 edits, 1 errors/);
     assert.match(text, /120 s/);
   });
 
-  it("answers the short ways of asking", async () => {
+  it("sends the question on with the facts and an instruction to answer in two lines", async () => {
+    assert.ok(repo);
+    const decision = await hook(statusPrompt, "UserPromptSubmit", repo.root, { prompt: "como ta" });
+    assert.equal(decision.kind, "allow");
+    const output = decision.output;
+    assert.match(String(output?.["systemMessage"]), /^finitemonkey: since your last request/);
+    assert.match(JSON.stringify(output?.["hookSpecificOutput"]), /Answer in two lines/);
+    assert.match(JSON.stringify(output?.["hookSpecificOutput"]), /UserPromptSubmit/);
+  });
+
+  it("never blocks the short ways of asking", async () => {
     assert.ok(repo);
     for (const prompt of ["ta e ai mano", "como ta", "terminou?", "status"]) {
       const decision = await hook(statusPrompt, "UserPromptSubmit", repo.root, { prompt });
-      assert.equal(decision.kind, "block", prompt);
+      assert.equal(decision.kind, "allow", prompt);
+      assert.notEqual(decision.output, undefined, prompt);
     }
   });
 
