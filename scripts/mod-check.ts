@@ -97,7 +97,7 @@ const runTests = (): void => {
       cpSync(join(MOD_TESTS, name), join(tests, name));
     const home = join(dir, ".home");
     mkdirSync(home);
-    const result = claude(["plugin", "test", dir], sandboxEnv(home));
+    const result = claude(["plugin", "test", dir], sandboxEnv(home), tmpdir());
     const output = `${result.stdout}${result.stderr}`;
     if (output.includes("hooks modules are turned off")) {
       if (inCi) fail(`claude plugin test could not run:\n${output}`);

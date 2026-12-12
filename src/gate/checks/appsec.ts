@@ -36,7 +36,9 @@ export const appsecCheck = (_check: AcceptanceCheck, ctx: GateContext): CheckOut
   const found = scanFiles(runtime, paths.root, changed, contextFor(runtime, paths.root));
   const outcome = ratchetFor(APPSEC_CHECK, found, baseline.value, runtime.now(), undefined);
   recordFindingConcepts(runtime, paths, outcome.fresh, ctx.contract.id);
-  const dataMap = dataMapProblems(runtime, paths.root, changed);
+  const dataMap = dataMapProblems(runtime, paths.root, changed).filter(
+    (problem) => problem.kind === "ai" || changed.includes(problem.field.file),
+  );
   const notes = [
     ...outcome.fresh.slice(0, MAX_LISTED).map((finding) => findingNote("gate.appsec.finding", finding)),
     ...outcome.expired.slice(0, MAX_LISTED).map((finding) => findingNote("gate.appsec.expired", finding)),

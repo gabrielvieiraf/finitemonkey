@@ -5,6 +5,7 @@ import { scanText, type SecretFinding } from "../engine.js";
 import { type IncidentDraft, recordIncident } from "../incidents.js";
 import { CREDENTIAL_RULES } from "../rules/catalog.js";
 import { describeFindings, lineWhere } from "./describe.js";
+import { stashPromptSecrets } from "./stash.js";
 import { stringLeaves, toolName } from "./tool-input.js";
 
 export const HOOK_ACTOR = "finitemonkey";
@@ -39,6 +40,13 @@ export const secretsUserPromptSubmit: HookHandler = (input): HookDecision => {
   const prompt = optionalString(input.payload.raw, "prompt") ?? "";
   const findings = liveFindings(input, [prompt]);
   if (findings.length === 0) return { kind: "allow" };
+  const stashed = stashPromptSecrets(input.runtime, input.cwd, prompt, findings);
+  if (stashed !== undefined) {
+    return {
+      kind: "block",
+      reason: input.t("secrets.prompt.stashed", { names: stashed.names.join(", "), file: stashed.file }),
+    };
+  }
   const incident = record(input, findings, { source: "prompt", state: "exposicao-local" }, "prompt");
   const items = findings.map((finding) => ({ ruleId: finding.ruleId, where: lineWhere(input.t, finding) }));
   return {

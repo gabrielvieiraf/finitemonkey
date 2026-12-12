@@ -6,6 +6,7 @@ import { parseShell } from "../../guards/shell.js";
 import { featureMode, recordFeatureShadow } from "../../policy/feature.js";
 import { sha256Hex as sha256 } from "../../secrets/fingerprint.js";
 import type { AcceptanceCheck } from "../../task/types.js";
+import { rememberDuration, skippedSeconds, slowKey } from "../slow-checks.js";
 import {
   exitZeroAdded,
   looksLikeTest,
@@ -121,6 +122,10 @@ const shadowed = (ctx: GateContext, check: AcceptanceCheck, real: CheckOutcome, 
 };
 
 const executeShell = (check: AcceptanceCheck, run: string, ctx: GateContext, exec = run): CheckOutcome => {
+  const key = slowKey(check.id, run);
+  const skipped = ctx.fast === true ? skippedSeconds(ctx.runtime, ctx.paths, key) : undefined;
+  if (skipped !== undefined)
+    return { ...unverified("budget", [note("gate.note.too_slow", { seconds: skipped })]), command: run };
   const remaining = ctx.deadline - nowMs(ctx.runtime);
   if (remaining < MIN_REMAINING_MS) return { ...unverified("budget", [note("gate.note.budget")]), command: run };
   const timeoutMs = Math.min(remaining, (check.timeoutS ?? DEFAULT_CHECK_TIMEOUT_S) * 1000);
@@ -133,6 +138,7 @@ const executeShell = (check: AcceptanceCheck, run: string, ctx: GateContext, exe
     env: { CI: "1" },
     unset: ["NODE_TEST_CONTEXT"],
   });
+  rememberDuration(ctx.runtime, ctx.paths, key, result.timedOut ? timeoutMs : result.durationMs, result.timedOut);
   return {
     command: run,
     exitCode: result.exitCode,

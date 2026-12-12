@@ -84,6 +84,7 @@ import { TEACH_FEATURE } from "../teach/types.js";
 import { HEAVY_HANDLERS } from "../wt/heavy-hooks.js";
 import { WT_PLACE_HANDLERS } from "../wt/place-hook.js";
 import { WT_SUGGEST_HANDLERS } from "../wt/suggest-hooks.js";
+import { adviseOutput, advisesEvent } from "./advise.js";
 import { HOOK_EVENTS, type HookEvent } from "./events.js";
 import type { HookPayload } from "./payload.js";
 import { capReason } from "./reason.js";
@@ -181,11 +182,24 @@ const shaped = (input: HookInput, decision: Extract<HookDecision, { kind: "block
   };
 };
 
+const ADVISE_HOLDS: ReadonlySet<HookHandler> = new Set([
+  secretsPreToolUse,
+  secretContextPreToolUse,
+  secretsPostToolUse,
+  secretsUserPromptSubmit,
+]);
+
 export const composeDecisions = async (input: HookInput, handlers: readonly HookHandler[]): Promise<HookDecision> => {
   let output: JsonObject = {};
+  const advising = advisesEvent(input.event, input.env);
   for (const handler of handlers) {
     const decision = await handler(input);
-    if (decision.kind === "block") return shaped(input, decision);
+    if (decision.kind === "block") {
+      if (!advising || ADVISE_HOLDS.has(handler)) return shaped(input, decision);
+      recordBlock(input, decision);
+      output = mergeOutputs(output, adviseOutput(input, decision));
+      continue;
+    }
     output = mergeOutputs(output, decision.output);
   }
   return { kind: "allow", output };

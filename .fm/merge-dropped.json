@@ -1,0 +1,850 @@
+{
+  "dropped": [
+    {
+      "file": "src/mod/tighten-hooks.ts",
+      "line": "import { FAILED_REASON, modeFor, ruleFor, stricter, tightenFor } from \"./tighten.js\";",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "src/mod/tighten-hooks.ts",
+      "line": "import { type CheckResult, FAILED_REASON, ruleFor, stricter, tightenFor } from \"./tighten.js\";",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "docs/THREAT-MODEL.md",
+      "line": "| mistaken agent | 9 | 0 | 0 | 1 | 1 |",
+      "reason": "regenerado",
+      "side": "ours"
+    },
+    {
+      "file": "docs/THREAT-MODEL.md",
+      "line": "| over-privileged process | 5 | 1 | 1 | 3 | 2 |",
+      "reason": "regenerado",
+      "side": "ours"
+    },
+    {
+      "file": "docs/THREAT-MODEL.md",
+      "line": "| over-privileged process | 6 | 1 | 1 | 2 | 2 |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "component: \"Network use\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "{",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "attacker: \"injected content\"",
+      "reason": "movido_para",
+      "side": "theirs"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "outcome: \"reduced\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "mechanism:",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "}",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "outcome: \"prevented\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "proof: {",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "];",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "attacker: \"wrong tool output\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "attacker: \"over-privileged process\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "attacker: \"bypassing agent\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "export const network: readonly Threat[] = [",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "attacker: \"compromised dependency\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"Code in `src/` opens a connection the footprint does not list\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "\"`src/` opens no socket; every program that reaches the network is in the footprint with its host, and the README tables are generated from it\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/core/footprint.ts\"]",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "proof: { file: \"test/docs-generated.test.ts\", test: \"src opens no socket of its own\" }",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"A hook downloads code at run time\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "mechanism: \"Hooks run the bundled CLI with `node`, never `npx`\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"plugin/hooks/hooks.json\"]",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "proof: { file: \"test/hook-latency.test.ts\", test: \"plugin hooks never call npx\" }",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"The package registry lookup of the deps guard leaks package names\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "mechanism: \"Only the package name is sent, and `FINITEMONKEY_OFFLINE=1` turns the lookup off\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/deps/registry.ts\"]",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "file: \"test/deps-guard.test.ts\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "test: \"makes no request with FINITEMONKEY_OFFLINE and keeps the local spelling check\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"The infra plan check changes infrastructure\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "\"The check runs `terraform plan` and `terraform show` only, which read the provider APIs with the credentials terraform finds; no code path runs apply\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/gate/checks/infra-plan.ts\"]",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "proof: { file: \"test/infra-plan.test.ts\", test: \"runs plan and show only; no code path runs apply\" }",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"The app under a look run sends requests outside the machine\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "\"The look run refuses an app host that is not loopback, and the browser context aborts and lists every request to a host that is not loopback\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/look/run.ts\", \"src/look/node-ux.ts\"]",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "file: \"test/look-boot.test.ts\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "test: \"only loopback hosts count as local for the app boot and the request filter\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"Checking the citations of a research note sends the note to the web\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "\"Only the cited DOI or URL is requested, through `curl`; the note, its quotes and its claims stay on the machine, and local sources never read `.env` or key files\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/judge/fetch.ts\"]",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "file: \"test/judge-cite.test.ts\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "test: \"runs offline against a fake fetch and sends only the cited identifier\"",
+      "reason": "movido_para"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"A proposal run on the person's own Claude Code sends project text to the model provider\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "\"Off by default: only kinds the person turned on in a terminal run, each with a fixed prompt, a turn limit and only the tools it needs, and never from a synchronous hook; `provider enable` prints what the kind sends and its cost before the yes, and `providers.maxUsdPerDay` stops calls for the day\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/provider/call.ts\", \"src/commands/provider.ts\"]",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "proof: { file: \"test/provider.test.ts\", test: \"with no kind enabled, no command or hook spawns claude\" }",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"The agent turns a proposal kind on to get model output into the flow\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "\"`provider enable` is person-only (a terminal on stdin and no `CLAUDECODE`), and the self guard blocks tool writes to `.finitemonkey/provider.json`\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/commands/provider.ts\", \"src/guards/self/protected.ts\"]",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "proof: { file: \"test/provider.test.ts\", test: \"provider enable run by the agent is refused\" }",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"The model returns malformed output, or calls everything supported or correct\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "\"Output is validated against the interface type and dropped and logged when invalid; a proposal is stored with origin `model-proposed` and never sets a gate verdict, a band, a support state or an approved example\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/provider/validate.ts\", \"src/provider/call.ts\"]",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "file: \"test/provider-kinds.test.ts\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "test: \"a malformed or yes-saying model moves no support state, band or concept\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "threat: \"A divergence or blind-test generator edits the person's working tree\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "mechanism: \"Both run in a throwaway worktree that Finite Monkey adds at the base commit and removes afterwards\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "code: [\"src/provider/generators.ts\"]",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "file: \"test/provider-worktree.test.ts\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/threat-model-knowledge.ts",
+      "line": "test: \"divergence and blind-test calls leave the working tree byte-identical\"",
+      "reason": "movido_para",
+      "side": "ours"
+    },
+    {
+      "file": "src/gate/checks/diff.ts",
+      "side": "ours",
+      "line": "import { recordScopeAdditions } from \"../../signals/scope-band.js\";",
+      "reason": "movido_para",
+      "to": "src/gate/checks/diff-accepted.ts"
+    },
+    {
+      "file": "src/gate/checks/diff.ts",
+      "side": "ours",
+      "line": "recordScopeAdditions(ctx.runtime, ctx.paths, { task: ctx.contract.id, files, approvedAt: approval.at });",
+      "reason": "movido_para",
+      "to": "src/gate/checks/diff-accepted.ts"
+    },
+    {
+      "file": "docs/THREAT-MODEL.md",
+      "line": "| mistaken agent | 8 | 0 | 1 | 1 | 0 |",
+      "reason": "regenerado",
+      "side": "ours"
+    },
+    {
+      "file": "docs/THREAT-MODEL.md",
+      "line": "| over-privileged process | 5 | 2 | 2 | 2 | 1 |",
+      "reason": "regenerado",
+      "side": "ours"
+    },
+    {
+      "file": "docs/THREAT-MODEL.md",
+      "line": "| mistaken agent | 9 | 0 | 0 | 1 | 1 |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.es.md",
+      "line": "| Envía | `cdn.playwright.dev` | Playwright descarga Chromium (unos 180 MB) desde su servidor de descargas, solo después de un `init --look --yes` tuyo. Sin `--yes` solo imprime el comando y el tamaño. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.es.md",
+      "line": "| Envía | `127.0.0.1` | `look --deep` ejecuta el `lighthouse` del propio proyecto, desde `node_modules/.bin`, contra la app en loopback, con el envío de errores apagado. No se ejecuta nada sin `--deep` o si lighthouse no está instalado. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.es.md",
+      "line": "| Envía | `remote of the merge target` | `merge` ejecuta `git fetch` del upstream de la rama de destino antes de fusionar, solo cuando `merge-fetch` está activo en policy.yml, y anota cuando la base avanzó. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.md",
+      "line": "| Sends | `cdn.playwright.dev` | Playwright downloads Chromium (about 180 MB) from its download host, only after `init --look --yes` from you. Without `--yes` it only prints the command and the size. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.md",
+      "line": "| Sends | `127.0.0.1` | `look --deep` runs the project's own `lighthouse` from `node_modules/.bin` against the app on loopback, with its error reporting turned off. Nothing runs without `--deep` or when lighthouse is not installed. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.md",
+      "line": "| Sends | `remote of the merge target` | `merge` runs `git fetch` of the target branch's upstream before merging, only when `merge-fetch` is active in policy.yml, and notes when the base moved. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.pt-BR.md",
+      "line": "| Envia | `cdn.playwright.dev` | O Playwright baixa o Chromium (cerca de 180 MB) do servidor de downloads dele, só depois de um `init --look --yes` seu. Sem `--yes` ele só imprime o comando e o tamanho. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.pt-BR.md",
+      "line": "| Envia | `127.0.0.1` | O `look --deep` roda o `lighthouse` do próprio projeto, de `node_modules/.bin`, contra o app no loopback, com o envio de erros desligado. Nada roda sem `--deep` ou quando o lighthouse não está instalado. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "README.pt-BR.md",
+      "line": "| Envia | `remote of the merge target` | O `merge` roda `git fetch` do upstream do branch de destino antes de mesclar, só quando `merge-fetch` está ativo no policy.yml, e anota quando a base andou. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "SECURITY.md",
+      "line": "| Sends | `cdn.playwright.dev` | Playwright downloads Chromium (about 180 MB) from its download host, only after `init --look --yes` from you. Without `--yes` it only prints the command and the size. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "SECURITY.md",
+      "line": "| Sends | `127.0.0.1` | `look --deep` runs the project's own `lighthouse` from `node_modules/.bin` against the app on loopback, with its error reporting turned off. Nothing runs without `--deep` or when lighthouse is not installed. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "SECURITY.md",
+      "line": "| Sends | `remote of the merge target` | `merge` runs `git fetch` of the target branch's upstream before merging, only when `merge-fetch` is active in policy.yml, and notes when the base moved. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.es.txt",
+      "line": "| Envía | `cdn.playwright.dev` | Playwright descarga Chromium (unos 180 MB) desde su servidor de descargas, solo después de un `init --look --yes` tuyo. Sin `--yes` solo imprime el comando y el tamaño. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.es.txt",
+      "line": "| Envía | `127.0.0.1` | `look --deep` ejecuta el `lighthouse` del propio proyecto, desde `node_modules/.bin`, contra la app en loopback, con el envío de errores apagado. No se ejecuta nada sin `--deep` o si lighthouse no está instalado. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.es.txt",
+      "line": "| Envía | `remote of the merge target` | `merge` ejecuta `git fetch` del upstream de la rama de destino antes de fusionar, solo cuando `merge-fetch` está activo en policy.yml, y anota cuando la base avanzó. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.pt-BR.txt",
+      "line": "| Envia | `cdn.playwright.dev` | O Playwright baixa o Chromium (cerca de 180 MB) do servidor de downloads dele, só depois de um `init --look --yes` seu. Sem `--yes` ele só imprime o comando e o tamanho. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.pt-BR.txt",
+      "line": "| Envia | `127.0.0.1` | O `look --deep` roda o `lighthouse` do próprio projeto, de `node_modules/.bin`, contra o app no loopback, com o envio de erros desligado. Nada roda sem `--deep` ou quando o lighthouse não está instalado. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.pt-BR.txt",
+      "line": "| Envia | `remote of the merge target` | O `merge` roda `git fetch` do upstream do branch de destino antes de mesclar, só quando `merge-fetch` está ativo no policy.yml, e anota quando a base andou. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.txt",
+      "line": "| Sends | `cdn.playwright.dev` | Playwright downloads Chromium (about 180 MB) from its download host, only after `init --look --yes` from you. Without `--yes` it only prints the command and the size. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.txt",
+      "line": "| Sends | `127.0.0.1` | `look --deep` runs the project's own `lighthouse` from `node_modules/.bin` against the app on loopback, with its error reporting turned off. Nothing runs without `--deep` or when lighthouse is not installed. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "llms-full.txt",
+      "line": "| Sends | `remote of the merge target` | `merge` runs `git fetch` of the target branch's upstream before merging, only when `merge-fetch` is active in policy.yml, and notes when the base moved. |",
+      "reason": "regenerado",
+      "side": "theirs"
+    },
+    {
+      "file": "src/commands/research-log.ts",
+      "line": "const concepts = recordResearchConcepts(ctx.runtime, paths, slug, url, isPerson(ctx) ? \"person\" : \"agent\");",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "src/commands/research-log.ts",
+      "line": "return success({ schema: RESEARCH_LOG_SCHEMA, slug, state: researchState(log), concepts }, stateLines(ctx, log));",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "src/stale/state.ts",
+      "line": "import { KNOWN_GUARDS, STARTS_IN_SHADOW } from \"../policy/policy.js\";",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "SECURITY.md",
+      "line": "- Each line of the evidence ledger is signed with an HMAC key kept in `~/.fm/ledger.key`, outside the project. The gate ignores and reports lines without a valid signature and reuses evidence only while the hook entry points and its own scripts hash the same. A process that can read your home folder can still sign lines: this raises the cost of tampering, it does not prevent it.",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "SECURITY.md",
+      "line": "- Each line of the evidence ledger is signed with an HMAC key kept in `~/.finitemonkey/ledger.key`, outside the project. The gate ignores and reports lines without a valid signature and reuses evidence only while the hook entry points and its own scripts hash the same. A process that can read your home folder can still sign lines: this raises the cost of tampering, it does not prevent it.",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "docs/AGENT-SETUP.es.md",
+      "line": "<!-- translation of docs/AGENT-SETUP.md sha256:0525eae761b4 -->",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "docs/AGENT-SETUP.pt-BR.md",
+      "line": "<!-- translation of docs/AGENT-SETUP.md sha256:0525eae761b4 -->",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "docs/THREAT-MODEL.md",
+      "line": "Every hook and every check runs with the same user account as the agent. A process with that account's rights can rewrite the hooks, the settings, `.fm/` and read `~/.fm/ledger.key`. No local hook can stop that process. What Finite Monkey does instead:",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "plugin/README.md",
+      "line": "Infinite monkeys not required. This plugin carries the `fm` command line tool itself (`scripts/finitemonkey.mjs`, the readable, unminified build of the version in `.claude-plugin/plugin.json`). Its hooks run on session start, every prompt, every tool call and every stop, so a task is only \"done\" when the done contract passes, secrets and destructive git commands are guarded, and the agent cannot rewrite the evidence that judges it.",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "plugin/README.md",
+      "line": "Infinite monkeys not required. This plugin carries the `finitemonkey` command line tool itself (`scripts/finitemonkey.mjs`, a small launcher, and `scripts/finitemonkey-core.mjs`, the readable, unminified build of the version in `.claude-plugin/plugin.json`). Its hooks run on session start, every prompt, every tool call and every stop, so a task is only \"done\" when the done contract passes, secrets and destructive git commands are guarded, and the agent cannot rewrite the evidence that judges it.",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "scripts/footprint-text-guardian.ts",
+      "line": "en: \"Project goals, constraints, non-goals, done criteria and rejected options. An entry added from inside Claude Code is `inferred` and never counts as approved; only `finitemonkey guardian goal confirm`, run by the person in a terminal, marks it `stated`. The optional `context:` section (stage, demonstrated concepts, who operates, next milestone) follows the same rule: inferred fields can only silence a report. `decisions.jsonl` keeps each accepted decision and each level 2-3 report: the recommendation, the evidence at the time, the choice and an optional one-line override reason; `guardian forget` deletes an entry. Nothing about the person is stored. `assumptions.jsonl` is the assumption register: ASSUMPTION lines exported by `decide check` and entries added with `guardian assume add`, with impact, how to verify, a re-evaluation trigger and a status. `research/<question>.jsonl` holds a research question, the decision record it serves, its options, criteria, critical unknowns and stop condition, and each source with what it changed.\"",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "scripts/footprint-text-guardian.ts",
+      "line": "\"Objetivos do projeto, restrições, não objetivos, critérios de pronto e opções rejeitadas. Uma entrada adicionada de dentro do Claude Code fica `inferred` e nunca conta como aprovada; só o `finitemonkey guardian goal confirm`, rodado pela pessoa num terminal, a marca como `stated`. A seção opcional `context:` (estágio, conceitos demonstrados, quem opera, próximo marco) segue a mesma regra: campo inferido só pode silenciar um relatório. O `decisions.jsonl` guarda cada decisão aceita e cada relatório de nível 2-3: a recomendação, a evidência da época, a escolha e um motivo opcional de uma linha para quando a recomendação não foi seguida; o `guardian forget` apaga uma entrada. Nada sobre a pessoa é guardado. O `assumptions.jsonl` é o registro de premissas: linhas ASSUMPTION exportadas pelo `decide check` e entradas do `guardian assume add`, com impacto, como verificar, um gatilho de reavaliação e um status. O `research/<pergunta>.jsonl` guarda uma pergunta de pesquisa, o registro de decisão a que ela serve, as opções, os critérios, as incógnitas críticas e a condição de parada, e cada fonte com o que ela mudou.\"",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "scripts/footprint-text-guardian.ts",
+      "line": "es: \"Objetivos del proyecto, restricciones, no objetivos, criterios de terminado y opciones rechazadas. Una entrada agregada desde Claude Code queda `inferred` y nunca cuenta como aprobada; solo `finitemonkey guardian goal confirm`, ejecutado por la persona en una terminal, la marca como `stated`. La sección opcional `context:` (etapa, conceptos demostrados, quién opera, próximo hito) sigue la misma regla: un campo inferido solo puede silenciar un informe. `decisions.jsonl` guarda cada decisión aceptada y cada informe de nivel 2-3: la recomendación, la evidencia del momento, la elección y un motivo opcional de una línea cuando no se siguió la recomendación; `guardian forget` borra una entrada. No se guarda nada sobre la persona. `assumptions.jsonl` es el registro de supuestos: líneas ASSUMPTION exportadas por `decide check` y entradas de `guardian assume add`, con impacto, cómo verificar, un disparador de reevaluación y un estado. `research/<pregunta>.jsonl` guarda una pregunta de investigación, el registro de decisión al que sirve, sus opciones, criterios, incógnitas críticas y condición de parada, y cada fuente con lo que cambió.\"",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "en: \"On first use in a project that still has `.fm/`, renames it to `.fm/`. It keeps `.fm/` when the rename fails, when `.fm` belongs to another tool, or when hooks run from `.fm/runtime/`. When git does not ignore `.fm/` yet, it appends one line, `.fm/*`, to `.gitignore`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "\"No primeiro uso num projeto que ainda tem `.fm/`, renomeia a pasta para `.fm/`. Mantém `.fm/` quando a renomeação falha, quando `.fm` é de outra ferramenta ou quando os hooks rodam de `.fm/runtime/`. Quando o git ainda não ignora `.fm/`, acrescenta uma linha, `.fm/*`, ao `.gitignore`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "es: \"En el primer uso en un proyecto que todavía tiene `.fm/`, renombra la carpeta a `.fm/`. Mantiene `.fm/` cuando el cambio de nombre falla, cuando `.fm` es de otra herramienta o cuando los hooks se ejecutan desde `.fm/runtime/`. Cuando git todavía no ignora `.fm/`, agrega una línea, `.fm/*`, a `.gitignore`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "src/core/compile-cache.ts",
+      "line": "export const COMPILE_CACHE_DIR = join(\".finitemonkey\", \"compile-cache\");",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "src/fronts/brief.ts",
+      "line": "\"- Never resolve a conflict by picking a whole side; integration goes through `finitemonkey merge`.\"",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "src/fronts/brief.ts",
+      "line": "\"- `finitemonkey gate` before reporting; the report numbers must match its evidence.\"",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "src/fronts/brief.ts",
+      "line": "? [\"- `finitemonkey look` on the screens you touched (1440 and 390 px).\"]",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "src/fronts/brief.ts",
+      "line": "`Wave ${String(state.wave)} from ${state.base === \"\" ? \"the current branch\" : state.base}. Generated by \\`finitemonkey brief\\`; do not edit by hand.`",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "src/install/layout.ts",
+      "line": "export const VENDOR_CORE = \".finitemonkey/runtime/dist/finitemonkey-core.mjs\";",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[\".finitemonkey/runtime/dist/finitemonkey-core.mjs\", \"policy\"]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/hook-lockout.test.ts",
+      "line": "assert.match(outcome.stderr, /finitemonkey off/);",
+      "reason": "mesma_intencao_outro_lado"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "en: \"The per-domain profile of the person from `fm perfil`: tool literacy per domain, raised by commits made outside the session, domain knowledge from the quick start, the concept book with the level shown for each concept seen in the project, and the concept evidence log (exposures, predictions, own changes and repairs, failures after approval) the concept states are counted from, the last x-ray of the changed lines, and the probes with their answers. `xray forget` deletes the evidence log and the x-ray; `probe forget` deletes the probes. Never committed and never in PR text or reports. Deleted by `perfil forget`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "\"O perfil da pessoa por domínio, de `fm perfil`: literacia na ferramenta por domínio, que sobe com commits feitos fora da sessão, conhecimento do domínio vindo do início rápido, o livro de conceitos com o nível mostrado em cada conceito visto no projeto e o registro de evidência por conceito (exposições, previsões, alterações e reparos próprios, falhas depois da aprovação) de onde os estados são contados, o último raio-x das linhas alteradas e as sondas com as respostas. `xray forget` apaga o registro de evidência e o raio-x; `probe forget` apaga as sondas. Nunca vai para commit, texto de PR ou relatório. Apagado por `perfil forget`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "en: \"The per-domain profile of the person from `finitemonkey perfil`: tool literacy per domain, raised by commits made outside the session, domain knowledge from the quick start, the concept book with the level shown for each concept seen in the project or named in a prompt where you say you are studying it, and the concept evidence log (exposures, predictions, own changes and repairs, failures after approval) the concept states are counted from, the last x-ray of the changed lines, and the probes with their answers. `xray forget` deletes the evidence log and the x-ray; `probe forget` deletes the probes. Never committed and never in PR text or reports. Deleted by `perfil forget`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "\"O perfil da pessoa por domínio, de `finitemonkey perfil`: literacia na ferramenta por domínio, que sobe com commits feitos fora da sessão, conhecimento do domínio vindo do início rápido, o livro de conceitos com o nível mostrado em cada conceito visto no projeto ou citado num prompt em que você diz que está estudando o assunto, e o registro de evidência por conceito (exposições, previsões, alterações e reparos próprios, falhas depois da aprovação) de onde os estados são contados, o último raio-x das linhas alteradas e as sondas com as respostas. `xray forget` apaga o registro de evidência e o raio-x; `probe forget` apaga as sondas. Nunca vai para commit, texto de PR ou relatório. Apagado por `perfil forget`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "es: \"El perfil de la persona por dominio, de `fm perfil`: alfabetización en la herramienta por dominio, que sube con commits hechos fuera de la sesión, conocimiento del dominio del inicio rápido, el libro de conceptos con el nivel mostrado en cada concepto visto en el proyecto y el registro de evidencia por concepto (exposiciones, predicciones, cambios y reparaciones propios, fallos después de la aprobación) del que se cuentan los estados, la última radiografía de las líneas cambiadas y las sondas con sus respuestas. `xray forget` borra el registro de evidencia y la radiografía; `probe forget` borra las sondas. Nunca va a un commit, a texto de PR ni a informes. Se borra con `perfil forget`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "ours"
+    },
+    {
+      "file": "scripts/footprint-text.ts",
+      "line": "es: \"El perfil de la persona por dominio, de `finitemonkey perfil`: alfabetización en la herramienta por dominio, que sube con commits hechos fuera de la sesión, conocimiento del dominio del inicio rápido, el libro de conceptos con el nivel mostrado en cada concepto visto en el proyecto o nombrado en un prompt en el que dices que lo estás estudiando, y el registro de evidencia por concepto (exposiciones, predicciones, cambios y reparaciones propios, fallos después de la aprobación) del que se cuentan los estados, la última radiografía de las líneas cambiadas y las sondas con sus respuestas. `xray forget` borra el registro de evidencia y la radiografía; `probe forget` borra las sondas. Nunca va a un commit, a texto de PR ni a informes. Se borra con `perfil forget`.\"",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/prompt-concepts.test.ts",
+      "line": "write(made.root, \".finitemonkey/policy.yml\", \"guards: {}\\n\");",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"import json\\nfor l in open('.finitemonkey/signals.jsonl'): print(json.loads(l)['kind'])\"`, []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"print(open('.finitemonkey/state.json', 'rb').read())\"`, []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"print(open('.finitemonkey/state.json', mode='r').read())\"`, []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`node -e \"console.log(require('fs').readFileSync('.finitemonkey/state.json','utf8'))\"`, []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[\"wc -l < .finitemonkey/signals.jsonl\", []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[\"jq -c . < .finitemonkey/state.json > /tmp/state.json\", []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[\"grep -c error .finitemonkey/signals.jsonl\", []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[\"head -5 .finitemonkey/log.jsonl && tail -2 .finitemonkey/log.jsonl\", []]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[\"echo x >> .finitemonkey/signals.jsonl\", [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[\"mv /tmp/x .finitemonkey/state.json\", [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"open('.finitemonkey/state.json', 'w').write('{}')\"`, [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"open('.finitemonkey/signals.jsonl', 'a').write('x')\"`, [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"from pathlib import Path; Path('.finitemonkey/state.json').write_text('{}')\"`, [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"import os; os.remove('.finitemonkey/state.json')\"`, [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`node -e \"require('fs').appendFileSync('.finitemonkey/log.jsonl','x')\"`, [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "test/guards-bypass-self.test.ts",
+      "line": "[`python3 -c \"p=open('.finitemonkey/x', mode); p.write('')\"`, [\"policy\"]]",
+      "reason": "mesma_intencao_outro_lado",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/en.json",
+      "line": "\"gate.model.not_run\": \"Finite Monkey gate did not run: {detail}. Nothing was verified. Fix the cause and run `fm doctor`.\"",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/en.json",
+      "line": "\"gate.human.not_run_held\": \"GATE DID NOT RUN: {detail}. Held this stop once; the next one goes through, recorded as not run. Run `fm doctor`.\"",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/en.json",
+      "line": "gate.model.not_run",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/en.json",
+      "line": "gate.human.not_run_held",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/es.json",
+      "line": "\"gate.model.not_run\": \"La puerta de Finite Monkey no se ejecutó: {detail}. No se verificó nada. Corrige la causa y ejecuta `fm doctor`.\"",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/es.json",
+      "line": "\"gate.human.not_run_held\": \"LA PUERTA NO SE EJECUTÓ: {detail}. Retuve esta parada una vez; la próxima pasa, registrada como no ejecutada. Ejecuta `fm doctor`.\"",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/es.json",
+      "line": "gate.model.not_run",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/es.json",
+      "line": "gate.human.not_run_held",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/pt-BR.json",
+      "line": "\"gate.model.not_run\": \"O portão do Finite Monkey não rodou: {detail}. Nada foi verificado. Corrija a causa e rode `fm doctor`.\"",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/pt-BR.json",
+      "line": "\"gate.human.not_run_held\": \"O PORTÃO NÃO RODOU: {detail}. Segurei esta parada uma vez; a próxima passa, registrada como não rodada. Rode `fm doctor`.\"",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/pt-BR.json",
+      "line": "gate.model.not_run",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    },
+    {
+      "file": "src/i18n/pt-BR.json",
+      "line": "gate.human.not_run_held",
+      "reason": "revertido_de_proposito",
+      "side": "theirs"
+    }
+  ]
+}

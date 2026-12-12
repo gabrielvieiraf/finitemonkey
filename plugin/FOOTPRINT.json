@@ -3,7 +3,8 @@
   "module": "./register.mjs",
   "reach": [
     "calls: $.clock.after (via reportDrops, scheduleLabels, scheduleRecord, scheduleRefresh, scheduleStatus, scheduleUsage), $.command.register (via registerGateCommand), $.config.list (via readTheme), $.process.run (via judgeCall, runCli), $.session.compact (via handoffNow), $.session.root (via judgeCall, runCli), $.session.surfaces, $.ui.close, $.ui.invalidate (via decideRow, redraw, refreshLabels, refreshState, refreshStatus, selectMark, showResume, teachAct), $.ui.log (via registerGateCommand, rejectContract), $.ui.open (via contractNow, costNow, divergeNow, frontsNow, judgeNow, openPane, trajectoryNow, xrayNow), $.ui.resolve, $.ui.status (via refreshStatus)",
-    "hooks: session.start, turn.complete, tool.check, tool.call{tool=?}, ui.render{component=AbovePrompt}, ui.render{component=Pane}, command.run{command=?}, attribution.text, prompt.compose, session.compact, turn.step"
+    "hooks: session.start, turn.complete, tool.check, tool.call{tool=?}, ui.render{component=AbovePrompt} (default matcher key: plugin), ui.render{component=Pane} (default matcher key: plugin), command.run{command=?}, attribution.text, prompt.compose, session.compact, turn.step",
+    "spelled at $.command.register: fm"
   ],
   "gating": [
     {

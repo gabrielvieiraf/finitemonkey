@@ -193,6 +193,7 @@
     "secrets.block.person_only.claim": "machine",
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
+    "secrets.prompt.stashed": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -299,6 +300,7 @@
     "gate.note.untrusted": "machine",
     "gate.note.rewriter": "machine",
     "gate.note.budget": "machine",
+    "gate.note.too_slow": "machine",
     "gate.note.tool_missing": "machine",
     "gate.note.timeout": "machine",
     "gate.note.rate_limited": "machine",
@@ -626,6 +628,9 @@
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+    "advise.human": "machine",
+    "advise.note": "machine",
+    "status.quick": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -3157,7 +3162,9 @@
     "mod.view.no_status": "machine",
     "command.mod_labels.summary": "machine",
     "mod.labels.summary": "machine",
-    "mod.cost.tokens": "machine"
+    "mod.cost.tokens": "machine",
+    "git.error.merge_accept_refused": "machine",
+    "git.merge.accepted": "machine"
   },
   "es": {
     "command.init.summary": "machine",
@@ -3353,6 +3360,7 @@
     "secrets.block.person_only.claim": "machine",
     "secrets.block.person_only.requires": "machine",
     "secrets.block.prompt": "machine",
+    "secrets.prompt.stashed": "machine",
     "secrets.post.context": "machine",
     "secrets.incident.unsaved": "machine",
     "secrets.scan.title": "machine",
@@ -3459,6 +3467,7 @@
     "gate.note.untrusted": "machine",
     "gate.note.rewriter": "machine",
     "gate.note.budget": "machine",
+    "gate.note.too_slow": "machine",
     "gate.note.tool_missing": "machine",
     "gate.note.timeout": "machine",
     "gate.note.rate_limited": "machine",
@@ -3786,6 +3795,9 @@
     "pause.off": "machine",
     "pause.on": "machine",
     "pause.report": "machine",
+    "advise.human": "machine",
+    "advise.note": "machine",
+    "status.quick": "machine",
     "pause.no_session": "machine",
     "pause.error.person_only": "machine",
     "secrets.incident.runbook": "machine",
@@ -6317,6 +6329,8 @@
     "mod.view.no_status": "machine",
     "command.mod_labels.summary": "machine",
     "mod.labels.summary": "machine",
-    "mod.cost.tokens": "machine"
+    "mod.cost.tokens": "machine",
+    "git.error.merge_accept_refused": "machine",
+    "git.merge.accepted": "machine"
   }
 }

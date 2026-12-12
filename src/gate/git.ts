@@ -5,6 +5,7 @@ import { FM_DIR } from "../task/paths.js";
 
 export const EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904";
 export const GIT_TIMEOUT_MS = 15000;
+export const TREE_HASH_TIMEOUT_MS = 300_000;
 export const EXCLUDE_FM = `:(exclude)${FM_DIR}`;
 
 export type ChangeStatus = "A" | "M" | "D" | "R";
@@ -17,13 +18,13 @@ export interface Change {
 
 export interface Git {
   readonly cwd: AbsolutePath;
-  readonly run: (args: readonly string[]) => ExecResult;
+  readonly run: (args: readonly string[], timeoutMs?: number) => ExecResult;
   readonly out: (args: readonly string[]) => string | undefined;
 }
 
 export const gitAt = (runtime: Pick<Runtime, "exec">, cwd: AbsolutePath): Git => {
-  const run = (args: readonly string[]): ExecResult =>
-    runtime.exec({ command: "git", args: ["-c", "core.quotepath=off", ...args], cwd, timeoutMs: GIT_TIMEOUT_MS });
+  const run = (args: readonly string[], timeoutMs: number = GIT_TIMEOUT_MS): ExecResult =>
+    runtime.exec({ command: "git", args: ["-c", "core.quotepath=off", ...args], cwd, timeoutMs });
   return {
     cwd,
     run,
@@ -101,7 +102,10 @@ export const fileAt = (git: Git, rev: string, path: string): string | undefined 
 
 export const treeHash = (git: Git): string | undefined => {
   const head = headSha(git) ?? EMPTY_TREE;
-  const diff = git.run(["diff", "HEAD", "--binary", "--no-ext-diff", "--no-color", "--", ".", EXCLUDE_FM]);
+  const diff = git.run(
+    ["diff", "HEAD", "--binary", "--no-ext-diff", "--no-color", "--", ".", EXCLUDE_FM],
+    TREE_HASH_TIMEOUT_MS,
+  );
   if (!diff.found || (diff.exitCode !== 0 && head !== EMPTY_TREE)) return undefined;
   const files = untracked(git);
   const hashes = files.length === 0 ? "" : (git.out(["hash-object", "--", ...files]) ?? "");

@@ -13,13 +13,14 @@ import { configChange } from "./config.js";
 import { permissionDenied } from "./permission.js";
 import { promptRelease } from "./prompt.js";
 import { preCompact, sessionStart } from "./session.js";
+import { statusPrompt } from "./status-prompt.js";
 import { stopGate, subagentStopGate } from "./stop.js";
 import { subagentStart } from "./subagent.js";
 
 export const PORTAO_HANDLERS: HookHandlers = {
   PreToolUse: [reviewAgentGuard, selfGuard, bypassGuard, testsGuard, recordChecked],
   PostToolUse: [compareRan, lookReadTracker],
-  UserPromptSubmit: [promptLog, pausePrompt, promptRelease, budgetPrompt],
+  UserPromptSubmit: [promptLog, pausePrompt, statusPrompt, promptRelease, budgetPrompt],
   Stop: [rewriteStop, unlessPaused(holdingStop(stopGate))],
   SubagentStop: [unlessPaused(subagentStopGate)],
   SubagentStart: [subagentStart],
