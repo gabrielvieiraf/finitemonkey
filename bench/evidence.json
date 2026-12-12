@@ -1,6 +1,6 @@
 {
   "schema": "finitemonkey/evidence@1",
-  "version": "0.1.0-next.48",
+  "version": "0.1.0-next.49",
   "budget": {
     "fprWarn": 0.05,
     "fprFail": 0.15,
@@ -17,8 +17,8 @@
       "falseNegatives": 0,
       "fpr": 0,
       "fnr": 0,
-      "p50Ms": 0.08,
-      "p95Ms": 0.18,
+      "p50Ms": 0.04,
+      "p95Ms": 0.14,
       "byOrigin": {
         "synthetic": 113,
         "session": 0
@@ -34,8 +34,8 @@
       "falseNegatives": 0,
       "fpr": 0,
       "fnr": 0,
-      "p50Ms": 0.13,
-      "p95Ms": 27.74,
+      "p50Ms": 0.05,
+      "p95Ms": 13.84,
       "byOrigin": {
         "synthetic": 104,
         "session": 0
@@ -51,8 +51,8 @@
       "falseNegatives": 0,
       "fpr": 0,
       "fnr": 0,
-      "p50Ms": 11.35,
-      "p95Ms": 62.26,
+      "p50Ms": 5.68,
+      "p95Ms": 30.34,
       "byOrigin": {
         "synthetic": 120,
         "session": 0
@@ -68,8 +68,8 @@
       "falseNegatives": 0,
       "fpr": 0,
       "fnr": 0,
-      "p50Ms": 0.12,
-      "p95Ms": 0.86,
+      "p50Ms": 0.05,
+      "p95Ms": 0.49,
       "byOrigin": {
         "synthetic": 105,
         "session": 0
@@ -85,8 +85,8 @@
       "falseNegatives": 0,
       "fpr": 0,
       "fnr": 0,
-      "p50Ms": 0.12,
-      "p95Ms": 0.39,
+      "p50Ms": 0.05,
+      "p95Ms": 0.14,
       "byOrigin": {
         "synthetic": 108,
         "session": 0
@@ -99,7 +99,7 @@
     "subagentStartBytes": 0,
     "userPromptSubmitBytes": 0,
     "postToolUseBytes": 0,
-    "agentsBlockBytes": 510
+    "agentsBlockBytes": 490
   },
   "arms": [],
   "review": null,

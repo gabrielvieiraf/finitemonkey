@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.1.0-next.49](https://github.com/gabrielvieiraf/finitemonkey/compare/v0.1.0-next.48...v0.1.0-next.49) (2026-12-12)
+
+### Features
+
+* grow the concept book from what the person studies ([#471](https://github.com/gabrielvieiraf/finitemonkey/issues/471)) ([fc4804c](https://github.com/gabrielvieiraf/finitemonkey/commit/fc4804c0745c2a87651a5af7facd10b245dd9c2c)), closes [#467](https://github.com/gabrielvieiraf/finitemonkey/issues/467)
+* integrate the open pull requests and fix the failing checks ([#488](https://github.com/gabrielvieiraf/finitemonkey/issues/488)) ([cf28f96](https://github.com/gabrielvieiraf/finitemonkey/commit/cf28f96b78b333ba9b16597c11c727d4f2a7480f)), closes [#487](https://github.com/gabrielvieiraf/finitemonkey/issues/487) [#473](https://github.com/gabrielvieiraf/finitemonkey/issues/473) [#483](https://github.com/gabrielvieiraf/finitemonkey/issues/483) [#485](https://github.com/gabrielvieiraf/finitemonkey/issues/485) [#486](https://github.com/gabrielvieiraf/finitemonkey/issues/486) [#473](https://github.com/gabrielvieiraf/finitemonkey/issues/473) [#483](https://github.com/gabrielvieiraf/finitemonkey/issues/483) [#485](https://github.com/gabrielvieiraf/finitemonkey/issues/485) [#486](https://github.com/gabrielvieiraf/finitemonkey/issues/486) [#480](https://github.com/gabrielvieiraf/finitemonkey/issues/480)
+* **mod:** panel loop and knowledge lines say what they count ([#470](https://github.com/gabrielvieiraf/finitemonkey/issues/470)) ([3f88ac4](https://github.com/gabrielvieiraf/finitemonkey/commit/3f88ac4195870b40030170b4733305d48781201a)), closes [#469](https://github.com/gabrielvieiraf/finitemonkey/issues/469)
+
+### Bug Fixes
+
+* **gate:** never hold a stop when the gate could not run ([#477](https://github.com/gabrielvieiraf/finitemonkey/issues/477)) ([9622a86](https://github.com/gabrielvieiraf/finitemonkey/commit/9622a86b36a42801b169dc7d7d34369a4851be28))
+* **signals:** stop false loops from bare exit codes and old errors ([#475](https://github.com/gabrielvieiraf/finitemonkey/issues/475)) ([dbc7fa6](https://github.com/gabrielvieiraf/finitemonkey/commit/dbc7fa6088ffd0eca6a5a5ef23f4a740188fee55))
+* stop false positives in error signals, learnings and the data dir guard ([#472](https://github.com/gabrielvieiraf/finitemonkey/issues/472)) ([e784b95](https://github.com/gabrielvieiraf/finitemonkey/commit/e784b958361177735733ef845b02f4f4e05d3127))
+
+
+### Evidence
+
+Error rates of the always-on guards, replayed with `npm run evidence` on version 0.1.0-next.49 over the labeled corpus in [bench/corpus](https://github.com/gabrielvieiraf/finitemonkey/tree/v0.1.0-next.49/bench/corpus). A release fails when a guard's false positive rate goes over 15% or its corpus has fewer than 50 cases that should block or 50 that should pass. Every case so far is synthetic, written from the guards' own test lists; cases from real sessions will be counted apart.
+
+| Guard | Should block | Should allow | False positives | False negatives | p95 (ms) |
+|---|---|---|---|---|---|
+| `secrets` | 59 | 54 | 0/54 (0.0%) | 0/59 (0.0%) | 0.1 |
+| `gate` | 52 | 52 | 0/52 (0.0%) | 0/52 (0.0%) | 13.8 |
+| `git` | 58 | 62 | 0/62 (0.0%) | 0/58 (0.0%) | 30.3 |
+| `rules` | 50 | 55 | 0/55 (0.0%) | 0/50 (0.0%) | 0.5 |
+| `remote` | 54 | 54 | 0/54 (0.0%) | 0/54 (0.0%) | 0.1 |
+
+Cost against plain Claude Code on the same tasks: not measured yet.
+
+Guardian scenarios replayed with `npm run bench:guardian` (bench/guardian/results.json): a false positive is an alert on a scenario that needed none, a false negative is silence on one that needed an alert.
+
+| Scenarios | Needed an alert | Needed none | False positives | False negatives | Exact level |
+|---|---|---|---|---|---|
+| 15 | 11 | 4 | 0/4 (0.0%) | 0/11 (0.0%) | 15/15 |
+
 ## [0.1.0-next.48](https://github.com/gabrielvieiraf/finitemonkey/compare/v0.1.0-next.47...v0.1.0-next.48) (2026-11-04)
 
 ### Features
